@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.splashscreen)
+    implementation(libs.kotlinx.datetime)
 
     // Testing
     testImplementation(libs.junit)

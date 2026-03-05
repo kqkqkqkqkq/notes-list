@@ -7,16 +7,28 @@
     android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/main_text"
+<!--    <TextView-->
+<!--        android:id="@+id/main_text"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Main Activity"-->
+<!--        android:textAlignment="center"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toTopOf="parent" />-->
+
+    <com.example.noteslist.shared.ui.components.note.NoteView
+        android:id="@+id/noteView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Main Activity"
-        android:textAlignment="center"
+        android:layout_height="256dp"
+        android:layout_margin="32dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+    </com.example.noteslist.shared.ui.components.note.NoteView>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

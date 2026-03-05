@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<!--    <style name="NoteStyle">-->
+<!--        <item name="noteBackgroundColor">#F5F5F5</item>-->
+<!--        <item name="noteTextColor">#333333</item>-->
+<!--        <item name="noteCornerRadius">12dp</item>-->
+<!--        <item name="noteElevation">4dp</item>-->
+<!--        <item name="noteReadIndicatorColor">#4CAF50</item>-->
+<!--        <item name="noteImportantColor">#FFC107</item>-->
+<!--        <item name="noteTimeColor">#888888</item>-->
+<!--    </style>-->
+
+<!--    <style name="NoteStyle.NotRead" parent="NoteStyle">-->
+<!--        <item name="noteBackgroundColor">#F5F5F5</item>-->
+<!--        <item name="noteReadIndicatorColor">#4CAF50</item>-->
+<!--    </style>-->
+
+<!--    <style name="NoteStyle.Read" parent="NoteStyle">-->
+<!--        <item name="noteBackgroundColor">#E0E0E0</item>-->
+<!--        <item name="noteReadIndicatorColor">#9E9E9E</item>-->
+<!--    </style>-->
+</resources>

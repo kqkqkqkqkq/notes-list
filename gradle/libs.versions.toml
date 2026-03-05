@@ -23,6 +23,9 @@ kaspresso = "1.6.0"
 # Splash Screen
 splashScreen = "1.2.0"
 
+# KotlinX DateTime
+kotlinXdateTime = "0.7.1"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -38,6 +41,9 @@ kaspresso = { group = "com.kaspersky.android-components", name = "kaspresso", ve
 
 # Splash Screen
 splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashScreen" }
+
+# KotlinX DateTime
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinXdateTime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

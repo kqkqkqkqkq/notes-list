@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="NoteView">
+
+        <!-- Colors -->
+        <attr name="noteHeaderBackgroundActiveColor" format="color" />
+        <attr name="noteBackgroundActiveColor" format="color" />
+
+        <attr name="noteTitleActiveColor" format="color" />
+        <attr name="noteDescriptionActiveColor" format="color" />
+        <attr name="noteDateActiveColor" format="color" />
+
+        <attr name="noteReadIndicatorColor" format="color" />
+        <attr name="notePinColor" format="color" />
+
+        <!-- Text Size -->
+        <attr name="noteTitleTextSize" format="dimension" />
+        <attr name="noteDescriptionTextSize" format="dimension" />
+        <attr name="noteDateTextSize" format="dimension" />
+
+        <!-- Shape -->
+        <attr name="noteCornerRadius" format="dimension" />
+        <attr name="noteElevation" format="dimension" />
+
+        <!-- Style -->
+        <attr name="noteViewStyle" format="reference" />
+    </declare-styleable>
+</resources>
