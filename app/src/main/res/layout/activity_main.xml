@@ -18,34 +18,63 @@
 <!--        app:layout_constraintStart_toStartOf="parent"-->
 <!--        app:layout_constraintTop_toTopOf="parent" />-->
 
-    <com.example.noteslist.shared.ui.components.note.NoteView
-        android:id="@+id/noteView"
-        android:layout_width="match_parent"
-        android:layout_height="256dp"
-        android:layout_margin="32dp"
-        app:layout_constraintBottom_toTopOf="@+id/noteView2"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-    </com.example.noteslist.shared.ui.components.note.NoteView>
-
-    <com.example.noteslist.shared.ui.components.note.NoteView
-        android:id="@+id/noteView2"
-        android:layout_width="match_parent"
-        android:layout_height="128dp"
-        android:layout_margin="32dp"
-        app:notePinSize="48dp"
-        app:noteHeaderHeight="32dp"
-        app:noteIndicatorTextSize="12sp"
-        app:noteIndicatorInnerPadding="4dp"
-        style="@style/NoteView.Read"
+    <com.example.noteslist.shared.ui.components.stack.NoteStackView
+        android:id="@+id/noteStack"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/noteView"
-        app:layout_constraintStart_toStartOf="parent">
+        app:stackTopOffset="24dp"
+        app:stackLeftOffset="24dp"
+        android:layout_margin="12dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+<!--        <com.example.noteslist.shared.ui.components.note.NoteView-->
+<!--            android:id="@+id/noteView"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="180dp" />-->
+<!--        <com.example.noteslist.shared.ui.components.note.NoteView-->
+<!--            android:id="@+id/noteView2"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="180dp" />-->
+<!--        <com.example.noteslist.shared.ui.components.note.NoteView-->
+<!--            android:id="@+id/noteView3"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="180dp" />-->
+<!--        <com.example.noteslist.shared.ui.components.note.NoteView-->
+<!--            android:id="@+id/noteView4"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="180dp" />-->
+    </com.example.noteslist.shared.ui.components.stack.NoteStackView>
 
-    </com.example.noteslist.shared.ui.components.note.NoteView>
+<!--    <com.example.noteslist.shared.ui.components.note.NoteView-->
+<!--        android:id="@+id/noteView"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="256dp"-->
+<!--        android:layout_margin="32dp"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/noteView2"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toTopOf="parent">-->
+
+<!--    </com.example.noteslist.shared.ui.components.note.NoteView>-->
+
+<!--    <com.example.noteslist.shared.ui.components.note.NoteView-->
+<!--        android:id="@+id/noteView2"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="128dp"-->
+<!--        android:layout_margin="32dp"-->
+<!--        app:notePinSize="48dp"-->
+<!--        app:noteHeaderHeight="32dp"-->
+<!--        app:noteIndicatorTextSize="12sp"-->
+<!--        app:noteIndicatorInnerPadding="4dp"-->
+<!--        style="@style/NoteView.Read"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/noteView"-->
+<!--        app:layout_constraintStart_toStartOf="parent">-->
+
+<!--    </com.example.noteslist.shared.ui.components.note.NoteView>-->
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

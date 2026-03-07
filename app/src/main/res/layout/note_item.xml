@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.noteslist.shared.ui.components.note.NoteView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/note_item"
+    android:layout_width="match_parent"
+    app:noteIconSize="48dp"
+    app:notePinSize="64dp"
+    android:layout_height="192dp">
+
+</com.example.noteslist.shared.ui.components.note.NoteView>

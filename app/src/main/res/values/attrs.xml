@@ -38,4 +38,10 @@
         <attr name="noteIndicatorTextSize" format="dimension" />
         <attr name="noteIndicatorInnerPadding" format="dimension" />
     </declare-styleable>
+
+    <declare-styleable name="NoteStackView">
+        <attr name="stackLeftOffset" format="dimension"/>
+        <attr name="stackTopOffset" format="dimension"/>
+        <attr name="stackSpace" format="dimension"/>
+    </declare-styleable>
 </resources>
