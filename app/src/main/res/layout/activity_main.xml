@@ -23,10 +23,28 @@
         android:layout_width="match_parent"
         android:layout_height="256dp"
         android:layout_margin="32dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/noteView2"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
+
+    </com.example.noteslist.shared.ui.components.note.NoteView>
+
+    <com.example.noteslist.shared.ui.components.note.NoteView
+        android:id="@+id/noteView2"
+        android:layout_width="match_parent"
+        android:layout_height="256dp"
+        android:layout_margin="32dp"
+        app:noteHeaderHeight="52dp"
+        app:noteIconSize="52dp"
+        app:noteCornerRadius="16dp"
+        app:noteHeaderCornerRadius="0dp"
+        app:noteElevation="8dp"
+        app:noteElevationColor="@color/black"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/noteView"
+        app:layout_constraintStart_toStartOf="parent">
 
     </com.example.noteslist.shared.ui.components.note.NoteView>
 

@@ -1,27 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <declare-styleable name="NoteView">
-
-        <!-- Colors -->
-        <attr name="noteHeaderBackgroundActiveColor" format="color" />
-        <attr name="noteBackgroundActiveColor" format="color" />
-
-        <attr name="noteTitleActiveColor" format="color" />
-        <attr name="noteDescriptionActiveColor" format="color" />
-        <attr name="noteDateActiveColor" format="color" />
-
-        <attr name="noteReadIndicatorColor" format="color" />
-        <attr name="notePinColor" format="color" />
-
-        <!-- Text Size -->
-        <attr name="noteTitleTextSize" format="dimension" />
+        <!-- Basics -->
+        <attr name="noteElevationColor" format="color" />
+        <attr name="noteElevation" format="dimension" />
+        <attr name="noteDisabledAlpha" format="float" />
+        <attr name="noteCornerRadius" format="dimension" />
+        <attr name="noteBackgroundColor" format="color" />
+        <attr name="noteInnerPadding" format="dimension" />
+        <!-- Text -->
+        <attr name="noteDescriptionColor" format="color" />
+        <attr name="noteDateColor" format="color" />
         <attr name="noteDescriptionTextSize" format="dimension" />
         <attr name="noteDateTextSize" format="dimension" />
-
-        <!-- Shape -->
-        <attr name="noteCornerRadius" format="dimension" />
-        <attr name="noteElevation" format="dimension" />
-
+        <!-- Header -->
+        <attr name="noteHeaderHeight" format="dimension" />
+        <attr name="noteHeaderCornerRadius" format="dimension" />
+        <attr name="noteHeaderBackgroundColor" format="color" />
+        <attr name="noteTitleColor" format="color" />
+        <attr name="noteTitleTextSize" format="dimension" />
+        <!-- Pin -->
+        <attr name="noteIconSize" format="dimension" />
+        <attr name="noteIconColor" format="color" />
+        <attr name="notePinBackgroundColor" format="color" />
+        <attr name="notePinIcon" format="reference" />
+        <attr name="noteUnpinIcon" format="reference" />
+        <attr name="notePinSize" format="dimension" />
+        <attr name="notePinPadding" format="dimension" />
+        <!-- Indicator -->
+        <attr name="noteReadIndicatorTextColor" format="color" />
+        <attr name="noteReadIndicatorColor" format="color" />
+        <attr name="noteUnreadIndicatorTextColor" format="color" />
+        <attr name="noteUnreadIndicatorColor" format="color" />
+        <attr name="noteReadIndicatorText" format="reference" />
+        <attr name="noteUnreadIndicatorText" format="reference" />
+        <attr name="noteIndicatorCornerRadius" format="reference" />
+        <attr name="noteIndicatorTextSize" format="dimension" />
+        <attr name="noteIndicatorWidth" format="dimension" />
+        <attr name="noteIndicatorHeight" format="dimension" />
         <!-- Style -->
         <attr name="noteViewStyle" format="reference" />
     </declare-styleable>

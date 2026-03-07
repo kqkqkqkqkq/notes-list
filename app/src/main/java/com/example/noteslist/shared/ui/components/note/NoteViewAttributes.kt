@@ -1,18 +1,35 @@
 package com.example.noteslist.shared.ui.components.note
 
-import androidx.core.graphics.toColorInt
+import android.content.res.TypedArray
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewColors
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewColors.Companion.initColors
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewEffects
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewEffects.Companion.initEffects
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewHeader
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewHeader.Companion.initHeader
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewIcons
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewIcons.Companion.initIcons
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewIndicators
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewIndicators.Companion.initIndicators
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewSizes
+import com.example.noteslist.shared.ui.components.note.attributes.NoteViewSizes.Companion.initSizes
 
 data class NoteViewAttributes(
-    val headerBackgroundActiveColor: Int = "#F5F5F5".toColorInt(),
-    val backgroundActiveColor: Int = "#F5F5F5".toColorInt(),
-    val titleActiveColor: Int = "#333333".toColorInt(),
-    val descriptionActiveColor: Int = "#666666".toColorInt(),
-    val dateActiveColor: Int = "#999999".toColorInt(),
-    val readIndicatorActiveColor: Int = "#4CAF50".toColorInt(),
-    val pinColor: Int = "#FFC107".toColorInt(),
-    val titleTextSize: Float = 16f,
-    val descriptionTextSize: Float = 14f,
-    val dateTextSize: Float = 10f,
-    val cornerRadius: Float = 12f,
-    val elevation: Float = 4f,
-)
+    val colors: NoteViewColors = NoteViewColors(),
+    val icons: NoteViewIcons = NoteViewIcons(),
+    val sizes: NoteViewSizes = NoteViewSizes(),
+    val indicators: NoteViewIndicators = NoteViewIndicators(),
+    val header: NoteViewHeader = NoteViewHeader(),
+    val effects: NoteViewEffects = NoteViewEffects(),
+) {
+    companion object {
+        fun init(attributes: NoteViewAttributes, arr: TypedArray) = NoteViewAttributes(
+            colors = initColors(attributes.colors, arr),
+            icons = initIcons(attributes.icons, arr),
+            sizes = initSizes(attributes.sizes, arr),
+            indicators = initIndicators(attributes.indicators, arr),
+            header = initHeader(attributes.header, arr),
+            effects = initEffects(attributes.effects, arr)
+        )
+    }
+}

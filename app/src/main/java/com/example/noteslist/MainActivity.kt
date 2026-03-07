@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.noteslist.databinding.ActivityMainBinding
+import com.example.noteslist.shared.ui.components.note.NoteViewClick
 import com.example.noteslist.shared.ui.components.note.NoteViewData
 import kotlinx.datetime.LocalDate
 
@@ -19,14 +20,32 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+
+        @Suppress("MagicNumber")
+        val year = 2024
+        @Suppress("MagicNumber")
+        val month = 1
+        @Suppress("MagicNumber")
+        val day = 15
+
         val noteView = binding.noteView
         val note = NoteViewData(
-            title = "Моя заметка",
-            description = "Это длинное описание заметки, которое будет обрезано после двух строк с эффектом затухания...",
-            date = LocalDate(2024, 1, 15),
+            title = "Моя заметка с очень очень очень очень длинным названием",
+            description = "Это очень длинное описание заметки, которое будет обрезано...",
+            date = LocalDate(year, month, day),
             isRead = false,
             isPinned = true
         )
+
         noteView.setNote(note)
+        noteView.click = object : NoteViewClick {
+            override fun onNoteRead(isRead: Boolean) {
+                noteView.setNote(note.copy(isRead = isRead))
+            }
+
+            override fun onPin(isPinned: Boolean) {
+                noteView.setNote(note.copy(isPinned = isPinned))
+            }
+        }
     }
 }
