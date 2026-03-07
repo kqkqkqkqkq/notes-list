@@ -1,7 +1,6 @@
 package com.example.noteslist
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -21,12 +20,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-
-        @Suppress("MagicNumber")
         val year = 2024
-        @Suppress("MagicNumber")
         val month = 1
-        @Suppress("MagicNumber")
         val day = 15
 
         val noteView = binding.noteView
@@ -43,13 +38,11 @@ class MainActivity : AppCompatActivity() {
             override fun onNoteRead(isRead: Boolean) {
                 note = note.copy(isRead = isRead)
                 noteView.setNote(note)
-                Log.e("MAIN READ", note.toString())
             }
 
             override fun onPin(isPinned: Boolean) {
                 note = note.copy(isPinned = isPinned)
                 noteView.setNote(note)
-                Log.e("MAIN PIN", note.toString())
             }
         }
     }

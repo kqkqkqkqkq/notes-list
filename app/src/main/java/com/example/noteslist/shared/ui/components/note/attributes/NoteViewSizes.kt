@@ -10,8 +10,6 @@ data class NoteViewSizes(
     val descriptionText: Float = 50f,
     val dateText: Float = 50f,
     val indicatorText: Float = 40f,
-    val indicatorWidth: Float = 120f,
-    val indicatorHeight: Float = 80f,
 ) {
     companion object {
         fun initSizes(sizes: NoteViewSizes, arr: TypedArray) = NoteViewSizes(
@@ -38,14 +36,6 @@ data class NoteViewSizes(
             indicatorText = arr.getDimension(
                 R.styleable.NoteView_noteIndicatorTextSize,
                 sizes.indicatorText,
-            ),
-            indicatorHeight = arr.getDimension(
-                R.styleable.NoteView_noteIndicatorHeight,
-                sizes.indicatorHeight,
-            ),
-            indicatorWidth = arr.getDimension(
-                R.styleable.NoteView_noteIndicatorWidth,
-                sizes.indicatorWidth,
             ),
         )
     }

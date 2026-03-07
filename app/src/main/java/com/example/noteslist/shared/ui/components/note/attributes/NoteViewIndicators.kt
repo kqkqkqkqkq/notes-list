@@ -12,6 +12,7 @@ data class NoteViewIndicators(
     val unreadIndicatorColor: Int = "#33D62525".toColorInt(),
     val unreadIndicatorText: Int = R.string.note_unread,
     val indicatorCornerRadius: Float = 20f,
+    val indicatorInnerPadding: Float = 20f,
 ) {
     companion object {
         fun initIndicators(indicators: NoteViewIndicators, arr: TypedArray) = NoteViewIndicators(
@@ -42,6 +43,10 @@ data class NoteViewIndicators(
             indicatorCornerRadius = arr.getDimension(
                 R.styleable.NoteView_noteIndicatorCornerRadius,
                 indicators.indicatorCornerRadius,
+            ),
+            indicatorInnerPadding = arr.getDimension(
+                R.styleable.NoteView_noteIndicatorInnerPadding,
+                indicators.indicatorInnerPadding,
             ),
         )
     }

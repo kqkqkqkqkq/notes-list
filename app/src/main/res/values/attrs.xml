@@ -4,7 +4,7 @@
         <!-- Basics -->
         <attr name="noteElevationColor" format="color" />
         <attr name="noteElevation" format="dimension" />
-        <attr name="noteDisabledAlpha" format="float" />
+        <attr name="noteAlpha" format="float" />
         <attr name="noteCornerRadius" format="dimension" />
         <attr name="noteBackgroundColor" format="color" />
         <attr name="noteInnerPadding" format="dimension" />
@@ -36,9 +36,6 @@
         <attr name="noteUnreadIndicatorText" format="reference" />
         <attr name="noteIndicatorCornerRadius" format="reference" />
         <attr name="noteIndicatorTextSize" format="dimension" />
-        <attr name="noteIndicatorWidth" format="dimension" />
-        <attr name="noteIndicatorHeight" format="dimension" />
-        <!-- Style -->
-        <attr name="noteViewStyle" format="reference" />
+        <attr name="noteIndicatorInnerPadding" format="dimension" />
     </declare-styleable>
 </resources>

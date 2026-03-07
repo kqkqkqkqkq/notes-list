@@ -327,8 +327,8 @@ class NoteView @JvmOverloads constructor(
             textBounds,
         )
 
-        val rectWidth = textBounds.width() + INDICATOR_INNER_PADDING * 2
-        val rectHeight = textBounds.height() + INDICATOR_INNER_PADDING * 2
+        val rectWidth = textBounds.width() + attributes.indicators.indicatorInnerPadding * 2
+        val rectHeight = textBounds.height() + attributes.indicators.indicatorInnerPadding * 2
         val cornerRadius = attributes.indicators.indicatorCornerRadius
 
         val rectX = width - BACKGROUND_MARGIN - rectWidth - TEXT_HORIZONTAL_PADDING
@@ -398,7 +398,6 @@ class NoteView @JvmOverloads constructor(
         const val TEXT_HORIZONTAL_PADDING = 40f
         const val DESCRIPTION_TOP_PADDING = 40f
         const val BOTTOM_PADDING = 40f
-        const val INDICATOR_INNER_PADDING = 20f
         const val PADDING_BETWEEN_TITLE_AND_INDICATOR = 50f
         const val DESCRIPTION_MAX_LINES = 2
         const val TEXT_VERTICAL_SPACING = 16f

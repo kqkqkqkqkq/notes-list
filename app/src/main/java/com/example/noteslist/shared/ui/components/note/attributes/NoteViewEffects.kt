@@ -13,7 +13,7 @@ data class NoteViewEffects(
     companion object {
         fun initEffects(effects: NoteViewEffects, arr: TypedArray) = NoteViewEffects(
             alpha = arr.getFloat(
-                R.styleable.NoteView_noteDisabledAlpha,
+                R.styleable.NoteView_noteAlpha,
                 effects.alpha,
             ),
             innerPadding = arr.getDimension(
