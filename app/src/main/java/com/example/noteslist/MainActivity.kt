@@ -1,6 +1,7 @@
 package com.example.noteslist
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -29,22 +30,26 @@ class MainActivity : AppCompatActivity() {
         val day = 15
 
         val noteView = binding.noteView
-        val note = NoteViewData(
+        var note = NoteViewData(
             title = "Моя заметка с очень очень очень очень длинным названием",
             description = "Это очень длинное описание заметки, которое будет обрезано...",
             date = LocalDate(year, month, day),
             isRead = false,
-            isPinned = true
+            isPinned = false
         )
 
         noteView.setNote(note)
         noteView.click = object : NoteViewClick {
             override fun onNoteRead(isRead: Boolean) {
-                noteView.setNote(note.copy(isRead = isRead))
+                note = note.copy(isRead = isRead)
+                noteView.setNote(note)
+                Log.e("MAIN READ", note.toString())
             }
 
             override fun onPin(isPinned: Boolean) {
-                noteView.setNote(note.copy(isPinned = isPinned))
+                note = note.copy(isPinned = isPinned)
+                noteView.setNote(note)
+                Log.e("MAIN PIN", note.toString())
             }
         }
     }

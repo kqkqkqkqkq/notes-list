@@ -103,24 +103,20 @@ class NoteView @JvmOverloads constructor(
 
     fun setNote(newNote: NoteViewData) {
         note = newNote
+        alphaValue = if (note.isRead) attributes.effects.alpha else 1f
+        currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
         requestLayout()
     }
 
     private fun onNoteClicked() {
-//        Log.d("NOTE", "Note Clicked")
-        click?.onNoteRead(!note.isRead)
         alphaValue = if (note.isRead) attributes.effects.alpha else 1f
+        click?.onNoteRead(!note.isRead)
         invalidate()
     }
 
     private fun onPinClicked() {
-//        Log.d("PIN", "Pin Clicked")
+        currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
         click?.onPin(!note.isPinned)
-        currentPinIcon = if (note.isPinned) {
-            attributes.icons.unpin
-        } else {
-            attributes.icons.pin
-        }
         invalidate()
     }
 
