@@ -32,13 +32,13 @@
     <style name="NoteView.Read" parent="NoteView">
         <item name="noteBackgroundColor">#F5F5F5</item>
         <item name="noteHeaderBackgroundColor">#757575</item>
-        <item name="notePinBackgroundColor">#757575</item>
+        <item name="notePinBackgroundColor">#F5F5F5</item>
 
         <item name="noteTitleColor">#F5F5F5</item>
         <item name="noteDescriptionColor">#9E9E9E</item>
         <item name="noteDateColor">#BDBDBD</item>
 
-        <item name="noteIconColor">#F5F5F5</item>
+        <item name="noteIconColor">#757575</item>
 
         <item name="noteReadIndicatorTextColor">#4BD625</item>
         <item name="noteReadIndicatorColor">#1A4BD625</item>
