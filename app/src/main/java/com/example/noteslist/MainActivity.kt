@@ -1,8 +1,7 @@
 package com.example.noteslist
 
 import android.os.Bundle
-import android.util.Log
-import android.util.Log.i
+import android.os.StrictMode
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
@@ -27,30 +26,27 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val notes = NotesMock.notes
+        val notes = NotesMock.notes.toMutableList()
 
         val noteStackView = binding.noteStack
 
         noteStackView.click = object : NoteStackClick {
-            override fun onStackClickListener() {
-                Log.e("STACK", "Click Stack")
-            }
-
             override fun onNoteClickListener(position: Int, isRead: Boolean) {
-                // TODO("update notes")
-                Log.e("NOTE CLICK", "Note changed on position $position")
+                val currentNote = notes[position]
+                notes[position] = currentNote.copy(isRead = isRead)
+                noteStackView.updateNote(position, notes[position].toNoteViewData())
             }
 
             override fun onPinClickListener(position: Int, isPinned: Boolean) {
-                // TODO("update notes")
-                Log.e("PIN CLICK", "PIN changed on position $position")
+                val currentNote = notes[position]
+                notes[position] = currentNote.copy(isPinned = isPinned)
+                noteStackView.updateNote(position, notes[position].toNoteViewData())
             }
-
         }
 
         noteStackView.setNotes(
             object : NoteStackAdapter {
-                override fun getItemCount() = 3
+                override fun getItemCount() = notes.size
 
                 override fun onCreateView(parent: ViewGroup, position: Int): NoteView {
                     val noteView = LayoutInflater
@@ -63,12 +59,16 @@ class MainActivity : AppCompatActivity() {
             },
         )
     }
+
+    companion object {
+        const val APP_LOG_TAG = "APP"
+    }
 }
 
 fun NoteUio.toNoteViewData() = NoteViewData(
     title = title.orEmpty(),
     description = description.orEmpty(),
-    date = date,
+    date = date?.date,
     isRead = isRead,
     isPinned = isPinned,
 )

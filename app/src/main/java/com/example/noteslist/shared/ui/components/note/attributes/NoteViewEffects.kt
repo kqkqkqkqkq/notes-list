@@ -4,7 +4,7 @@ import android.content.res.TypedArray
 import com.example.noteslist.R
 
 data class NoteViewEffects(
-    val alpha: Float = 0.3f,
+    val alpha: Float = 1f,
     val innerPadding: Float = 8f,
     val pinPadding: Float = 30f,
     val cornerRadius: Float = 36f,

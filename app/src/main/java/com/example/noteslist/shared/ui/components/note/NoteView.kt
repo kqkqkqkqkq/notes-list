@@ -22,17 +22,16 @@ class NoteView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
+    var click: NoteViewClick? = null
     private var note = NoteViewData()
     private var attributes = NoteViewAttributes()
     private var paints = NoteViewPaints()
-
-    var click: NoteViewClick? = null
-
     private var notePath = Path()
     private var pinPath = Path()
     private var headerPath = Path()
     private var alphaValue = 1f
     private var currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+    private var currentStyle: Int = R.style.NoteView
 
     init {
         attrs?.let {
@@ -105,12 +104,14 @@ class NoteView @JvmOverloads constructor(
         note = newNote
         alphaValue = if (note.isRead) attributes.effects.alpha else 1f
         currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+        updateStyleBasedOnReadState()
         requestLayout()
     }
 
     private fun onNoteClicked() {
         alphaValue = if (note.isRead) attributes.effects.alpha else 1f
         click?.onNoteRead(!note.isRead)
+        updateStyleBasedOnReadState()
         invalidate()
     }
 
@@ -121,29 +122,28 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun calculateDesiredWidth(): Float {
+        val backgroundMargin = attributes.effects.elevation
         val titleWidth = paints.titlePaint.measureText(note.title)
         val descriptionWidth = paints.descriptionPaint.measureText(note.description)
         val dateWidth = paints.datePaint.measureText(note.date.toString())
 
         val maxContentWidth = maxOf(titleWidth, descriptionWidth, dateWidth)
-        val horizontalPadding = BACKGROUND_MARGIN * 2
+        val horizontalPadding = backgroundMargin * 2
 
         return maxContentWidth + horizontalPadding
     }
 
     private fun calculateDesiredHeight(): Float {
+        val backgroundMargin = attributes.effects.elevation
         val titleHeight = getTextHeight(note.title, paints.titlePaint)
         val descriptionHeight = getTextHeight(note.description, paints.descriptionPaint)
         val dateHeight = getTextHeight(note.date.toString(), paints.datePaint)
 
-        val topPadding = BACKGROUND_MARGIN
-        val bottomPadding = BACKGROUND_MARGIN
-
-        return topPadding +
+        return backgroundMargin +
                 titleHeight + TEXT_VERTICAL_SPACING +
                 descriptionHeight + TEXT_VERTICAL_SPACING +
                 dateHeight +
-                bottomPadding
+                backgroundMargin
     }
 
     private fun getTextHeight(text: String, paint: TextPaint): Float {
@@ -153,20 +153,20 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawNoteBackground(canvas: Canvas) {
+        val backgroundMargin = attributes.effects.elevation
         val pinSize = attributes.sizes.pin
         val cornerRadius = attributes.effects.cornerRadius
-        val mainRectLeft = BACKGROUND_MARGIN
-        val mainRectRight = width - BACKGROUND_MARGIN
-        val mainRectBottom = height - BACKGROUND_MARGIN
+        val mainRectRight = width - backgroundMargin
+        val mainRectBottom = height - backgroundMargin
 
         notePath.apply {
-            moveTo(mainRectLeft + cornerRadius, BACKGROUND_MARGIN)
-            lineTo(mainRectRight - cornerRadius, BACKGROUND_MARGIN)
+            moveTo(backgroundMargin + cornerRadius, backgroundMargin)
+            lineTo(mainRectRight - cornerRadius, backgroundMargin)
             quadTo(
                 mainRectRight,
-                BACKGROUND_MARGIN,
+                backgroundMargin,
                 mainRectRight,
-                BACKGROUND_MARGIN + cornerRadius,
+                backgroundMargin + cornerRadius,
             )
             lineTo(mainRectRight, mainRectBottom - pinSize - cornerRadius)
             quadTo(
@@ -189,10 +189,12 @@ class NoteView @JvmOverloads constructor(
                 mainRectRight - pinSize - cornerRadius,
                 mainRectBottom,
             )
-            lineTo(mainRectLeft + cornerRadius, mainRectBottom)
-            quadTo(mainRectLeft, mainRectBottom, mainRectLeft, mainRectBottom - cornerRadius)
-            lineTo(mainRectLeft, BACKGROUND_MARGIN + cornerRadius)
-            quadTo(mainRectLeft, BACKGROUND_MARGIN, mainRectLeft + cornerRadius, BACKGROUND_MARGIN)
+            lineTo(backgroundMargin + cornerRadius, mainRectBottom)
+            quadTo(backgroundMargin, mainRectBottom, backgroundMargin, mainRectBottom - cornerRadius)
+            lineTo(backgroundMargin, backgroundMargin + cornerRadius)
+            quadTo(
+                backgroundMargin, backgroundMargin,
+                backgroundMargin + cornerRadius, backgroundMargin)
             close()
         }
 
@@ -200,13 +202,14 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawPinBackground(canvas: Canvas) {
+        val backgroundMargin = attributes.effects.elevation
         val cornerRadius = attributes.effects.cornerRadius
-        val mainRectRight = width - BACKGROUND_MARGIN
-        val mainRectBottom = height - BACKGROUND_MARGIN
+        val mainRectRight = width - backgroundMargin
+        val mainRectBottom = height - backgroundMargin
 
         val smallRectSize = attributes.sizes.pin - attributes.effects.pinPadding
-        val smallRectLeft = width - BACKGROUND_MARGIN - smallRectSize
-        val smallRectTop = height - BACKGROUND_MARGIN - smallRectSize
+        val smallRectLeft = width - backgroundMargin - smallRectSize
+        val smallRectTop = height - backgroundMargin - smallRectSize
 
         pinPath.apply {
             addRoundRect(
@@ -258,11 +261,10 @@ class NoteView @JvmOverloads constructor(
         val headerHeight = attributes.header.headerHeight
         val topCornerRadius = attributes.effects.cornerRadius
         val bottomCornerRadius = attributes.header.headerCornerRadius
+        val backgroundMargin = attributes.effects.elevation
 
-        val headerLeft = BACKGROUND_MARGIN
-        val headerTop = BACKGROUND_MARGIN
-        val headerRight = width - BACKGROUND_MARGIN
-        val headerBottom = BACKGROUND_MARGIN + headerHeight
+        val headerRight = width - backgroundMargin
+        val headerBottom = backgroundMargin + headerHeight
 
         val radius = floatArrayOf(
             topCornerRadius, topCornerRadius,
@@ -273,7 +275,7 @@ class NoteView @JvmOverloads constructor(
 
         headerPath.apply {
             addRoundRect(
-                headerLeft, headerTop, headerRight, headerBottom,
+                backgroundMargin, backgroundMargin, headerRight, headerBottom,
                 radius,
                 Path.Direction.CW,
             )
@@ -286,12 +288,13 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawTitle(canvas: Canvas, headerHeight: Float) {
+        val backgroundMargin = attributes.effects.elevation
         val indicatorSize = attributes.sizes.indicatorText
-        val titleX = BACKGROUND_MARGIN + TEXT_HORIZONTAL_PADDING
+        val titleX = backgroundMargin + TEXT_HORIZONTAL_PADDING
         val titleY =
-            BACKGROUND_MARGIN + headerHeight / 2 - (paints.titlePaint.descent() + paints.titlePaint.ascent()) / 2
+            backgroundMargin + headerHeight / 2 - (paints.titlePaint.descent() + paints.titlePaint.ascent()) / 2
 
-        val availableWidth = width - BACKGROUND_MARGIN * 2 -
+        val availableWidth = width - backgroundMargin * 2 -
                 TEXT_HORIZONTAL_PADDING * 2 * 2 - PADDING_BETWEEN_TITLE_AND_INDICATOR - indicatorSize
 
         val titleText = if (paints.titlePaint.measureText(note.title) > availableWidth) {
@@ -309,6 +312,7 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawIndicator(canvas: Canvas, headerHeight: Float) {
+        val backgroundMargin = attributes.effects.elevation
         val indicatorRes = if (note.isRead)
             attributes.indicators.readIndicatorText else attributes.indicators.unreadIndicatorText
 
@@ -331,8 +335,8 @@ class NoteView @JvmOverloads constructor(
         val rectHeight = textBounds.height() + attributes.indicators.indicatorInnerPadding * 2
         val cornerRadius = attributes.indicators.indicatorCornerRadius
 
-        val rectX = width - BACKGROUND_MARGIN - rectWidth - TEXT_HORIZONTAL_PADDING
-        val rectY = BACKGROUND_MARGIN + headerHeight / 2 - rectHeight / 2
+        val rectX = width - backgroundMargin - rectWidth - TEXT_HORIZONTAL_PADDING
+        val rectY = backgroundMargin + headerHeight / 2 - rectHeight / 2
 
         val indicatorPath = Path().apply {
             addRoundRect(
@@ -351,10 +355,11 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawDescription(canvas: Canvas) {
+        val backgroundMargin = attributes.effects.elevation
         val headerHeight = attributes.header.headerHeight
-        val dateTop = height - BACKGROUND_MARGIN - BOTTOM_PADDING - paints.datePaint.textSize
+        val dateTop = height - backgroundMargin - BOTTOM_PADDING - paints.datePaint.textSize
 
-        val descTop = BACKGROUND_MARGIN + headerHeight + DESCRIPTION_TOP_PADDING
+        val descTop = backgroundMargin + headerHeight + DESCRIPTION_TOP_PADDING
         val availableHeight = dateTop - descTop - DESCRIPTION_TOP_PADDING
 
         val lineHeight = -paints.descriptionPaint.fontMetrics.ascent +
@@ -364,9 +369,9 @@ class NoteView @JvmOverloads constructor(
         val maxLines = (availableHeight / lineHeight).toInt().coerceAtLeast(1)
             .coerceAtMost(DESCRIPTION_MAX_LINES)
 
-        val descX = BACKGROUND_MARGIN + TEXT_HORIZONTAL_PADDING
-        val pinRightEdge = width - BACKGROUND_MARGIN - attributes.sizes.pin
-        val maxWidth = (pinRightEdge - BACKGROUND_MARGIN - TEXT_HORIZONTAL_PADDING * 2).toInt()
+        val descX = backgroundMargin + TEXT_HORIZONTAL_PADDING
+        val pinRightEdge = width - backgroundMargin - attributes.sizes.pin
+        val maxWidth = (pinRightEdge - backgroundMargin - TEXT_HORIZONTAL_PADDING * 2).toInt()
 
         val staticLayout = StaticLayout.Builder.obtain(
             note.description, 0, note.description.length,
@@ -385,16 +390,27 @@ class NoteView @JvmOverloads constructor(
 
     private fun drawDate(canvas: Canvas) {
         note.date?.let { date ->
-            val dateX = BACKGROUND_MARGIN + TEXT_HORIZONTAL_PADDING
-            val dateY = height - BACKGROUND_MARGIN - BOTTOM_PADDING
+            val backgroundMargin = attributes.effects.elevation
+            val dateX = backgroundMargin + TEXT_HORIZONTAL_PADDING
+            val dateY = height - backgroundMargin - BOTTOM_PADDING
 
             val dateText = date.format(DateFormat.FORMAT)
             canvas.drawText(dateText, dateX, dateY, paints.datePaint)
         }
     }
 
+    private fun updateStyleBasedOnReadState() {
+        currentStyle = if (note.isRead) R.style.NoteView_Read else R.style.NoteView_Unread
+        val arr = context.obtainStyledAttributes(currentStyle, R.styleable.NoteView)
+        try {
+            attributes = NoteViewAttributes.init(attributes, arr)
+            paints = NoteViewPaints.init(attributes)
+        } finally {
+            arr.recycle()
+        }
+    }
+
     companion object {
-        const val BACKGROUND_MARGIN = 50f
         const val TEXT_HORIZONTAL_PADDING = 40f
         const val DESCRIPTION_TOP_PADDING = 40f
         const val BOTTOM_PADDING = 40f
