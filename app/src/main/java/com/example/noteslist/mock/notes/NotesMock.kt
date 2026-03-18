@@ -1,12 +1,13 @@
 package com.example.noteslist.mock.notes
 
-import com.example.noteslist.feature.main.NoteUio
+import com.example.noteslist.core.notes.entities.NoteDbo
+import com.example.noteslist.feature.main.models.NoteUio
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 
 object NotesMock {
-    val notes = listOf(
-        NoteUio(
+    val notes = mutableListOf(
+        NoteDbo(
             0,
             "Важная встреча",
             "Необходимо встретится с разрабами и представителями других команд и обсудить дальнейшие действия",
@@ -14,7 +15,7 @@ object NotesMock {
             false,
             true,
         ),
-        NoteUio(
+        NoteDbo(
             1,
             "Собака",
             "Купить новый ошейник",
@@ -22,7 +23,7 @@ object NotesMock {
             false,
             false,
         ),
-        NoteUio(
+        NoteDbo(
             2,
             "Не забыть",
             "Нужно что-то не забыть",
@@ -30,7 +31,7 @@ object NotesMock {
             false,
             false,
         ),
-        NoteUio(
+        NoteDbo(
             3,
             "База клиентов",
             "Сформировать общую базу со всеми клиентами",

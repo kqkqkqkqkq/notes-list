@@ -1,4 +1,4 @@
-package com.example.noteslist.feature.main
+package com.example.noteslist.feature.main.models
 
 import kotlinx.datetime.LocalDateTime
 

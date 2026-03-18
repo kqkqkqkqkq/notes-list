@@ -5,7 +5,6 @@ import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
 import android.view.MotionEvent
-import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.TextView
@@ -13,8 +12,6 @@ import androidx.core.view.isGone
 import com.example.noteslist.R
 import com.example.noteslist.shared.ui.components.note.NoteView
 import com.example.noteslist.shared.ui.components.note.NoteViewClick
-import com.example.noteslist.shared.ui.components.note.NoteViewData
-import androidx.core.graphics.toColorInt
 
 class NoteStackView @JvmOverloads constructor(
     context: Context,
@@ -147,7 +144,14 @@ class NoteStackView @JvmOverloads constructor(
         }
     }
 
+    // TODO("rework adapter api it need to be like recycler view adapter")
     fun setNotes(adapter: NoteStackAdapter) {
+        removeAllViews()
+        noteViews.clear()
+
+        setupTextView()
+        addView(collapseTextView)
+
         val currentNotesSize = minOf(MAX_NOTES_SIZE, adapter.getItemCount())
         notesAdapter = adapter
         notesAdapter?.let { adapter ->
@@ -167,10 +171,6 @@ class NoteStackView @JvmOverloads constructor(
             }
         }
         requestLayout()
-    }
-
-    fun updateNote(position: Int, data: NoteViewData) {
-        noteViews.getOrNull(position)?.setNote(data)
     }
 
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
