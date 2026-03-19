@@ -2,10 +2,9 @@ package com.example.noteslist.feature.main
 
 import androidx.lifecycle.ViewModel
 import com.example.noteslist.core.notes.LocalNoteRepository
-import com.example.noteslist.domain.notes.usecases.GetNotesUseCase
+import com.example.noteslist.domain.notes.usecases.GetNotesSplitByDateUseCase
 import com.example.noteslist.domain.notes.usecases.UpdateNoteUseCase
 import com.example.noteslist.feature.main.models.NoteUio
-import com.example.noteslist.utils.mapper.note.toNote
 import com.example.noteslist.utils.mapper.note.toNoteUio
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,7 +16,9 @@ import kotlinx.coroutines.launch
 
 // TODO("create di for creating objects and viewModel provider")
 class MainViewModel(
-    private val getNotesUseCase: GetNotesUseCase = GetNotesUseCase(LocalNoteRepository()),
+    private val getNotesSplitByDateUseCase: GetNotesSplitByDateUseCase = GetNotesSplitByDateUseCase(
+        LocalNoteRepository(),
+    ),
     private val updateNoteUseCase: UpdateNoteUseCase = UpdateNoteUseCase(LocalNoteRepository()),
 ) : ViewModel() {
 
@@ -30,7 +31,7 @@ class MainViewModel(
 
     fun onAction(action: MainAction) {
         when (action) {
-            MainAction.GetNotes -> getNotes()
+            is MainAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
             is MainAction.UpdateNote -> updateNote(action.note)
         }
     }
@@ -40,12 +41,22 @@ class MainViewModel(
         viewModelScope.cancel()
     }
 
-    private fun getNotes() {
+    private fun getNotesSplitByDate(chunkSize: Int) {
         viewModelScope.launch {
             _mainState.emit(MainState.Loading)
-            getNotesUseCase()
+            getNotesSplitByDateUseCase(chunkSize)
                 .onSuccess { notes ->
-                    _mainState.emit(MainState.Content(MainContent(notes.map { it.toNoteUio() })))
+                    _mainState.emit(
+                        MainState.Content(
+                            MainContent(
+                                notes.map { notes ->
+                                    notes.map { note ->
+                                        note.toNoteUio()
+                                    }
+                                },
+                            ),
+                        ),
+                    )
                 }
                 .onFailure { e ->
                     _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
@@ -54,22 +65,22 @@ class MainViewModel(
     }
 
     private fun updateNote(note: NoteUio) {
-        viewModelScope.launch {
-            updateNoteUseCase(note.toNote())
-                .onSuccess { note ->
-                    val updatedNote = note.toNoteUio()
-                    if (_mainState.value is MainState.Content) {
-                        val notes = (_mainState.value as MainState.Content).content.notes
-                        val updatedNotes =
-                            notes.map { if (it.id == updatedNote.id) updatedNote else it }
-                        _mainState.emit(MainState.Content(MainContent(updatedNotes)))
-                    } else {
-                        _mainState.emit(MainState.Error("Unknown state"))
-                    }
-                }
-                .onFailure { e ->
-                    _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
-                }
-        }
+//        viewModelScope.launch {
+//            updateNoteUseCase(note.toNote())
+//                .onSuccess { note ->
+//                    val updatedNote = note.toNoteUio()
+//                    if (_mainState.value is MainState.Content) {
+//                        val notes = (_mainState.value as MainState.Content).content.notes
+//                        val updatedNotes =
+//                            notes.map { if (it.id == updatedNote.id) updatedNote else it }
+//                        _mainState.emit(MainState.Content(MainContent(updatedNotes)))
+//                    } else {
+//                        _mainState.emit(MainState.Error("Unknown state"))
+//                    }
+//                }
+//                .onFailure { e ->
+//                    _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
+//                }
+//        }
     }
 }

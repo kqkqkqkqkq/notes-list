@@ -7,21 +7,16 @@
     android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
-    <com.example.noteslist.shared.ui.components.stack.NoteStackView
-        android:id="@+id/noteStack"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/notesRecycler"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:stackTopOffset="24dp"
-        app:stackLeftOffset="24dp"
-        app:stackSpace="2dp"
-        app:stackText="@string/collapse"
-        app:stackTextColor="#7A7A7A"
-
-        android:layout_margin="12dp"
+        app:layout_constraintEnd_toStartOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+    </androidx.recyclerview.widget.RecyclerView>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
