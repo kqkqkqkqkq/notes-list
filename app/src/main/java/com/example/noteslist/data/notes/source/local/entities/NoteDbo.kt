@@ -1,4 +1,4 @@
-package com.example.noteslist.core.notes.entities
+package com.example.noteslist.data.notes.source.local.entities
 
 import kotlinx.datetime.LocalDateTime
 

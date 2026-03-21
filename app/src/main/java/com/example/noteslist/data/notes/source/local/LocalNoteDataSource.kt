@@ -1,16 +1,14 @@
-package com.example.noteslist.core.notes
+package com.example.noteslist.data.notes.source.local
 
-import com.example.noteslist.domain.notes.NoteRepository
+import com.example.noteslist.data.notes.source.NoteDataSource
 import com.example.noteslist.domain.notes.models.Note
 import com.example.noteslist.mock.notes.NotesMock
 import com.example.noteslist.utils.mapper.note.toNote
 import com.example.noteslist.utils.mapper.note.toNoteDbo
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
-class LocalNoteRepository : NoteRepository {
-    override suspend fun getNotes(): List<Note> = withContext(Dispatchers.IO) {
-        NotesMock.notes.map { it.toNote() }
+class LocalNoteDataSource : NoteDataSource {
+    override suspend fun getNotes(): List<Note> {
+        return NotesMock.notes.map { it.toNote() }
     }
 
     override suspend fun insertNote(note: Note): Note {
@@ -21,10 +19,10 @@ class LocalNoteRepository : NoteRepository {
         TODO("Not yet implemented")
     }
 
-    override suspend fun updateNote(note: Note): Note = withContext(Dispatchers.IO) {
+    override suspend fun updateNote(note: Note): Note {
         val index = NotesMock.notes.indexOfFirst { it.id == note.id }
         require(index != -1) { "Note with id ${note.id} not found" }
         NotesMock.notes[index] = note.toNoteDbo()
-        note
+        return note
     }
 }

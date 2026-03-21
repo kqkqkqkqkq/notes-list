@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/note_item"
     android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     app:noteIconSize="36dp"
     app:notePinSize="48dp"
     app:noteHeaderHeight="32dp"
@@ -11,7 +12,6 @@
     app:noteDateTextSize="12sp"
     app:noteDescriptionTextSize="12sp"
     app:noteIndicatorTextSize="12sp"
-    app:noteIndicatorInnerPadding="6dp"
-    android:layout_height="128dp">
+    app:noteIndicatorInnerPadding="6dp">
 
 </com.example.noteslist.shared.ui.components.note.NoteView>

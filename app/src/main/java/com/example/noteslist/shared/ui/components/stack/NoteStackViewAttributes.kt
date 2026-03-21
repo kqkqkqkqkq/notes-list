@@ -5,9 +5,9 @@ import androidx.core.graphics.toColorInt
 import com.example.noteslist.R
 
 data class NoteStackViewAttributes(
-    val leftOffset: Float = 0f,
-    val topOffset: Float = 0f,
-    val space: Float = 30f,
+    val leftOffset: Int = 0,
+    val topOffset: Int = 0,
+    val space: Int = 30,
     val textColor: Int = "#7A7A7A".toColorInt(),
     val textSize: Float = 20f,
     val text: Int = R.string.collapse,
@@ -16,16 +16,16 @@ data class NoteStackViewAttributes(
         fun init(attributes: NoteStackViewAttributes, arr: TypedArray) = NoteStackViewAttributes(
             leftOffset = arr.getDimension(
                 R.styleable.NoteStackView_stackLeftOffset,
-                attributes.leftOffset,
-            ),
+                attributes.leftOffset.toFloat(),
+            ).toInt(),
             topOffset = arr.getDimension(
                 R.styleable.NoteStackView_stackTopOffset,
-                attributes.topOffset,
-            ),
+                attributes.topOffset.toFloat(),
+            ).toInt(),
             space = arr.getDimension(
                 R.styleable.NoteStackView_stackSpace,
-                attributes.space,
-            ),
+                attributes.space.toFloat(),
+            ).toInt(),
             textColor = arr.getColor(
                 R.styleable.NoteStackView_stackTextColor,
                 attributes.textColor,

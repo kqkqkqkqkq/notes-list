@@ -1,7 +1,11 @@
 package com.example.noteslist.shared.ui.components.note
 
+import android.R.attr.lineSpacingExtra
+import android.R.attr.lineSpacingMultiplier
+import android.R.attr.maxLines
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Path
 import android.graphics.Rect
 import android.text.StaticLayout
@@ -10,10 +14,14 @@ import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.content.withStyledAttributes
 import androidx.core.graphics.withTranslation
 import com.example.noteslist.R
+import com.example.noteslist.shared.ui.components.note.NoteView.Companion.DESCRIPTION_LINE_SPACING
+import com.example.noteslist.shared.ui.components.note.NoteView.Companion.DESCRIPTION_MAX_LINES
 import com.example.noteslist.shared.ui.constants.DateFormat
 import com.example.noteslist.shared.ui.extensions.contains
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format
 
 class NoteView @JvmOverloads constructor(
@@ -23,36 +31,33 @@ class NoteView @JvmOverloads constructor(
 ) : View(context, attrs, defStyleAttr) {
 
     var click: NoteViewClick? = null
-    private var note = NoteViewData()
+
+    private var title: String = ""
+    private var description: String = ""
+    private var date: LocalDate? = null
+    private var isRead: Boolean = false
+    private var isPinned: Boolean = false
+
     private var attributes = NoteViewAttributes()
     private var paints = NoteViewPaints()
     private var notePath = Path()
     private var pinPath = Path()
     private var headerPath = Path()
     private var alphaValue = 1f
-    private var currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+    private var currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
     private var currentStyle: Int = R.style.NoteView
 
     init {
-        attrs?.let {
-            val arr = context.obtainStyledAttributes(
-                it, R.styleable.NoteView, defStyleAttr, defStyleAttr,
-            )
-            try {
-                attributes = NoteViewAttributes.init(attributes, arr)
-            } finally {
-                arr.recycle()
-            }
-        }
-        paints = NoteViewPaints.init(attributes)
+        setupAttributes(attrs)
+        setupPaints()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val elevationPadding = attributes.effects.elevation * 2
-        val desiredWidth = calculateDesiredWidth() + elevationPadding
-        val desiredHeight = calculateDesiredHeight() + elevationPadding
 
-        val width = resolveSize(desiredWidth.toInt(), widthMeasureSpec)
+        val width = resolveSize(MeasureSpec.getSize(widthMeasureSpec), widthMeasureSpec)
+
+        val desiredHeight = calculateDesiredHeight(width) + elevationPadding
         val height = resolveSize(desiredHeight.toInt(), heightMeasureSpec)
 
         setMeasuredDimension(width, height)
@@ -60,18 +65,15 @@ class NoteView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val layer = canvas.saveLayerAlpha(
-            0f, 0f, width.toFloat(), height.toFloat(),
-            (ALPHA_MAX_VALUE * alphaValue).toInt(),
-        )
+
+        setBackgroundColor(Color.GREEN)
 
         drawNoteBackground(canvas)
         drawPinBackground(canvas)
         drawHeader(canvas)
         drawDescription(canvas)
         drawDate(canvas)
-
-        canvas.restoreToCount(layer)
+        setupShadow(canvas)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -100,44 +102,46 @@ class NoteView @JvmOverloads constructor(
         return true
     }
 
-    fun setNote(newNote: NoteViewData) {
-        note = newNote
-        alphaValue = if (note.isRead) attributes.effects.alpha else 1f
-        currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+    fun updateNote(
+        title: String = this.title,
+        description: String = this.description,
+        date: LocalDate? = this.date,
+        isRead: Boolean = this.isRead,
+        isPinned: Boolean = this.isPinned
+    ) {
+        this.title = title
+        this.description = description
+        this.date = date
+        this.isRead = isRead
+        this.isPinned = isPinned
+
+        alphaValue = if (isRead) attributes.effects.alpha else 1f
+        currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
         updateStyleBasedOnReadState()
         requestLayout()
     }
 
     private fun onNoteClicked() {
-        alphaValue = if (note.isRead) attributes.effects.alpha else 1f
-        click?.onNoteRead(!note.isRead)
+        alphaValue = if (isRead) attributes.effects.alpha else 1f
+        click?.onNoteRead(!isRead)
         updateStyleBasedOnReadState()
         invalidate()
     }
 
     private fun onPinClicked() {
-        currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
-        click?.onPin(!note.isPinned)
+        currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
+        click?.onPin(!isPinned)
         invalidate()
     }
 
-    private fun calculateDesiredWidth(): Float {
+    private fun calculateDesiredHeight(availableWidth: Int): Float {
         val backgroundMargin = attributes.effects.elevation
-        val titleWidth = paints.titlePaint.measureText(note.title)
-        val descriptionWidth = paints.descriptionPaint.measureText(note.description)
-        val dateWidth = paints.datePaint.measureText(note.date.toString())
-
-        val maxContentWidth = maxOf(titleWidth, descriptionWidth, dateWidth)
-        val horizontalPadding = backgroundMargin * 2
-
-        return maxContentWidth + horizontalPadding
-    }
-
-    private fun calculateDesiredHeight(): Float {
-        val backgroundMargin = attributes.effects.elevation
-        val titleHeight = getTextHeight(note.title, paints.titlePaint)
-        val descriptionHeight = getTextHeight(note.description, paints.descriptionPaint)
-        val dateHeight = getTextHeight(note.date.toString(), paints.datePaint)
+        val titleHeight = paints.titlePaint.textSize
+        val descriptionLayout = createDescriptionLayout(availableWidth)
+//        val descriptionHeight = 300 //descriptionLayout.height.toFloat()
+        // TODO("calculate height of the description")
+        val descriptionHeight = (paints.descriptionPaint.fontMetrics.descent - paints.descriptionPaint.fontMetrics.ascent) * 4
+        val dateHeight = paints.datePaint.textSize
 
         return backgroundMargin +
                 titleHeight + TEXT_VERTICAL_SPACING +
@@ -146,14 +150,8 @@ class NoteView @JvmOverloads constructor(
                 backgroundMargin
     }
 
-    private fun getTextHeight(text: String, paint: TextPaint): Float {
-        val bounds = Rect()
-        paint.getTextBounds(text, 0, text.length, bounds)
-        return bounds.height().toFloat()
-    }
-
     private fun drawNoteBackground(canvas: Canvas) {
-        val backgroundMargin = attributes.effects.elevation
+        val backgroundMargin = attributes.effects.elevation // TODO("move margin to bottom and end from top and start")
         val pinSize = attributes.sizes.pin
         val cornerRadius = attributes.effects.cornerRadius
         val mainRectRight = width - backgroundMargin
@@ -297,15 +295,15 @@ class NoteView @JvmOverloads constructor(
         val availableWidth = width - backgroundMargin * 2 -
                 TEXT_HORIZONTAL_PADDING * 2 * 2 - PADDING_BETWEEN_TITLE_AND_INDICATOR - indicatorSize
 
-        val titleText = if (paints.titlePaint.measureText(note.title) > availableWidth) {
+        val titleText = if (paints.titlePaint.measureText(title) > availableWidth) {
             TextUtils.ellipsize(
-                note.title,
+                title,
                 paints.titlePaint,
                 availableWidth,
                 TextUtils.TruncateAt.END,
             ).toString()
         } else {
-            note.title
+            title
         }
 
         canvas.drawText(titleText, titleX, titleY, paints.titlePaint)
@@ -313,13 +311,13 @@ class NoteView @JvmOverloads constructor(
 
     private fun drawIndicator(canvas: Canvas, headerHeight: Float) {
         val backgroundMargin = attributes.effects.elevation
-        val indicatorRes = if (note.isRead)
+        val indicatorRes = if (isRead)
             attributes.indicators.readIndicatorText else attributes.indicators.unreadIndicatorText
 
-        paints.indicatorBackgroundPaint.color = if (note.isRead)
+        paints.indicatorBackgroundPaint.color = if (isRead)
             attributes.indicators.readIndicatorColor else attributes.indicators.unreadIndicatorColor
 
-        paints.indicatorTextPaint.color = if (note.isRead)
+        paints.indicatorTextPaint.color = if (isRead)
             attributes.indicators.readIndicatorTextColor else attributes.indicators.unreadIndicatorTextColor
 
         val indicatorText = context.getString(indicatorRes)
@@ -372,24 +370,17 @@ class NoteView @JvmOverloads constructor(
         val descX = backgroundMargin + TEXT_HORIZONTAL_PADDING
         val pinRightEdge = width - backgroundMargin - attributes.sizes.pin
         val maxWidth = (pinRightEdge - backgroundMargin - TEXT_HORIZONTAL_PADDING * 2).toInt()
+            .coerceAtLeast(1)
 
-        val staticLayout = StaticLayout.Builder.obtain(
-            note.description, 0, note.description.length,
-            paints.descriptionPaint, maxWidth,
-        )
-            .setMaxLines(maxLines)
-            .setEllipsize(TextUtils.TruncateAt.END)
-            .setLineSpacing(DESCRIPTION_LINE_SPACING, 1f)
-            .build()
+        val staticLayout = createDescriptionLayout(maxWidth)
 
         canvas.withTranslation(descX, descTop) {
             staticLayout.draw(this)
         }
     }
 
-
     private fun drawDate(canvas: Canvas) {
-        note.date?.let { date ->
+        date?.let { date ->
             val backgroundMargin = attributes.effects.elevation
             val dateX = backgroundMargin + TEXT_HORIZONTAL_PADDING
             val dateY = height - backgroundMargin - BOTTOM_PADDING
@@ -400,7 +391,8 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun updateStyleBasedOnReadState() {
-        currentStyle = if (note.isRead) R.style.NoteView_Read else R.style.NoteView_Unread
+        // TODO("refactor")
+        currentStyle = if (isRead) R.style.NoteView_Read else R.style.NoteView_Unread
         val arr = context.obtainStyledAttributes(currentStyle, R.styleable.NoteView)
         try {
             attributes = NoteViewAttributes.init(attributes, arr)
@@ -408,6 +400,37 @@ class NoteView @JvmOverloads constructor(
         } finally {
             arr.recycle()
         }
+    }
+
+    private fun setupAttributes(attrs: AttributeSet?) {
+        attrs?.let {
+            context.withStyledAttributes(it, R.styleable.NoteView) {
+                attributes = NoteViewAttributes.init(attributes, this)
+            }
+        }
+    }
+
+    private fun setupPaints() {
+        paints = NoteViewPaints.init(attributes)
+    }
+
+    private fun setupShadow(canvas: Canvas) {
+        val layer = canvas.saveLayerAlpha(
+            0f, 0f, width.toFloat(), height.toFloat(),
+            (ALPHA_MAX_VALUE * alphaValue).toInt(),
+        )
+        canvas.restoreToCount(layer)
+    }
+
+    private fun createDescriptionLayout(maxWidth: Int, maxLines: Int = DESCRIPTION_MAX_LINES): StaticLayout {
+        return StaticLayout.Builder.obtain(
+            description, 0, description.length,
+            paints.descriptionPaint, maxWidth
+        )
+            .setMaxLines(maxLines)
+            .setEllipsize(TextUtils.TruncateAt.END)
+            .setLineSpacing(DESCRIPTION_LINE_SPACING, 1f)
+            .build()
     }
 
     companion object {

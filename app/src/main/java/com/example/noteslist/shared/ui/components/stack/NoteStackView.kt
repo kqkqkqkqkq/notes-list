@@ -8,6 +8,7 @@ import android.view.MotionEvent
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.TextView
+import androidx.core.content.withStyledAttributes
 import androidx.core.view.isGone
 import com.example.noteslist.R
 import com.example.noteslist.shared.ui.components.note.NoteView
@@ -27,121 +28,100 @@ class NoteStackView @JvmOverloads constructor(
     private val collapseTextView = TextView(context)
 
     init {
-        attrs?.let {
-            val arr = context.obtainStyledAttributes(
-                it, R.styleable.NoteStackView, defStyleAttr, defStyleAttr,
-            )
-            try {
-                attributes = NoteStackViewAttributes.init(attributes, arr)
-            } finally {
-                arr.recycle()
-            }
-        }
+        setupAttributes(attrs)
         setupTextView()
         addView(collapseTextView)
         setupTransition()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val gap = attributes.space.toInt()
-        val topOffest = attributes.topOffset.toInt()
-        var maxWidth = 0
+        val space = attributes.space
+        val topOffest = attributes.topOffset
+
+        val maxWidth = MeasureSpec.getSize(widthMeasureSpec)
         var totalHeight = paddingTop
 
-        var noteIndex = 0
+        var firstMeasured = false
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.isGone || child == collapseTextView) continue
-            measureChild(child, widthMeasureSpec, heightMeasureSpec)
-            maxWidth = maxOf(maxWidth, child.measuredWidth)
 
-            totalHeight += if (noteIndex == 0 || isExpanded) {
+            measureChild(child, widthMeasureSpec, heightMeasureSpec)
+
+            totalHeight += if (!firstMeasured || isExpanded) {
+                firstMeasured = true
                 child.measuredHeight
             } else {
                 topOffest
             }
-            totalHeight += gap
-            noteIndex++
+            totalHeight += space
         }
 
-        val textWidthSpec = MeasureSpec.makeMeasureSpec(resolveSize(0, widthMeasureSpec), MeasureSpec.AT_MOST)
+        val textWidthSpec = MeasureSpec.makeMeasureSpec(
+            maxWidth - paddingLeft - paddingRight,
+            MeasureSpec.EXACTLY
+        )
         val textHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+
         measureChild(collapseTextView, textWidthSpec, textHeightSpec)
 
         if (isExpanded) {
-            totalHeight += collapseTextView.measuredHeight + paddingBottom
+            totalHeight += collapseTextView.measuredHeight
         }
 
-        val desiredWidth = maxWidth + paddingLeft + paddingRight
-        val desiredHeight = totalHeight
+        totalHeight += paddingBottom
+
+        val totalWidth = maxWidth + paddingLeft + paddingRight
 
         setMeasuredDimension(
-            resolveSize(desiredWidth, widthMeasureSpec),
-            resolveSize(desiredHeight, heightMeasureSpec),
+            resolveSize(totalWidth, widthMeasureSpec),
+            resolveSize(totalHeight, heightMeasureSpec),
         )
     }
 
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
-        val gap = attributes.space.toInt()
-        val leftOffset = attributes.leftOffset.toInt()
-        val topOffest = attributes.topOffset.toInt()
+
+        setBackgroundColor(Color.RED)
+
+        val space = attributes.space
+        val leftOffset = attributes.leftOffset
+        val topOffest = attributes.topOffset
+
         var childTop = paddingTop
+        val childRight = right + paddingRight
         val viewWidth = right - left
+        val availableWidth = viewWidth - paddingLeft - paddingRight
 
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.isGone || child == collapseTextView) continue
 
-            if (isExpanded) {
-                val childLeft = paddingLeft + (i * leftOffset)
+            val childLeft = if (isExpanded)
+                paddingLeft + (i * leftOffset) else maxOf(paddingLeft + (i * leftOffset), paddingLeft)
 
-                child.layout(
-                    childLeft,
-                    childTop,
-                    width - paddingRight,
-                    childTop + child.measuredHeight,
-                )
+            child.layout(
+                childLeft,
+                childTop,
+                childRight,
+                childTop + child.measuredHeight,
+            )
 
-                childTop += child.measuredHeight + gap
-            } else {
-                val childLeft = paddingLeft + (i * leftOffset)
-
-                val maxRight = viewWidth - paddingRight
-                val childRight = minOf(
-                    childLeft + child.measuredWidth,
-                    maxRight,
-                )
-
-                val adjustedLeft = maxOf(childLeft, paddingLeft)
-
-                child.layout(
-                    adjustedLeft,
-                    childTop,
-                    childRight,
-                    childTop + child.measuredHeight,
-                )
-
-                childTop += topOffest + gap
-            }
+            childTop += if (isExpanded) child.measuredHeight + space else topOffest + space
         }
-        layoutCollapseButton(viewWidth, childTop)
+        layoutCollapseButton(availableWidth, childTop)
     }
 
     private fun layoutCollapseButton(viewWidth: Int, notesBottom: Int) {
+        val buttonPadding = attributes.space
         val buttonHeight = collapseTextView.measuredHeight
-        val buttonPadding = 0
         val buttonLeft = paddingLeft
         val buttonTop = notesBottom + buttonPadding
         val buttonRight = viewWidth - paddingRight
         val buttonBottom = buttonTop + buttonHeight
 
         collapseTextView.layout(buttonLeft, buttonTop, buttonRight, buttonBottom)
-        if (isExpanded) {
-            collapseTextView.visibility = VISIBLE
-        } else {
-            collapseTextView.visibility = INVISIBLE
-        }
+        collapseTextView.visibility = if (isExpanded) VISIBLE else INVISIBLE
     }
 
     // TODO("rework adapter api it need to be like recycler view adapter")
@@ -203,6 +183,14 @@ class NoteStackView @JvmOverloads constructor(
         return lp is MarginLayoutParams
     }
 
+    private fun setupAttributes(attrs: AttributeSet?) {
+        attrs?.let {
+            context.withStyledAttributes(it, R.styleable.NoteStackView) {
+                attributes = NoteStackViewAttributes.init(attributes, this)
+            }
+        }
+    }
+
     private fun setupTransition() {
         layoutTransition = LayoutTransition().apply {
             enableTransitionType(LayoutTransition.CHANGING)
@@ -221,6 +209,7 @@ class NoteStackView @JvmOverloads constructor(
             setTextColor(attributes.textColor)
             textSize = attributes.textSize
             visibility = INVISIBLE
+            setBackgroundColor(Color.BLUE)
         }
     }
 

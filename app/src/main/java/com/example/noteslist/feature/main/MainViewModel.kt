@@ -1,11 +1,10 @@
 package com.example.noteslist.feature.main
 
 import androidx.lifecycle.ViewModel
-import com.example.noteslist.core.notes.LocalNoteRepository
-import com.example.noteslist.domain.notes.usecases.GetNotesSplitByDateUseCase
-import com.example.noteslist.domain.notes.usecases.UpdateNoteUseCase
-import com.example.noteslist.feature.main.models.NoteUio
-import com.example.noteslist.utils.mapper.note.toNoteUio
+import com.example.noteslist.MainActivity
+import com.example.noteslist.feature.main.di.MainModule
+import com.example.noteslist.feature.models.NoteUio
+import com.example.noteslist.utils.mapper.note.mapToNoteListViewTypeUio
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -14,12 +13,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-// TODO("create di for creating objects and viewModel provider")
 class MainViewModel(
-    private val getNotesSplitByDateUseCase: GetNotesSplitByDateUseCase = GetNotesSplitByDateUseCase(
-        LocalNoteRepository(),
-    ),
-    private val updateNoteUseCase: UpdateNoteUseCase = UpdateNoteUseCase(LocalNoteRepository()),
+    private val dependencies: MainModule = MainActivity.app.appModule.mainModule,
 ) : ViewModel() {
 
     private val _mainState = MutableStateFlow<MainState>(MainState.Initial)
@@ -44,18 +39,10 @@ class MainViewModel(
     private fun getNotesSplitByDate(chunkSize: Int) {
         viewModelScope.launch {
             _mainState.emit(MainState.Loading)
-            getNotesSplitByDateUseCase(chunkSize)
+            dependencies.getNotesSplitByDateUseCase(chunkSize)
                 .onSuccess { notes ->
                     _mainState.emit(
-                        MainState.Content(
-                            MainContent(
-                                notes.map { notes ->
-                                    notes.map { note ->
-                                        note.toNoteUio()
-                                    }
-                                },
-                            ),
-                        ),
+                        MainState.Content(MainContent(notes.mapToNoteListViewTypeUio())),
                     )
                 }
                 .onFailure { e ->
@@ -66,7 +53,7 @@ class MainViewModel(
 
     private fun updateNote(note: NoteUio) {
 //        viewModelScope.launch {
-//            updateNoteUseCase(note.toNote())
+//            dependencies.updateNoteUseCase(note.toNote())
 //                .onSuccess { note ->
 //                    val updatedNote = note.toNoteUio()
 //                    if (_mainState.value is MainState.Content) {

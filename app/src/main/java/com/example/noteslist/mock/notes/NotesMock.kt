@@ -1,8 +1,6 @@
 package com.example.noteslist.mock.notes
 
-import com.example.noteslist.core.notes.entities.NoteDbo
-import com.example.noteslist.feature.main.models.NoteUio
-import kotlinx.datetime.LocalDate
+import com.example.noteslist.data.notes.source.local.entities.NoteDbo
 import kotlinx.datetime.LocalDateTime
 
 object NotesMock {
@@ -36,6 +34,38 @@ object NotesMock {
             "База клиентов",
             "Сформировать общую базу со всеми клиентами",
             LocalDateTime.parse("2026-02-08T14:25:45"),
+            false,
+            true,
+        ),
+        NoteDbo(
+            4,
+            "Заметка 4",
+            "Описание",
+            LocalDateTime.parse("2026-02-08T14:25:45"),
+            false,
+            false,
+        ),
+        NoteDbo(
+            5,
+            "Заметка 5",
+            "Описание",
+            LocalDateTime.parse("2026-02-09T14:25:45"),
+            false,
+            true,
+        ),
+        NoteDbo(
+            6,
+            "Заметка 6",
+            "Описание",
+            LocalDateTime.parse("2026-02-09T14:25:45"),
+            false,
+            false,
+        ),
+        NoteDbo(
+            7,
+            "Заметка 7",
+            "Описание",
+            LocalDateTime.parse("2026-02-09T14:25:45"),
             false,
             false,
         ),
