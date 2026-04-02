@@ -1,0 +1,91 @@
+package com.example.feature_notes
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import androidx.fragment.app.Fragment
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.feature_notes.components.notes.list.MainAdapter
+import com.example.feature_notes.databinding.FragmentNotesBinding
+import com.example.shared_note_stack_view.NoteStackView
+import com.example.util_ui.BindingDelegate
+import kotlinx.coroutines.launch
+
+class NotesFragment : Fragment(R.layout.fragment_notes) {
+
+    private val binding by BindingDelegate(FragmentNotesBinding::bind)
+    private val viewModel by viewModels<NotesViewModel> { NotesViewModel.factory }
+
+    private lateinit var mainAdapter: MainAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        viewModel.onAction(MainAction.GetNotesSplitByDate(NoteStackView.MAX_NOTES_SIZE))
+        return super.onCreateView(inflater, container, savedInstanceState)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setupPadding()
+        setupAdapter()
+        setupRecyclerView() // TODO("use recycler view diff utils")
+        observeUi() // TODO("create method for updating one note except redrawing")
+    }
+
+    private fun setupAdapter() {
+        mainAdapter = MainAdapter() // TODO("move NoteStackView and StackView to shared module")
+    }
+
+    private fun setupPadding() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val mask = WindowInsetsCompat.Type.systemBars()
+            val bars = insets.getInsets(mask)
+            binding.notesRecycler.updatePadding(top = bars.top)
+            binding.notesRecycler.updatePadding(bottom = bars.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+    }
+
+    private fun setupRecyclerView() {
+        with(binding.notesRecycler) {
+            adapter = mainAdapter
+            addItemDecoration(DividerItemDecoration(context, RecyclerView.VERTICAL))
+            setHasFixedSize(true)
+            layoutManager = LinearLayoutManager(context)
+        }
+    }
+
+    private fun observeUi() {
+        lifecycleScope.launch {
+            viewModel.mainState.collect { state ->
+                when (state) {
+                    is MainState.Content -> onContent(state.content)
+                    is MainState.Error -> Log.d(TAG, "Error")
+                    MainState.Initial -> Log.d(TAG, "Initial")
+                    MainState.Loading -> Log.d(TAG, "Loading")
+                }
+            }
+        }
+    }
+
+    private fun onContent(content: MainContent) {
+        mainAdapter.setItems(content.notes)
+    }
+
+    companion object {
+        const val TAG = "NOTES_FRAGMENT"
+        fun newInstance() = NotesFragment()
+    }
+}

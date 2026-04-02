@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.shared_note_view.NoteView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/note_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:noteIconSize="36dp"
+    app:notePinSize="48dp"
+    app:noteHeaderHeight="32dp"
+    app:noteTitleTextSize="16sp"
+    app:notePinPadding="8dp"
+    app:noteDateTextSize="12sp"
+    app:noteDescriptionTextSize="12sp"
+    app:noteIndicatorTextSize="12sp"
+    app:noteIndicatorInnerPadding="6dp">
+
+</com.example.shared_note_view.NoteView>

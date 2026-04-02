@@ -56,13 +56,21 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.splashscreen)
-    implementation(libs.kotlinx.datetime)
+
+    implementation(project(":feature-notes"))
+    implementation(project(":domain-notes"))
+    implementation(project(":data-notes"))
+    implementation(project(":util-coroutine"))
 
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.kaspresso)
+
+    // Detekt
+    detektPlugins(libs.detekt.rules.ktlint.wrapper)
 }

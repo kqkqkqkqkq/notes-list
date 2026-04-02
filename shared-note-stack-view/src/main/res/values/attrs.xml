@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="NoteStackView">
+        <attr name="stackLeftOffset" format="dimension"/>
+        <attr name="stackTopOffset" format="dimension"/>
+        <attr name="stackSpace" format="dimension"/>
+        <attr name="stackTextColor" format="color"/>
+        <attr name="stackTextSize" format="dimension"/>
+        <attr name="stackText" format="reference"/>
+    </declare-styleable>
+</resources>

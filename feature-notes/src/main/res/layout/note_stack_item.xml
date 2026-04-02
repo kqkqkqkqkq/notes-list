@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.shared_note_stack_view.NoteStackView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/noteStack"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:stackLeftOffset="24dp"
+    app:stackSpace="2dp"
+
+    app:stackText="@string/collapse"
+    app:stackTextColor="#7A7A7A"
+    app:stackTopOffset="24dp">
+
+</com.example.shared_note_stack_view.NoteStackView>
