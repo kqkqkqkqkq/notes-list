@@ -30,10 +30,10 @@ class MainAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         return when (viewType) {
-            R.layout.note_item -> NoteViewHolder(NoteItemBinding.inflate(inflater), onNoteClick, onPinClick)
+            R.layout.note_item -> NoteViewHolder(NoteItemBinding.inflate(inflater, parent, false), onNoteClick, onPinClick)
             R.layout.note_stack_item ->
-                NoteStackViewHolder(NoteStackItemBinding.inflate(inflater), onNoteClick, onPinClick)
-            R.layout.date_item -> DateViewHolder(DateItemBinding.inflate(inflater))
+                NoteStackViewHolder(NoteStackItemBinding.inflate(inflater, parent, false), onNoteClick, onPinClick)
+            R.layout.date_item -> DateViewHolder(DateItemBinding.inflate(inflater, parent, false))
             else -> throw IllegalArgumentException("Unknown view type")
         }
     }

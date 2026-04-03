@@ -78,7 +78,7 @@ class NotesViewModel(
                                     if (it.note.id == updatedNote.id) updatedNote else it.note,
                                 )
 
-                                else -> throw IllegalArgumentException("Illegal click from NotesViewModel")
+                                is NoteListViewTypeUio.Date -> it
                             }
                         }
                         _mainState.emit(MainState.Content(MainContent(updatedNotes)))

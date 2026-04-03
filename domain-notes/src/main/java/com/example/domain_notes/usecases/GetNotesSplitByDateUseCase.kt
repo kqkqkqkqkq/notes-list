@@ -3,6 +3,7 @@ package com.example.domain_notes.usecases
 import com.example.domain_notes.NoteRepository
 import com.example.domain_notes.models.Note
 import com.example.domain_notes.models.NoteListViewType
+import kotlinx.datetime.LocalDate
 
 // TODO("fix bug with chunking")
 class GetNotesSplitByDateUseCase(
@@ -24,9 +25,18 @@ class GetNotesSplitByDateUseCase(
     }
 
     private fun createChunk(notes: List<Note>, chunkSize: Int): List<NoteListViewType> {
+        var currentDate: LocalDate? = null
         val chunkedNotes = mutableListOf<NoteListViewType>()
         val chunk = mutableListOf<Note>()
         for (note in notes) {
+            if (currentDate == null) {
+                currentDate = note.date.date
+                chunkedNotes.add(NoteListViewType.Date(currentDate))
+            }
+            if (note.date.date != currentDate) {
+                currentDate = note.date.date
+                chunkedNotes.add(NoteListViewType.Date(currentDate))
+            }
             if (note.isPinned) {
                 chunkedNotes.add(NoteListViewType.SingleNote(note))
                 if (chunk.size > 1) {
