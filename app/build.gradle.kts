@@ -5,7 +5,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(libs.versions.jvm.get().toInt())
 }
 
 android {
@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.splashscreen)
 
+    implementation(project(":feature-create-note"))
     implementation(project(":feature-notes"))
     implementation(project(":domain-notes"))
     implementation(project(":data-notes"))

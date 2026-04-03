@@ -1,5 +1,6 @@
 [versions]
 agp = "8.13.2"
+composeBom = "2026.03.00"
 kotlin = "2.3.10"
 coreKtx = "1.17.0"
 appcompat = "1.7.1"
@@ -11,6 +12,7 @@ constraintlayout = "2.2.1"
 minSdk = "29"
 targetSdk = "36"
 compileSdk = "36"
+jvm = "21"
 
 # Linter
 detekt = "2.0.0-alpha.2"
@@ -31,6 +33,7 @@ fragmentKtx = "1.8.9"
 
 # Coroutines
 kotlinxCoroutinesCore = "1.10.2"
+
 espressoCore = "3.5.1"
 
 [libraries]
@@ -40,6 +43,11 @@ material = { group = "com.google.android.material", name = "material", version.r
 
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+# Jetpack Compose
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-material3 = { module = "androidx.compose.material3:material3" }
+
 # Detekt
 detekt-rules-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 
@@ -66,3 +74,4 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
