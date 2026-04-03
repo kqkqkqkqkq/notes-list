@@ -1,14 +1,12 @@
 package com.example.feature_notes
 
 import android.annotation.SuppressLint
-import android.content.res.Resources
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import androidx.fragment.app.Fragment
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.widget.AppCompatDrawableManager
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -93,7 +91,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun onContent(content: MainContent) {
-        mainAdapter.setItems(content.notes)
+        mainAdapter.submitList(content.notes)
     }
 
     companion object {
