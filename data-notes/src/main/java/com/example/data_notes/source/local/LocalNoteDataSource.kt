@@ -12,11 +12,17 @@ class LocalNoteDataSource : NoteDataSource {
     }
 
     override suspend fun insertNote(note: NoteDso): NoteDso {
-        TODO("Not yet implemented")
+        val notes = NotesMock.notes.map { it.id }
+        val generatedId = notes.max() + 1
+        val noteToAdd = note.toNoteDbo().copy(id = generatedId)
+        NotesMock.notes.add(noteToAdd)
+        return noteToAdd.toNoteDso()
     }
 
     override suspend fun deleteNote(note: NoteDso): NoteDso {
-        TODO("Not yet implemented")
+        val noteToRemove = note.toNoteDbo()
+        NotesMock.notes.remove(noteToRemove)
+        return noteToRemove.toNoteDso()
     }
 
     override suspend fun updateNote(note: NoteDso): NoteDso {
