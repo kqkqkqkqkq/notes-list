@@ -1,4 +1,4 @@
-package com.example.feature_notes.components.notes.list.holders
+package com.example.feature_notes.components.list.holders
 
 import android.util.Log
 import android.view.LayoutInflater
@@ -6,6 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.feature_notes.databinding.NoteStackItemBinding
 import com.example.feature_notes.models.NoteListViewTypeUio
+import com.example.feature_notes.models.NoteUio
 import com.example.shared_note_stack_view.NoteStackAdapter
 import com.example.shared_note_stack_view.NoteStackClick
 import com.example.shared_note_view.NoteView
@@ -15,6 +16,8 @@ import kotlin.collections.get
 // TODO("pass onClick callbacks")
 class NoteStackViewHolder(
     private val binding: NoteStackItemBinding,
+    private val onNoteClick: (NoteUio) -> Unit,
+    private val onPinClick: (NoteUio) -> Unit,
 ) : RecyclerView.ViewHolder(binding.root) {
 
     fun bind(notes: NoteListViewTypeUio.NoteStack) {
@@ -23,14 +26,16 @@ class NoteStackViewHolder(
 //
         noteStackView.click = object : NoteStackClick {
             override fun onNoteClickListener(position: Int, isRead: Boolean) {
-//                val currentNote = notes[position]
-//                val updatedNote = currentNote.copy(isRead = isRead)
+                val currentNote = notes.notes[position]
+                val updatedNote = currentNote.copy(isRead = isRead)
+                onNoteClick(updatedNote)
 //                viewModel.onAction(MainAction.UpdateNote(updatedNote))
             }
 
             override fun onPinClickListener(position: Int, isPinned: Boolean) {
-//                val currentNote = notes[position]
-//                val updatedNote = currentNote.copy(isPinned = isPinned)
+                val currentNote = notes.notes[position]
+                val updatedNote = currentNote.copy(isPinned = isPinned)
+                onPinClick(updatedNote)
 //                viewModel.onAction(MainAction.UpdateNote(updatedNote))
             }
         }

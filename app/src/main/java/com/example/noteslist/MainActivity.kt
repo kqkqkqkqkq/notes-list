@@ -25,7 +25,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
-                .replace(R.id.fragmentContainer, NotesFragment.newInstance())
+                .replace(R.id.fragment_container, NotesFragment.newInstance())
                 .commit()
         }
     }

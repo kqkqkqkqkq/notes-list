@@ -14,7 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.feature_notes.components.notes.list.MainAdapter
+import com.example.feature_notes.components.list.MainAdapter
 import com.example.feature_notes.databinding.FragmentNotesBinding
 import com.example.shared_note_stack_view.NoteStackView
 import com.example.util_ui.BindingDelegate
@@ -45,7 +45,14 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun setupAdapter() {
-        mainAdapter = MainAdapter() // TODO("move NoteStackView and StackView to shared module")
+        mainAdapter = MainAdapter(
+            onNoteClick = { note ->
+                viewModel.onAction(MainAction.UpdateNote(note))
+            },
+            onPinClick = { note ->
+                viewModel.onAction(MainAction.UpdateNote(note))
+            },
+        )
     }
 
     private fun setupPadding() {

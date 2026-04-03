@@ -9,6 +9,9 @@ import com.example.domain_notes.NoteRepository
 import com.example.feature_notes.di.NotesComponent
 import com.example.feature_notes.di.NotesComponentDependencies
 import com.example.feature_notes.mapper.mapToNoteListViewTypeUio
+import com.example.feature_notes.mapper.toNote
+import com.example.feature_notes.mapper.toNoteUio
+import com.example.feature_notes.models.NoteListViewTypeUio
 import com.example.feature_notes.models.NoteUio
 import com.example.util_coroutine.provider.NoteDispatcherProvider
 import kotlinx.coroutines.CoroutineScope
@@ -47,9 +50,7 @@ class NotesViewModel(
             _mainState.emit(MainState.Loading)
             dependencies.getNotesSplitByDateUseCase(chunkSize)
                 .onSuccess { notes ->
-                    _mainState.emit(
-                        MainState.Content(MainContent(notes.mapToNoteListViewTypeUio())),
-                    )
+                    _mainState.emit(MainState.Content(MainContent(notes.mapToNoteListViewTypeUio())))
                 }
                 .onFailure { e ->
                     _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
@@ -58,33 +59,53 @@ class NotesViewModel(
     }
 
     private fun updateNote(note: NoteUio) {
-//        viewModelScope.launch {
-//            dependencies.updateNoteUseCase(note.toNote())
-//                .onSuccess { note ->
-//                    val updatedNote = note.toNoteUio()
-//                    if (_mainState.value is MainState.Content) {
-//                        val notes = (_mainState.value as MainState.Content).content.notes
-//                        val updatedNotes =
-//                            notes.map { if (it.id == updatedNote.id) updatedNote else it }
-//                        _mainState.emit(MainState.Content(MainContent(updatedNotes)))
-//                    } else {
-//                        _mainState.emit(MainState.Error("Unknown state"))
-//                    }
-//                }
-//                .onFailure { e ->
-//                    _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
-//                }
-//        }
+        viewModelScope.launch {
+            dependencies.updateNoteUseCase(note.toNote())
+                .onSuccess { note ->
+                    val updatedNote = note.toNoteUio()
+                    if (_mainState.value is MainState.Content) {
+                        val notes = (_mainState.value as MainState.Content).content.notes
+                        val updatedNotes = notes.map {
+                            when (it) {
+                                is NoteListViewTypeUio.NoteStack ->
+                                    NoteListViewTypeUio.NoteStack(
+                                        it.notes.map { note ->
+                                            if (note.id == updatedNote.id) updatedNote else note
+                                        },
+                                    )
+
+                                is NoteListViewTypeUio.SingleNote -> NoteListViewTypeUio.SingleNote(
+                                    if (it.note.id == updatedNote.id) updatedNote else it.note,
+                                )
+
+                                else -> throw IllegalArgumentException("Illegal click from NotesViewModel")
+                            }
+                        }
+                        _mainState.emit(MainState.Content(MainContent(updatedNotes)))
+                    } else {
+                        _mainState.emit(MainState.Error("Unknown state"))
+                    }
+                }
+                .onFailure { e ->
+                    _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
+                }
+        }
     }
+
     companion object {
         val factory = viewModelFactory {
             initializer {
                 // TODO("now feature know about the data, need to fix it by providing components in application class")
-                val deps = NotesComponent(object : NotesComponentDependencies {
-                    override val noteRepository: NoteRepository
-                        get() = NoteRepositoryImpl(LocalNoteDataSource(), NoteDispatcherProvider())
+                val deps = NotesComponent(
+                    object : NotesComponentDependencies {
+                        override val noteRepository: NoteRepository
+                            get() = NoteRepositoryImpl(
+                                LocalNoteDataSource(),
+                                NoteDispatcherProvider(),
+                            )
 
-                })
+                    },
+                )
                 NotesViewModel(deps)
             }
         }

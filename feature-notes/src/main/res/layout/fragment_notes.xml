@@ -6,6 +6,8 @@
     android:layout_height="match_parent"
     tools:context=".NotesFragment">
 
+
+    <!--    TODO("create spaces between items")  -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/notesRecycler"
         android:layout_width="0dp"
