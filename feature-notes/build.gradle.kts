@@ -58,6 +58,10 @@ dependencies {
     implementation(project(":shared-note-view"))
     implementation(project(":shared-note-stack-view"))
     implementation(libs.androidx.fragment.ktx)
+
+    // Navigation
+    implementation(libs.navigation.cicerone)
+
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
     // Testing

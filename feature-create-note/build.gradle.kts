@@ -53,6 +53,12 @@ dependencies {
     implementation(libs.kotlinx.datetime)
     implementation(project(":shared-compose"))
 
+    // feature
+    implementation(project(":feature-notes"))
+
+    // Navigation
+    implementation(libs.navigation.cicerone)
+
     implementation(libs.androidx.fragment.ktx)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)

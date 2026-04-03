@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/notes_recycler"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#4356E9"
-    tools:context=".NotesFragment"
-    tools:itemCount="4"
-    tools:listitem="@layout/note_stack_item" />
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/notes_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#4356E9"
+        tools:context=".NotesFragment"
+        tools:itemCount="4"
+        tools:listitem="@layout/note_stack_item" />
+
+    <!--  TODO("customize fab")  -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:contentDescription="@string/notes_fab"
+        android:src="@drawable/ic_add"
+        android:layout_margin="24dp"
+        app:fabSize="normal" />
+
+</FrameLayout>

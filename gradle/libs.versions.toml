@@ -36,6 +36,9 @@ kotlinxCoroutinesCore = "1.10.2"
 
 espressoCore = "3.5.1"
 
+# Navigation
+cicerone = "7.1"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -67,6 +70,9 @@ kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime",
 
 # Coroutines
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
+
+# Navigation
+navigation-cicerone = { group = "com.github.terrakok", name = "cicerone", version.ref = "cicerone" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -67,6 +67,9 @@ dependencies {
     implementation(project(":data-notes"))
     implementation(project(":util-coroutine"))
 
+    // Navigation
+    implementation(libs.navigation.cicerone)
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

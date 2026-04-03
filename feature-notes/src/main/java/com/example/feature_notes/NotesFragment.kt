@@ -4,12 +4,12 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
-import androidx.fragment.app.Fragment
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -31,7 +31,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View? {
         viewModel.onAction(MainAction.GetNotesSplitByDate(NoteStackView.MAX_NOTES_SIZE))
         return super.onCreateView(inflater, container, savedInstanceState)
@@ -40,6 +40,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPadding()
+        setupFab()
         setupAdapter()
         setupRecyclerView()
         observeUi() // TODO("create method for updating one note except redrawing")
@@ -58,11 +59,18 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     private fun setupPadding() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
-            val mask = WindowInsetsCompat.Type.systemBars()
-            val bars = insets.getInsets(mask)
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+            )
             binding.notesRecycler.updatePadding(top = bars.top)
             binding.notesRecycler.updatePadding(bottom = bars.bottom)
             WindowInsetsCompat.CONSUMED
+        }
+    }
+
+    private fun setupFab() {
+        binding.fab.setOnClickListener {
+            Log.i("FAB", "Navigate to create note")
         }
     }
 

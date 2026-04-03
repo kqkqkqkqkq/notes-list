@@ -9,10 +9,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.Fragment
 import com.example.feature_create_note.databinding.FragmentCreateNoteBinding
+import com.example.feature_notes.models.NoteUio
 import com.example.shared_compose.theme.NotesListTheme
 import com.example.util_ui.BindingDelegate
 
-class CreateNoteFragment : Fragment(R.layout.fragment_create_note) {
+class CreateNoteFragment(
+    private val note: NoteUio,
+) : Fragment(R.layout.fragment_create_note) {
 
     private val binding by BindingDelegate(FragmentCreateNoteBinding::bind)
 
@@ -25,7 +28,7 @@ class CreateNoteFragment : Fragment(R.layout.fragment_create_note) {
                         .fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Compose View")
+                    Text(note.title)
                 }
             }
         }
@@ -33,6 +36,6 @@ class CreateNoteFragment : Fragment(R.layout.fragment_create_note) {
 
     companion object {
         const val TAG = "CREATE_NOTE_FRAGMENT"
-        fun newInstance() = CreateNoteFragment()
+        fun newInstance(note: NoteUio) = CreateNoteFragment(note)
     }
 }
