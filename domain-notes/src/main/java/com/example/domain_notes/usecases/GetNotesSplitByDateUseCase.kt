@@ -10,7 +10,6 @@ class GetNotesSplitByDateUseCase(
     private val noteRepository: NoteRepository,
 ) {
     suspend operator fun invoke(chunkSize: Int): Result<List<NoteListViewType>> = runCatching {
-        // TODO(push date to chunks)
         val notes = noteRepository.getNotes()
         val sortedNotes = sortNotes(notes)
         val chunkedNotes = createChunk(sortedNotes, chunkSize)

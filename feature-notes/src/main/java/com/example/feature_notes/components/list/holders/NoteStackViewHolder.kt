@@ -13,7 +13,6 @@ import com.example.shared_note_view.NoteView
 import com.example.shared_note_view.R
 import kotlin.collections.get
 
-// TODO("pass onClick callbacks")
 class NoteStackViewHolder(
     private val binding: NoteStackItemBinding,
     private val onNoteClick: (NoteUio) -> Unit,

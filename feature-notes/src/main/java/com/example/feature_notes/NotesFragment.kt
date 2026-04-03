@@ -41,7 +41,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         super.onViewCreated(view, savedInstanceState)
         setupPadding()
         setupAdapter()
-        setupRecyclerView() // TODO("use recycler view diff utils")
+        setupRecyclerView()
         observeUi() // TODO("create method for updating one note except redrawing")
     }
 

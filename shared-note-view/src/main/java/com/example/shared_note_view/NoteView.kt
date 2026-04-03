@@ -39,7 +39,6 @@ class NoteView @JvmOverloads constructor(
 
     init {
         setupAttributes(attrs)
-        setupPaints()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -381,14 +380,10 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun updateStyleBasedOnReadState() {
-        // TODO("refactor")
         currentStyle = if (isRead) R.style.NoteView_Read else R.style.NoteView_Unread
-        val arr = context.obtainStyledAttributes(currentStyle, R.styleable.NoteView)
-        try {
-            attributes = NoteViewAttributes.init(attributes, arr)
+        context.withStyledAttributes(currentStyle, R.styleable.NoteView) {
+            attributes = NoteViewAttributes.init(attributes, this)
             paints = NoteViewPaints.init(attributes)
-        } finally {
-            arr.recycle()
         }
     }
 
@@ -396,12 +391,9 @@ class NoteView @JvmOverloads constructor(
         attrs?.let {
             context.withStyledAttributes(it, R.styleable.NoteView) {
                 attributes = NoteViewAttributes.init(attributes, this)
+                paints = NoteViewPaints.init(attributes)
             }
         }
-    }
-
-    private fun setupPaints() {
-        paints = NoteViewPaints.init(attributes)
     }
 
     private fun setupShadow(canvas: Canvas) {
