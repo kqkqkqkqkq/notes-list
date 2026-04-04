@@ -26,12 +26,13 @@ class MainActivity : AppCompatActivity() {
 
         installSplashScreen()
         enableEdgeToEdge()
-        // TODO("set theme with setTheme(R.style.AppTheme)")
+
+        setTheme(R.style.Theme_NotesList)
 
         setContentView(binding.root)
 
         if (savedInstanceState == null) {
-            App.INSTANCE.router.navigateTo(Screen.Notes)
+            App.INSTANCE.router.navigateTo(Screen.notesScreen())
         }
     }
 

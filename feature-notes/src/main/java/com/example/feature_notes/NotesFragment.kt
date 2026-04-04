@@ -1,6 +1,7 @@
 package com.example.feature_notes
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -17,24 +18,25 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.feature_notes.components.list.MainAdapter
 import com.example.feature_notes.databinding.FragmentNotesBinding
+import com.example.feature_notes.di.NotesComponent
 import com.example.shared_note_stack_view.NoteStackView
 import com.example.util_ui.BindingDelegate
+import com.github.terrakok.cicerone.Cicerone
+import com.github.terrakok.cicerone.Router
 import kotlinx.coroutines.launch
 
-class NotesFragment : Fragment(R.layout.fragment_notes) {
+class NotesFragment(
+    private val notesComponent: NotesComponent,
+) : Fragment(R.layout.fragment_notes) {
 
     private val binding by BindingDelegate(FragmentNotesBinding::bind)
-    private val viewModel by viewModels<NotesViewModel> { NotesViewModel.factory }
+    private val viewModel by viewModels<NotesViewModel> { NotesViewModel.provideFactory(notesComponent) }
 
     private lateinit var mainAdapter: MainAdapter
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View? {
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
         viewModel.onAction(MainAction.GetNotesSplitByDate(NoteStackView.MAX_NOTES_SIZE))
-        return super.onCreateView(inflater, container, savedInstanceState)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -70,7 +72,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     private fun setupFab() {
         binding.fab.setOnClickListener {
-            Log.i("FAB", "Navigate to create note")
+            viewModel.onAction(MainAction.NavigateToCreate())
         }
     }
 
@@ -104,6 +106,6 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     companion object {
         const val TAG = "NOTES_FRAGMENT"
-        fun newInstance() = NotesFragment()
+        fun newInstance(notesComponent: NotesComponent) = NotesFragment(notesComponent)
     }
 }

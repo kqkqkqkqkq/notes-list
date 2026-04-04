@@ -23,7 +23,8 @@ class App : Application() {
 
     companion object {
         lateinit var appModule: AppModule
-        internal lateinit var INSTANCE: App
+            private set
+        lateinit var INSTANCE: App
             private set
     }
 }

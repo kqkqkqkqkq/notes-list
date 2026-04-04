@@ -3,17 +3,12 @@ package com.example.feature_notes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.data_notes.NoteRepositoryImpl
-import com.example.data_notes.source.local.LocalNoteDataSource
-import com.example.domain_notes.NoteRepository
 import com.example.feature_notes.di.NotesComponent
-import com.example.feature_notes.di.NotesComponentDependencies
 import com.example.feature_notes.mapper.mapToNoteListViewTypeUio
 import com.example.feature_notes.mapper.toNote
 import com.example.feature_notes.mapper.toNoteUio
 import com.example.feature_notes.models.NoteListViewTypeUio
 import com.example.feature_notes.models.NoteUio
-import com.example.util_coroutine.provider.NoteDispatcherProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,6 +32,7 @@ class NotesViewModel(
         when (action) {
             is MainAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
             is MainAction.UpdateNote -> updateNote(action.note)
+            is MainAction.NavigateToCreate -> dependencies.navigateToCreate(action.note)
         }
     }
 
@@ -93,20 +89,9 @@ class NotesViewModel(
     }
 
     companion object {
-        val factory = viewModelFactory {
+        fun provideFactory(notesComponent: NotesComponent) = viewModelFactory {
             initializer {
-                // TODO("now feature know about the data, need to fix it by providing components in application class")
-                val deps = NotesComponent(
-                    object : NotesComponentDependencies {
-                        override val noteRepository: NoteRepository
-                            get() = NoteRepositoryImpl(
-                                LocalNoteDataSource(),
-                                NoteDispatcherProvider(),
-                            )
-
-                    },
-                )
-                NotesViewModel(deps)
+                NotesViewModel(dependencies = notesComponent)
             }
         }
     }

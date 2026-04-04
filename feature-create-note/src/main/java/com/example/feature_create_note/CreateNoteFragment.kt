@@ -14,7 +14,7 @@ import com.example.shared_compose.theme.NotesListTheme
 import com.example.util_ui.BindingDelegate
 
 class CreateNoteFragment(
-    private val note: NoteUio,
+    private val note: NoteUio?,
 ) : Fragment(R.layout.fragment_create_note) {
 
     private val binding by BindingDelegate(FragmentCreateNoteBinding::bind)
@@ -28,7 +28,7 @@ class CreateNoteFragment(
                         .fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(note.title)
+                    Text(note?.title ?: "Empty note")
                 }
             }
         }
@@ -36,6 +36,6 @@ class CreateNoteFragment(
 
     companion object {
         const val TAG = "CREATE_NOTE_FRAGMENT"
-        fun newInstance(note: NoteUio) = CreateNoteFragment(note)
+        fun newInstance(note: NoteUio?) = CreateNoteFragment(note)
     }
 }

@@ -3,6 +3,9 @@ package com.example.noteslist.di
 import com.example.data_notes.source.local.LocalNoteDataSource
 import com.example.domain_notes.NoteRepository
 import com.example.feature_notes.di.NotesComponentDependencies
+import com.example.feature_notes.models.NoteUio
+import com.example.noteslist.App
+import com.example.noteslist.navigation.Screen
 import com.example.util_coroutine.provider.NoteDispatcherProvider
 
 
@@ -24,6 +27,9 @@ fun AppModule(): AppModule = object : AppModule {
         override val notesComponentDependencies: NotesComponentDependencies =
             object : NotesComponentDependencies {
                 override val noteRepository: NoteRepository = dataComponent.repository
+                override val navigateToCreate: (NoteUio?) -> Unit = { note ->
+                    App.INSTANCE.router.navigateTo(Screen.createNoteScreen(note))
+                }
             }
     }
 
