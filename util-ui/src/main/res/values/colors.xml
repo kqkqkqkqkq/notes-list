@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="lightPrimary">#FFFFDD2D</color>
+    <color name="lightOnPrimary">#FFFFFFFF</color>
+    <color name="lightBackground">#FFFFFFFF</color>
+    <color name="lightOnBackground">#FF333333</color>
+    <color name="lightSurface">#EFE9D3</color>
+    <color name="lightOnSurface">#262424</color>
+    <color name="lightError">#F14B4B</color>
+    <color name="lightOnError">#FFFFFFFF</color>
+
+    <color name="darkPrimary">#FFFFDD2D</color>
+    <color name="darkOnPrimary">#FF262424</color>
+    <color name="darkBackground">#FF333333</color>
+    <color name="darkOnBackground">#FFFFFFFF</color>
+    <color name="darkSurface">#262424</color>
+    <color name="darkOnSurface">#D4D3CA</color>
+    <color name="darkError">#F14B4B</color>
+    <color name="darkOnError">#262424</color>
+</resources>

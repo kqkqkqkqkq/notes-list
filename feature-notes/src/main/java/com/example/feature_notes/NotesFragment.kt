@@ -40,9 +40,9 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupPadding()
-        setupFab()
         setupAdapter()
         setupRecyclerView()
+        setupFab()
         observeUi() // TODO("create method for updating one note except redrawing")
     }
 

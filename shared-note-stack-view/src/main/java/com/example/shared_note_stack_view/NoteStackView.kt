@@ -1,10 +1,12 @@
 package com.example.shared_note_stack_view
 
 import android.animation.LayoutTransition
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
 import android.view.MotionEvent
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.TextView
@@ -12,6 +14,8 @@ import androidx.core.content.withStyledAttributes
 import androidx.core.view.isGone
 import com.example.shared_note_view.NoteView
 import com.example.shared_note_view.NoteViewClick
+import kotlin.math.abs
+import kotlin.text.toFloat
 
 class NoteStackView @JvmOverloads constructor(
     context: Context,
@@ -23,8 +27,14 @@ class NoteStackView @JvmOverloads constructor(
     private var attributes = NoteStackViewAttributes()
     private val noteViews = mutableListOf<NoteView>()
     private var notesAdapter: NoteStackAdapter? = null
-    private var isExpanded = false
+    // TODO("fix bug with expanded state in recycler view, because recycler view reuse the ViewHolder and lose expand state")
+    var isExpanded = false
     private val collapseTextView = TextView(context)
+
+    private var lastDownX = 0f
+    private var lastDownY = 0f
+    private var isClickCandidate = false
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
 
     init {
         setupAttributes(attrs)
@@ -152,21 +162,78 @@ class NoteStackView @JvmOverloads constructor(
         requestLayout()
     }
 
+
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
-        return when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> !isExpanded
-            else -> isExpanded
+        val action = event.actionMasked
+
+        if (action == MotionEvent.ACTION_DOWN) {
+            lastDownX = event.x
+            lastDownY = event.y
+            isClickCandidate = true
+
+            val hitNoteView = noteViews.any { noteView ->
+                val localX = event.x - noteView.left
+                val localY = event.y - noteView.top
+                localX in 0f..noteView.width.toFloat() && localY in 0f..noteView.height.toFloat()
+            }
+
+            if (hitNoteView && isExpanded) return false
+            return !isExpanded
         }
+
+        if (isExpanded) {
+            if (isClickCandidate &&
+                (abs(event.x - lastDownX) > touchSlop || abs(event.y - lastDownY) > touchSlop)
+            ) {
+                isClickCandidate = false
+            }
+            return false
+        }
+
+        return isExpanded
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        when (event.actionMasked) {
+        val action = event.actionMasked
+
+        when (action) {
             MotionEvent.ACTION_DOWN -> {
-                isExpanded = !isExpanded
-                requestLayout()
+                lastDownX = event.x
+                lastDownY = event.y
+                isClickCandidate = true
                 return true
             }
+
+            MotionEvent.ACTION_MOVE -> {
+                if (isClickCandidate &&
+                    (abs(event.x - lastDownX) > touchSlop || abs(event.y - lastDownY) > touchSlop)
+                ) {
+                    isClickCandidate = false
+                }
+            }
+
+            MotionEvent.ACTION_UP -> {
+                if (isClickCandidate) {
+                    val hitNoteView = noteViews.any { noteView ->
+                        val (left, top) = noteView.left to noteView.top
+                        val (right, bottom) = noteView.right to noteView.bottom
+                        event.x in left.toFloat()..right.toFloat() &&
+                                event.y in top.toFloat()..bottom.toFloat()
+                    }
+
+                    if (!hitNoteView) {
+                        isExpanded = !isExpanded
+                        requestLayout()
+                    }
+                }
+            }
+
+            MotionEvent.ACTION_CANCEL -> {
+                isClickCandidate = false
+            }
         }
+
         return super.onTouchEvent(event)
     }
 

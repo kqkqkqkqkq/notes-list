@@ -1,5 +1,6 @@
 package com.example.shared_note_view
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -10,9 +11,11 @@ import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import androidx.core.content.withStyledAttributes
 import androidx.core.graphics.withTranslation
 import com.example.shared_note_view.ext.contains
+import kotlin.math.abs
 
 class NoteView @JvmOverloads constructor(
     context: Context,
@@ -30,12 +33,19 @@ class NoteView @JvmOverloads constructor(
 
     private var attributes = NoteViewAttributes()
     private var paints = NoteViewPaints()
+
     private var notePath = Path()
     private var pinPath = Path()
     private var headerPath = Path()
+
     private var alphaValue = 1f
     private var currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
     private var currentStyle: Int = R.style.NoteView
+
+    private var lastDownX = 0f
+    private var lastDownY = 0f
+    private var isClickDetected = false
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
 
     init {
         setupAttributes(attrs)
@@ -65,30 +75,52 @@ class NoteView @JvmOverloads constructor(
         setupShadow(canvas)
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         val x = event.x
         val y = event.y
 
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
-                if (pinPath.contains(x, y)) {
-                    onPinClicked()
-                    return true
+                lastDownX = x
+                lastDownY = y
+                isClickDetected = true
+                return if (pinPath.contains(x, y)) {
+                    true
+                } else if (notePath.contains(x, y)) {
+                    true
+                } else {
+                    false
                 }
-                if (notePath.contains(x, y)) {
-                    onNoteClicked()
-                    return true
-                }
+            }
 
-                return false
+            MotionEvent.ACTION_MOVE -> {
+                if (isClickDetected &&
+                    (abs(x - lastDownX) > touchSlop || abs(y - lastDownY) > touchSlop)
+                ) {
+                    isClickDetected = false
+                }
+            }
+
+            MotionEvent.ACTION_UP -> {
+                if (isClickDetected) {
+                    return if (pinPath.contains(x, y)) {
+                        onPinClicked()
+                        true
+                    } else if (notePath.contains(x, y)) {
+                        onNoteClicked()
+                        true
+                    } else {
+                        false
+                    }
+                }
+            }
+
+            MotionEvent.ACTION_CANCEL -> {
+                isClickDetected = false
             }
         }
         return super.onTouchEvent(event)
-    }
-
-    override fun performClick(): Boolean {
-        super.performClick()
-        return true
     }
 
     fun updateNote(
@@ -96,7 +128,7 @@ class NoteView @JvmOverloads constructor(
         description: String = this.description,
         date: String? = this.date,
         isRead: Boolean = this.isRead,
-        isPinned: Boolean = this.isPinned
+        isPinned: Boolean = this.isPinned,
     ) {
         this.title = title
         this.description = description
@@ -141,7 +173,8 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawNoteBackground(canvas: Canvas) {
-        val backgroundMargin = attributes.effects.elevation // TODO("move margin to bottom and end from top and start")
+        val backgroundMargin =
+            attributes.effects.elevation // TODO("move margin to bottom and end from top and start")
         val pinSize = attributes.sizes.pin
         val cornerRadius = attributes.effects.cornerRadius
         val mainRectRight = width - backgroundMargin
@@ -178,11 +211,17 @@ class NoteView @JvmOverloads constructor(
                 mainRectBottom,
             )
             lineTo(backgroundMargin + cornerRadius, mainRectBottom)
-            quadTo(backgroundMargin, mainRectBottom, backgroundMargin, mainRectBottom - cornerRadius)
+            quadTo(
+                backgroundMargin,
+                mainRectBottom,
+                backgroundMargin,
+                mainRectBottom - cornerRadius,
+            )
             lineTo(backgroundMargin, backgroundMargin + cornerRadius)
             quadTo(
                 backgroundMargin, backgroundMargin,
-                backgroundMargin + cornerRadius, backgroundMargin)
+                backgroundMargin + cornerRadius, backgroundMargin,
+            )
             close()
         }
 
@@ -404,10 +443,13 @@ class NoteView @JvmOverloads constructor(
         canvas.restoreToCount(layer)
     }
 
-    private fun createDescriptionLayout(maxWidth: Int, maxLines: Int = DESCRIPTION_MAX_LINES): StaticLayout {
+    private fun createDescriptionLayout(
+        maxWidth: Int,
+        maxLines: Int = DESCRIPTION_MAX_LINES,
+    ): StaticLayout {
         return StaticLayout.Builder.obtain(
             description, 0, description.length,
-            paints.descriptionPaint, maxWidth
+            paints.descriptionPaint, maxWidth,
         )
             .setMaxLines(maxLines)
             .setEllipsize(TextUtils.TruncateAt.END)

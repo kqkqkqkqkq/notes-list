@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notes_fab">notes fab</string>
+    <string name="notes_recycler_view">notes recycler view</string>
 </resources>
