@@ -18,7 +18,7 @@ detekt {
 }
 dependencies {
     implementation(project(":domain-notes"))
-    implementation(project(":util-coroutine"))
+    implementation(project(":shared-coroutines"))
     implementation(libs.kotlinx.datetime)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)

@@ -65,8 +65,8 @@ dependencies {
     implementation(project(":feature-notes"))
     implementation(project(":domain-notes"))
     implementation(project(":data-notes"))
-    implementation(project(":util-coroutine"))
-    implementation(project(":util-ui"))
+    implementation(project(":shared-coroutines"))
+    implementation(project(":shared-ui"))
 
     // Navigation
     implementation(libs.navigation.cicerone)

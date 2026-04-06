@@ -10,6 +10,7 @@
         android:id="@+id/notes_recycler"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_margin="8dp"
         android:contentDescription="@string/notes_recycler_view"
         tools:itemCount="4"
         tools:listitem="@layout/note_stack_item" />
@@ -19,7 +20,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
-        android:layout_margin="24dp"
+        android:layout_margin="16dp"
         app:backgroundTint="?attr/colorPrimary"
         app:tint="?attr/colorOnPrimary"
         android:contentDescription="@string/notes_fab"

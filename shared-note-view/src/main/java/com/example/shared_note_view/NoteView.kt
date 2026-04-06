@@ -9,9 +9,11 @@ import android.graphics.Rect
 import android.text.StaticLayout
 import android.text.TextUtils
 import android.util.AttributeSet
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import androidx.annotation.DrawableRes
 import androidx.core.content.withStyledAttributes
 import androidx.core.graphics.withTranslation
 import com.example.shared_note_view.ext.contains
@@ -39,6 +41,7 @@ class NoteView @JvmOverloads constructor(
     private var headerPath = Path()
 
     private var alphaValue = 1f
+    @DrawableRes
     private var currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
     private var currentStyle: Int = R.style.NoteView
 
@@ -65,7 +68,8 @@ class NoteView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        setBackgroundColor(Color.GREEN)
+        // TODO("bg color for debugging note view shape and size")
+//        setBackgroundColor(Color.GREEN)
 
         drawNoteBackground(canvas)
         drawPinBackground(canvas)
@@ -147,6 +151,7 @@ class NoteView @JvmOverloads constructor(
         click?.onNoteRead(!isRead)
         updateStyleBasedOnReadState()
         invalidate()
+        Log.i("Note","CurrentNoteState: Title: $title; isRead: $isRead, isPinned:$isPinned")
     }
 
     private fun onPinClicked() {
@@ -161,8 +166,9 @@ class NoteView @JvmOverloads constructor(
         val descriptionLayout = createDescriptionLayout(availableWidth)
 //        val descriptionHeight = 300 //descriptionLayout.height.toFloat()
         // TODO("calculate height of the description")
-        val descriptionHeight =
-            (paints.descriptionPaint.fontMetrics.descent - paints.descriptionPaint.fontMetrics.ascent) * 4
+        // ! 'k' is a random coefficient for normal text height visibility, you can change it and see how it works
+        val k = 4
+        val descriptionHeight = (paints.descriptionPaint.fontMetrics.descent - paints.descriptionPaint.fontMetrics.ascent) * k
         val dateHeight = paints.datePaint.textSize
 
         return backgroundMargin +
@@ -173,8 +179,8 @@ class NoteView @JvmOverloads constructor(
     }
 
     private fun drawNoteBackground(canvas: Canvas) {
-        val backgroundMargin =
-            attributes.effects.elevation // TODO("move margin to bottom and end from top and start")
+        // TODO("move margin to bottom and end from top and start")
+        val backgroundMargin = attributes.effects.elevation
         val pinSize = attributes.sizes.pin
         val cornerRadius = attributes.effects.cornerRadius
         val mainRectRight = width - backgroundMargin
@@ -252,6 +258,7 @@ class NoteView @JvmOverloads constructor(
         drawPinIcon(canvas, smallRectLeft, smallRectTop, smallRectSize)
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     private fun drawPinIcon(canvas: Canvas, left: Float, top: Float, containerSize: Float) {
         val icon = resources.getDrawable(currentPinIcon, context.theme)
         val iconPadding = attributes.effects.pinPadding
@@ -393,6 +400,7 @@ class NoteView @JvmOverloads constructor(
                 paints.descriptionPaint.fontMetrics.descent +
                 paints.descriptionPaint.fontMetrics.leading
 
+        // TODO("need to fix max lines by calculating size of description")
         val maxLines = (availableHeight / lineHeight).toInt().coerceAtLeast(1)
             .coerceAtMost(DESCRIPTION_MAX_LINES)
 

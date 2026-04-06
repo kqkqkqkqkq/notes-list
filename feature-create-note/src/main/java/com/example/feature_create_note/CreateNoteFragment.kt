@@ -11,7 +11,7 @@ import androidx.fragment.app.Fragment
 import com.example.feature_create_note.databinding.FragmentCreateNoteBinding
 import com.example.feature_notes.models.NoteUio
 import com.example.shared_compose.theme.NotesListTheme
-import com.example.util_ui.BindingDelegate
+import com.example.shared_ui.BindingDelegate
 
 class CreateNoteFragment(
     private val note: NoteUio?,

@@ -50,10 +50,10 @@ dependencies {
     implementation(libs.material)
     implementation(libs.kotlinx.datetime)
     // TODO("remove data from dependencies and use application")
-    implementation(project(":data-notes"))
+//    implementation(project(":data-notes"))
     implementation(project(":domain-notes"))
-    implementation(project(":util-ui"))
-    implementation(project(":util-coroutine"))
+    implementation(project(":shared-ui"))
+    implementation(project(":shared-coroutines"))
 
     implementation(project(":shared-note-view"))
     implementation(project(":shared-note-stack-view"))

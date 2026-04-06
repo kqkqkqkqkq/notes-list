@@ -1,4 +1,4 @@
-package com.example.util_coroutine.provider
+package com.example.shared_coroutines.provider
 
 import kotlinx.coroutines.Dispatchers
 

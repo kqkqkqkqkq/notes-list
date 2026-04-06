@@ -6,7 +6,7 @@ import com.example.feature_notes.di.NotesComponentDependencies
 import com.example.feature_notes.models.NoteUio
 import com.example.noteslist.App
 import com.example.noteslist.navigation.Screen
-import com.example.util_coroutine.provider.NoteDispatcherProvider
+import com.example.shared_coroutines.provider.NoteDispatcherProvider
 
 
 interface AppModule {

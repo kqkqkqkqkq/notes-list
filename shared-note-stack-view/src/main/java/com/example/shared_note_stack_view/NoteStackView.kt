@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
+import android.util.Log
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.view.ViewGroup
@@ -23,12 +24,13 @@ class NoteStackView @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : ViewGroup(context, attrs, defStyleAttr) {
 
+    // TODO("create wave animation")
     var click: NoteStackClick? = null
     private var attributes = NoteStackViewAttributes()
     private val noteViews = mutableListOf<NoteView>()
     private var notesAdapter: NoteStackAdapter? = null
     // TODO("fix bug with expanded state in recycler view, because recycler view reuse the ViewHolder and lose expand state")
-    var isExpanded = false
+    private var isExpanded = false
     private val collapseTextView = TextView(context)
 
     private var lastDownX = 0f
@@ -90,8 +92,8 @@ class NoteStackView @JvmOverloads constructor(
 
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
-
-        setBackgroundColor(Color.RED)
+        // TODO("bg color for debugging stack shape and size")
+//        setBackgroundColor(Color.RED)
 
         val space = attributes.space
         val leftOffset = attributes.leftOffset
@@ -164,78 +166,58 @@ class NoteStackView @JvmOverloads constructor(
 
 
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
-        val action = event.actionMasked
+        if (isExpanded) return false
 
-        if (action == MotionEvent.ACTION_DOWN) {
-            lastDownX = event.x
-            lastDownY = event.y
-            isClickCandidate = true
-
-            val hitNoteView = noteViews.any { noteView ->
-                val localX = event.x - noteView.left
-                val localY = event.y - noteView.top
-                localX in 0f..noteView.width.toFloat() && localY in 0f..noteView.height.toFloat()
-            }
-
-            if (hitNoteView && isExpanded) return false
-            return !isExpanded
-        }
-
-        if (isExpanded) {
-            if (isClickCandidate &&
-                (abs(event.x - lastDownX) > touchSlop || abs(event.y - lastDownY) > touchSlop)
-            ) {
-                isClickCandidate = false
-            }
-            return false
-        }
-
-        return isExpanded
-    }
-
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        val action = event.actionMasked
-
-        when (action) {
+        return when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 lastDownX = event.x
                 lastDownY = event.y
                 isClickCandidate = true
-                return true
+                true
             }
-
             MotionEvent.ACTION_MOVE -> {
                 if (isClickCandidate &&
                     (abs(event.x - lastDownX) > touchSlop || abs(event.y - lastDownY) > touchSlop)
                 ) {
                     isClickCandidate = false
                 }
+                true
             }
-
-            MotionEvent.ACTION_UP -> {
-                if (isClickCandidate) {
-                    val hitNoteView = noteViews.any { noteView ->
-                        val (left, top) = noteView.left to noteView.top
-                        val (right, bottom) = noteView.right to noteView.bottom
-                        event.x in left.toFloat()..right.toFloat() &&
-                                event.y in top.toFloat()..bottom.toFloat()
-                    }
-
-                    if (!hitNoteView) {
-                        isExpanded = !isExpanded
-                        requestLayout()
-                    }
-                }
-            }
-
-            MotionEvent.ACTION_CANCEL -> {
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 isClickCandidate = false
+                false
+            }
+            else -> false
+        }
+    }
+
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (isExpanded) {
+            return super.onTouchEvent(event)
+        }
+
+        if (isClickCandidate) {
+            when (event.actionMasked) {
+                MotionEvent.ACTION_UP -> {
+                    isExpanded = true
+                    requestLayout()
+                    return true
+                }
+                MotionEvent.ACTION_DOWN -> {
+                    return true
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    isClickCandidate = false
+                    return false
+                }
             }
         }
 
         return super.onTouchEvent(event)
     }
+
 
     override fun generateLayoutParams(attrs: AttributeSet?): LayoutParams {
         return MarginLayoutParams(context, attrs)
@@ -275,7 +257,12 @@ class NoteStackView @JvmOverloads constructor(
             setTextColor(attributes.textColor)
             textSize = attributes.textSize
             visibility = INVISIBLE
-            setBackgroundColor(Color.BLUE)
+            setOnClickListener {
+                isExpanded = false
+                requestLayout()
+            }
+            // TODO("bg color for debugging textView shape and size")
+//            setBackgroundColor(Color.BLUE)
         }
     }
 

@@ -4,14 +4,11 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.example.feature_notes.NotesFragment
 import com.example.noteslist.databinding.ActivityMainBinding
 import com.example.noteslist.dev.NoteListStrictMode
 import com.example.noteslist.navigation.Screen
 import com.example.noteslist.util.activityViewBinding
-import com.github.terrakok.cicerone.Command
 import com.github.terrakok.cicerone.Navigator
-import com.github.terrakok.cicerone.Replace
 import com.github.terrakok.cicerone.androidx.AppNavigator
 
 class MainActivity : AppCompatActivity() {
@@ -32,7 +29,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         if (savedInstanceState == null) {
-            App.INSTANCE.router.navigateTo(Screen.notesScreen())
+            App.INSTANCE.router.newRootScreen(Screen.notesScreen())
         }
     }
 

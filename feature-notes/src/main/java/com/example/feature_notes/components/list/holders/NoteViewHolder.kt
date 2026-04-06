@@ -2,7 +2,6 @@ package com.example.feature_notes.components.list.holders
 
 import android.util.Log
 import androidx.recyclerview.widget.RecyclerView
-import com.example.data_notes.mock.NotesMock.notes
 import com.example.feature_notes.constants.DateFormat
 import com.example.feature_notes.databinding.NoteItemBinding
 import com.example.feature_notes.models.NoteListViewTypeUio
@@ -17,7 +16,6 @@ class NoteViewHolder(
 ) : RecyclerView.ViewHolder(binding.root) {
 
     fun bind(note: NoteListViewTypeUio.SingleNote) {
-        Log.e("NOTE HOLDER", "$note")
         val currentNote = note.note
         val noteItem = binding.noteItem
         noteItem.updateNote(

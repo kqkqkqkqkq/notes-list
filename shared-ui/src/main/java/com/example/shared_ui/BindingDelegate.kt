@@ -1,4 +1,4 @@
-package com.example.util_ui
+package com.example.shared_ui
 
 import android.view.View
 import androidx.fragment.app.Fragment

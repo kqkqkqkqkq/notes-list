@@ -8,7 +8,7 @@ import com.example.feature_notes.models.NoteUio
 interface NotesComponent {
     val getNotesSplitByDateUseCase: GetNotesSplitByDateUseCase
     val updateNoteUseCase: UpdateNoteUseCase
-    val navigateToCreate: (NoteUio?) -> Unit
+    val navigateToCreate: (NoteUio?) -> Unit // TODO("pass interface 'NotesNavigationEvent' instead of lambda")
 }
 
 
