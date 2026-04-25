@@ -13,6 +13,7 @@ class NoteViewHolder(
     private val binding: NoteItemBinding,
     private val onNoteClick: (NoteUio) -> Unit,
     private val onPinClick: (NoteUio) -> Unit,
+    private val onLongPress: (NoteUio) -> Unit,
 ) : RecyclerView.ViewHolder(binding.root) {
 
     fun bind(note: NoteListViewTypeUio.SingleNote) {

@@ -51,10 +51,10 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.kotlinx.datetime)
-    implementation(project(":shared-compose"))
+    implementation(projects.sharedCompose)
 
     // feature
-    implementation(project(":feature-notes"))
+    implementation(projects.featureNotes)
 
     // Navigation
     implementation(libs.navigation.cicerone)

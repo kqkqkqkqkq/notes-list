@@ -18,6 +18,7 @@ import com.example.feature_notes.models.NoteUio
 class MainAdapter(
     private val onNoteClick: (NoteUio) -> Unit,
     private val onPinClick: (NoteUio) -> Unit,
+    private val onLongPress: (NoteUio) -> Unit,
 ) : ListAdapter<NoteListViewTypeUio, RecyclerView.ViewHolder>(diffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -27,6 +28,7 @@ class MainAdapter(
                 NoteItemBinding.inflate(inflater, parent, false),
                 onNoteClick,
                 onPinClick,
+                onLongPress,
             )
 
             R.layout.note_stack_item ->
@@ -34,6 +36,7 @@ class MainAdapter(
                     NoteStackItemBinding.inflate(inflater, parent, false),
                     onNoteClick,
                     onPinClick,
+                    onLongPress,
                 )
 
             R.layout.date_item -> DateViewHolder(DateItemBinding.inflate(inflater, parent, false))

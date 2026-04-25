@@ -17,8 +17,8 @@ detekt {
     config.setFrom("../config/detekt/detekt.yml")
 }
 dependencies {
-    implementation(project(":domain-notes"))
-    implementation(project(":shared-coroutines"))
+    implementation(projects.domainNotes)
+    implementation(projects.sharedCoroutines)
     implementation(libs.kotlinx.datetime)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)

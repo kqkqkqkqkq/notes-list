@@ -66,6 +66,9 @@ class NotesFragment(
             onPinClick = { note ->
                 viewModel.onAction(MainAction.UpdateNote(note))
             },
+            onLongPress = {
+
+            },
         )
     }
 

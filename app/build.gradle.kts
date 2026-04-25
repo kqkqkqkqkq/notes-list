@@ -61,12 +61,12 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.splashscreen)
 
-    implementation(project(":feature-create-note"))
-    implementation(project(":feature-notes"))
-    implementation(project(":domain-notes"))
-    implementation(project(":data-notes"))
-    implementation(project(":shared-coroutines"))
-    implementation(project(":shared-ui"))
+    implementation(projects.featureCreateNote)
+    implementation(projects.featureNotes)
+    implementation(projects.domainNotes)
+    implementation(projects.dataNotes)
+    implementation(projects.sharedCoroutines)
+    implementation(projects.sharedUi)
 
     // Navigation
     implementation(libs.navigation.cicerone)

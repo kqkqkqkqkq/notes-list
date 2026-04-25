@@ -46,7 +46,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
 
-    implementation(project(":shared-note-view"))
+    implementation(projects.sharedNoteView)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

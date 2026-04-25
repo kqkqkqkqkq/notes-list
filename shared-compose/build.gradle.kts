@@ -49,5 +49,5 @@ detekt {
 dependencies {
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.material3)
-    api(project(":shared-ui"))
+    api(projects.sharedUi)
 }
