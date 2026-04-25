@@ -1,7 +1,7 @@
-package com.example.data_notes.mock
+package ru.k.data_notes.mock
 
-import com.example.data_notes.source.local.entities.NoteDbo
 import kotlinx.datetime.LocalDateTime
+import ru.k.database_notes.entities.NoteDbo
 
 object NotesMock {
     val notes = mutableListOf(

@@ -1,12 +1,14 @@
 package com.example.noteslist.di
 
-import com.example.data_notes.source.local.LocalNoteDataSource
+import android.content.Context
+import ru.k.data_notes.source.local.LocalNoteDataSource
 import com.example.domain_notes.NoteRepository
 import com.example.feature_notes.di.NotesComponentDependencies
 import com.example.feature_notes.models.NoteUio
 import com.example.noteslist.App
 import com.example.noteslist.navigation.Screen
 import com.example.shared_coroutines.provider.NoteDispatcherProvider
+import ru.k.database_notes.NoteDatabase
 
 
 interface AppModule {
@@ -14,12 +16,13 @@ interface AppModule {
     val appComponent: AppComponent
 }
 
-fun AppModule(): AppModule = object : AppModule {
+fun AppModule(context: Context): AppModule = object : AppModule {
 
     val noteDispatcherProvider by lazy { NoteDispatcherProvider() }
+    val noteDatabase by lazy { NoteDatabase(context) }
 
     val dataComponentDependencies = object : DataComponentDependencies {
-        override val dataSource by lazy { LocalNoteDataSource() }
+        override val dataSource by lazy { LocalNoteDataSource(noteDatabase) }
         override val dispatcherProvider = noteDispatcherProvider
     }
 

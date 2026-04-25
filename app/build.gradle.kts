@@ -65,6 +65,7 @@ dependencies {
     implementation(projects.featureNotes)
     implementation(projects.domainNotes)
     implementation(projects.dataNotes)
+    implementation(projects.databaseNotes)
     implementation(projects.sharedCoroutines)
     implementation(projects.sharedUi)
 

@@ -1,6 +1,6 @@
-package com.example.data_notes.source
+package ru.k.data_notes.source
 
-import com.example.data_notes.source.models.NoteDso
+import ru.k.data_notes.source.models.NoteDso
 
 interface NoteDataSource {
     suspend fun getNotes(): List<NoteDso>

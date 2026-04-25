@@ -1,6 +1,6 @@
 package com.example.noteslist.di
 
-import com.example.data_notes.source.NoteDataSource
+import ru.k.data_notes.source.NoteDataSource
 import com.example.shared_coroutines.provider.DispatcherProvider
 
 interface DataComponentDependencies {

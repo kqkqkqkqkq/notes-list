@@ -1,6 +1,6 @@
 package com.example.noteslist.di
 
-import com.example.data_notes.NoteRepositoryImpl
+import ru.k.data_notes.NoteRepositoryImpl
 import com.example.domain_notes.NoteRepository
 
 

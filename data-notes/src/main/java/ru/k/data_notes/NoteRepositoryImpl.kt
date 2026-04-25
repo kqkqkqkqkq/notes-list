@@ -1,8 +1,8 @@
-package com.example.data_notes
+package ru.k.data_notes
 
-import com.example.data_notes.source.NoteDataSource
-import com.example.data_notes.mapper.toNote
-import com.example.data_notes.mapper.toNoteDso
+import ru.k.data_notes.source.NoteDataSource
+import ru.k.data_notes.mapper.toNote
+import ru.k.data_notes.mapper.toNoteDso
 import com.example.domain_notes.NoteRepository
 import com.example.domain_notes.models.Note
 import com.example.shared_coroutines.provider.DispatcherProvider

@@ -17,7 +17,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        appModule = AppModule()
+        appModule = AppModule(this)
         INSTANCE = this
     }
 

@@ -1,11 +1,11 @@
-package com.example.data_notes.mapper
+package ru.k.data_notes.mapper
 
-import com.example.data_notes.source.local.entities.NoteDbo
-import com.example.data_notes.source.models.NoteDso
+import ru.k.data_notes.source.models.NoteDso
 import com.example.domain_notes.models.Note
+import ru.k.database_notes.entities.NoteDbo
 
 fun NoteDbo.toNoteDso() = NoteDso(
-    id = id,
+    id = id.toInt(),
     title = title,
     description = description,
     date = date,
@@ -14,7 +14,7 @@ fun NoteDbo.toNoteDso() = NoteDso(
 )
 
 fun NoteDso.toNoteDbo() = NoteDbo(
-    id = id,
+    id = id.toLong(),
     title = title,
     description = description,
     date = date,

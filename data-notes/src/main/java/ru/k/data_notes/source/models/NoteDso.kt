@@ -1,8 +1,11 @@
-package com.example.data_notes.source.local.entities
+package ru.k.data_notes.source.models
 
 import kotlinx.datetime.LocalDateTime
 
-data class NoteDbo(
+/**
+ * Note Data Source Object
+ */
+data class NoteDso(
     val id: Int,
     val title: String,
     val description: String? = null,
