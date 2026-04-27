@@ -60,6 +60,7 @@ dependencies {
     implementation(projects.sharedCoroutines)
     implementation(projects.sharedNoteView)
     implementation(projects.sharedNoteStackView)
+    implementation(projects.sharedDi)
 
     // Navigation
     implementation(libs.navigation.cicerone)

@@ -1,6 +1,6 @@
 package com.example.feature_notes.list
 
-import com.example.feature_notes.list.models.NoteUio
+import com.example.feature_notes.models.NoteUio
 
 sealed interface MainAction {
     data class NavigateToCreate(val note: NoteUio? = null) :MainAction

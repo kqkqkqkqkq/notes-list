@@ -1,14 +1,12 @@
 package com.example.feature_notes.list
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.feature_notes.list.di.NotesModule
-import com.example.feature_notes.list.mapper.mapToNoteListViewTypeUio
-import com.example.feature_notes.list.mapper.toNote
-import com.example.feature_notes.list.mapper.toNoteUio
-import com.example.feature_notes.list.models.NoteListViewTypeUio
-import com.example.feature_notes.list.models.NoteUio
+import ru.k.shared_di.notes.NotesModule
+import com.example.feature_notes.mapper.mapToNoteListViewTypeUio
+import com.example.feature_notes.mapper.toNote
+import com.example.feature_notes.mapper.toNoteUio
+import com.example.feature_notes.models.NoteListViewTypeUio
+import com.example.feature_notes.models.NoteUio
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -32,7 +30,7 @@ class NotesViewModel(
         when (action) {
             is MainAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
             is MainAction.UpdateNote -> updateNote(action.note)
-            is MainAction.NavigateToCreate -> dependencies.navigateToCreate(action.note)
+            is MainAction.NavigateToCreate -> dependencies.navigation.navigateToCreate()//action.note)
         }
     }
 
@@ -49,7 +47,7 @@ class NotesViewModel(
                     _mainState.emit(MainState.Content(MainContent(notes.mapToNoteListViewTypeUio())))
                 }
                 .onFailure { e ->
-                    _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
+                    _mainState.emit(MainState.Error(e.message))
                 }
         }
     }
@@ -83,16 +81,8 @@ class NotesViewModel(
                     }
                 }
                 .onFailure { e ->
-                    _mainState.emit(MainState.Error(e.message ?: "Unknown error"))
+                    _mainState.emit(MainState.Error(e.message))
                 }
-        }
-    }
-
-    companion object {
-        fun provideFactory(notesModule: NotesModule) = viewModelFactory {
-            initializer {
-                NotesViewModel(dependencies = notesModule)
-            }
         }
     }
 }

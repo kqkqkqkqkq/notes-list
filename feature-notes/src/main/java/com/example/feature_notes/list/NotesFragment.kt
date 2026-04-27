@@ -3,7 +3,9 @@ package com.example.feature_notes.list
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -16,28 +18,38 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.feature_notes.R
-import com.example.feature_notes.list.components.list.MainAdapter
+import com.example.feature_notes.create.CreateNoteFragment
+import com.example.feature_notes.list.components.recycler.MainAdapter
 import com.example.feature_notes.databinding.FragmentNotesBinding
-import com.example.feature_notes.list.di.NotesModule
 import com.example.shared_note_stack_view.NoteStackView
 import com.example.shared_ui.BindingDelegate
 import kotlinx.coroutines.launch
+import ru.k.shared_di.provideAppComponent
+import ru.k.shared_di.viewModelFactory
 
-class NotesFragment(
-    private val notesModule: NotesModule,
-) : Fragment(R.layout.fragment_notes) {
+class NotesFragment : Fragment(R.layout.fragment_notes) {
 
-    // TODO("fix back navigation")
-    // when I return back I catch the LOG: No adapter attached; skipping layout
-    // I think it is a problem with the back stack
     // TODO("add pull to refresh")
 
-    private val binding by BindingDelegate(FragmentNotesBinding::bind)
+//    private val binding by BindingDelegate(FragmentNotesBinding::bind)
+    private var _binding: FragmentNotesBinding? = null
+    private val binding get() = _binding!!
     private val viewModel by viewModels<NotesViewModel> {
-        NotesViewModel.provideFactory(notesModule)
+        viewModelFactory {
+            NotesViewModel(requireContext().provideAppComponent().appModule.notesModule)
+        }
     }
 
     private lateinit var mainAdapter: MainAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View {
+        _binding = FragmentNotesBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -47,6 +59,16 @@ class NotesFragment(
         setupRecyclerView()
         setupFab()
         observeUi()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (binding.noteFragmentContainer != null) {
+            childFragmentManager.beginTransaction()
+                .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance(null))
+                .addToBackStack(CreateNoteFragment.TAG)
+                .commit()
+        }
     }
 
     private fun setupPadding() {
@@ -80,7 +102,7 @@ class NotesFragment(
             val decoration = DividerItemDecoration(context, RecyclerView.VERTICAL)
             decoration.setDrawable(requireNotNull(context.getDrawable(R.drawable.notes_divider)))
             addItemDecoration(decoration)
-            setHasFixedSize(true);
+            setHasFixedSize(true)
             adapter = mainAdapter
         }
     }
@@ -88,6 +110,7 @@ class NotesFragment(
     private fun setupFab() {
         binding.fab.setOnClickListener {
             viewModel.onAction(MainAction.NavigateToCreate())
+            Log.i(TAG, "Clicked FAB")
         }
     }
 
@@ -111,8 +134,13 @@ class NotesFragment(
         mainAdapter.submitList(content.notes)
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     companion object {
         const val TAG = "NOTES_FRAGMENT"
-        fun newInstance(notesModule: NotesModule) = NotesFragment(notesModule)
+        fun newInstance() = NotesFragment()
     }
 }

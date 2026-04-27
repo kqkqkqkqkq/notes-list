@@ -60,10 +60,9 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.splashscreen)
+    // Modules
     implementation(projects.featureNotes)
-    implementation(projects.domainNotes)
-    implementation(projects.dataNotes)
-    implementation(projects.databaseNotes)
+    implementation(projects.sharedDi)
     implementation(projects.sharedCoroutines)
     implementation(projects.sharedUi)
 

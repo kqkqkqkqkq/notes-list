@@ -4,18 +4,20 @@ import android.os.Bundle
 import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.Fragment
 import com.example.feature_notes.R
 import com.example.feature_notes.databinding.FragmentCreateNoteBinding
-import com.example.feature_notes.list.models.NoteUio
+import com.example.feature_notes.models.NoteUio
 import com.example.shared_compose.theme.NotesListTheme
 import com.example.shared_ui.BindingDelegate
+import ru.k.shared_di.provideAppComponent
 
 class CreateNoteFragment(
-    private val note: NoteUio?,
+    private val noteId: Int? = null,
 ) : Fragment(R.layout.fragment_create_note) {
 
     private val binding by BindingDelegate(FragmentCreateNoteBinding::bind)
@@ -29,7 +31,14 @@ class CreateNoteFragment(
                         .fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(note?.title ?: "Empty note")
+                    Text("ID: $noteId")
+                    Button(
+                        onClick = {
+                            requireContext().provideAppComponent().appModule.createNoteModule.navigation.onNavigateBack()
+                        }
+                    ) {
+                        Text("Back")
+                    }
                 }
             }
         }
@@ -37,6 +46,6 @@ class CreateNoteFragment(
 
     companion object {
         const val TAG = "CREATE_NOTE_FRAGMENT"
-        fun newInstance(note: NoteUio?) = CreateNoteFragment(note)
+        fun newInstance(noteId: Int?) = CreateNoteFragment(noteId)
     }
 }
