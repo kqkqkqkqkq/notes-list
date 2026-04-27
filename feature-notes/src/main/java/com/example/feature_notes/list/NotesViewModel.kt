@@ -1,7 +1,7 @@
 package com.example.feature_notes.list
 
 import androidx.lifecycle.ViewModel
-import ru.k.shared_di.notes.NotesModule
+import ru.k.shared_di.notes.list.NotesModule
 import com.example.feature_notes.mapper.mapToNoteListViewTypeUio
 import com.example.feature_notes.mapper.toNote
 import com.example.feature_notes.mapper.toNoteUio

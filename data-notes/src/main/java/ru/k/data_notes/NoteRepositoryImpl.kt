@@ -27,4 +27,8 @@ class NoteRepositoryImpl(
     override suspend fun updateNote(note: Note) = withContext(dispatcherProvider.io) {
         dataSource.updateNote(note.toNoteDso()).toNote()
     }
+
+    override suspend fun getNoteById(id: Int): Note? = withContext(dispatcherProvider.io) {
+        dataSource.getNoteById(id)?.toNote()
+    }
 }

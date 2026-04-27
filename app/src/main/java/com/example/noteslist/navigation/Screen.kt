@@ -12,7 +12,7 @@ object Screen {
         NotesFragment.newInstance()
     }
 
-    fun createNoteScreen(noteId: Int?) = FragmentScreen {
-        CreateNoteFragment.newInstance(noteId)
+    fun createNoteScreen() = FragmentScreen {
+        CreateNoteFragment.newInstance()
     }
 }

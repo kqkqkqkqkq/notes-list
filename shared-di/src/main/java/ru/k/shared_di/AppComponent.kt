@@ -5,8 +5,8 @@ import com.example.shared_coroutines.provider.NoteDispatcherProvider
 import ru.k.database_notes.NoteDatabase
 import ru.k.shared_di.data.DataModule
 import ru.k.shared_di.data.DataModuleDependencies
-import ru.k.shared_di.notes.CreateNoteModuleDependencies
-import ru.k.shared_di.notes.NotesModuleDependencies
+import ru.k.shared_di.notes.create.CreateNoteModuleDependencies
+import ru.k.shared_di.notes.list.NotesModuleDependencies
 import ru.k.shared_di.notes.navigation.NotesNavigator
 
 
@@ -27,6 +27,6 @@ fun AppComponent(
     val notesModuleDependencies =
         NotesModuleDependencies(dataModule.repository, notesNavigator.notesNavigationEvent)
     val createNoteModuleDependencies =
-        CreateNoteModuleDependencies(notesNavigator.createNotesNavigationEvent)
+        CreateNoteModuleDependencies(dataModule.repository, notesNavigator.createNotesNavigationEvent)
     override val appModule = AppModule(notesModuleDependencies, createNoteModuleDependencies)
 }

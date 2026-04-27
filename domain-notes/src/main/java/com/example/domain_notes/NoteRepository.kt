@@ -7,4 +7,5 @@ interface NoteRepository {
     suspend fun insertNote(note: Note): Note
     suspend fun deleteNote(note: Note): Note
     suspend fun updateNote(note: Note): Note
+    suspend fun getNoteById(id: Int): Note?
 }

@@ -1,16 +1,19 @@
-package ru.k.shared_di.notes
+package ru.k.shared_di.notes.create
 
+import com.example.domain_notes.NoteRepository
 import ru.k.shared_di.notes.navigation.CreateNoteNavigationEvent
-import ru.k.shared_di.notes.navigation.NotesNavigationEvent
 
 interface CreateNoteModuleDependencies {
+    val noteRepository: NoteRepository
     val navigation: CreateNoteNavigationEvent
 }
 
 fun CreateNoteModuleDependencies(
-    createNoteNavigationEvent: CreateNoteNavigationEvent
+    noteRepository: NoteRepository,
+    createNoteNavigationEvent: CreateNoteNavigationEvent,
 ) = object : CreateNoteModuleDependencies {
+    override val noteRepository: NoteRepository
+        get() = noteRepository
     override val navigation: CreateNoteNavigationEvent
         get() = createNoteNavigationEvent
-
 }

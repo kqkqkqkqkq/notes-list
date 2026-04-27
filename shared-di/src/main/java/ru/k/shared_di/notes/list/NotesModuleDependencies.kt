@@ -1,4 +1,4 @@
-package ru.k.shared_di.notes
+package ru.k.shared_di.notes.list
 
 import com.example.domain_notes.NoteRepository
 import ru.k.shared_di.notes.navigation.NotesNavigationEvent

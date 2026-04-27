@@ -62,6 +62,11 @@ dependencies {
     implementation(projects.sharedNoteStackView)
     implementation(projects.sharedDi)
 
+    // KoTEA
+    implementation(libs.kotea.core)
+    implementation(libs.kotea.android)
+    implementation(libs.kotea.logging)
+
     // Navigation
     implementation(libs.navigation.cicerone)
 

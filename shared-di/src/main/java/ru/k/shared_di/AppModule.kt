@@ -1,9 +1,9 @@
 package ru.k.shared_di
 
-import ru.k.shared_di.notes.CreateNoteModule
-import ru.k.shared_di.notes.CreateNoteModuleDependencies
-import ru.k.shared_di.notes.NotesModule
-import ru.k.shared_di.notes.NotesModuleDependencies
+import ru.k.shared_di.notes.create.CreateNoteModule
+import ru.k.shared_di.notes.create.CreateNoteModuleDependencies
+import ru.k.shared_di.notes.list.NotesModule
+import ru.k.shared_di.notes.list.NotesModuleDependencies
 
 interface AppModule {
     val notesModule: NotesModule

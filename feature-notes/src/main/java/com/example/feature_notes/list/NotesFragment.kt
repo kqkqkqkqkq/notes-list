@@ -65,7 +65,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         super.onResume()
         if (binding.noteFragmentContainer != null) {
             childFragmentManager.beginTransaction()
-                .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance(null))
+                .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance())
                 .addToBackStack(CreateNoteFragment.TAG)
                 .commit()
         }
