@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
     alias(libs.plugins.detekt)
 }
 
@@ -36,6 +37,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        compose = true
     }
 }
 
@@ -48,16 +50,16 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+    // DateTime
     implementation(libs.kotlinx.datetime)
-    // TODO("remove data from dependencies and use application")
-//    implementation(project(":data-notes"))
+    // Fragments
+    implementation(libs.androidx.fragment.ktx)
+    // Modules
     implementation(projects.domainNotes)
-    implementation(projects.sharedUi)
+    implementation(projects.sharedCompose)
     implementation(projects.sharedCoroutines)
-
     implementation(projects.sharedNoteView)
     implementation(projects.sharedNoteStackView)
-    implementation(libs.androidx.fragment.ktx)
 
     // Navigation
     implementation(libs.navigation.cicerone)
