@@ -1,43 +1,37 @@
 package com.example.feature_notes.create.state
 
-import android.R.attr.textSize
-import android.R.attr.typeface
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
-import android.graphics.Typeface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.center
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.Shader
 import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -47,7 +41,6 @@ import com.example.feature_notes.R
 import com.example.feature_notes.create.CreateNoteContent
 import com.example.feature_notes.models.NoteUio
 import com.example.shared_compose.theme.NotesListTheme
-import com.example.shared_compose.utils.NotesPreview
 import kotlinx.datetime.LocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -57,27 +50,29 @@ fun CreateNoteScreenDetails(
 ) {
 
     val note = content.note
+    val startColor = MaterialTheme.colorScheme.primary
+    val endColor = MaterialTheme.colorScheme.background
 
     val largeRadialGradient = object : ShaderBrush() {
         override fun createShader(size: Size): Shader {
             val biggerDimension = maxOf(size.height, size.width)
             return RadialGradientShader(
-                colors = listOf(Color(0xFF2be4dc), Color(0xFF243484)),
-                center = size.center,
+                colors = listOf(startColor, endColor),
+                center = Offset(size.width / 2f, 0f),
                 radius = biggerDimension / 2f,
-                colorStops = listOf(0f, 0.95f)
+                colorStops = listOf(0f, 0.95f),
             )
         }
     }
 
     Scaffold(
         modifier = Modifier
-            .fillMaxSize()
-            .background(largeRadialGradient),
+            .fillMaxSize(),
     ) { padding ->
         Column(
             modifier = Modifier
-                .fillMaxSize(),
+                .fillMaxSize()
+                .background(largeRadialGradient),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             NoteTitleText(note?.title.orEmpty())
@@ -112,17 +107,20 @@ fun NoteTitleText(
         Box(
             modifier = Modifier
                 .padding(bottom = 24.dp)
-                .fillMaxWidth()
+                .fillMaxSize()
                 .background(
                     color = MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(0.dp, 0.dp, 32.dp, 32.dp)
+                    shape = RoundedCornerShape(0.dp, 0.dp, 32.dp, 32.dp),
                 ),
             contentAlignment = Alignment.Center,
         ) {
             val textColor = MaterialTheme.colorScheme.primary.toArgb()
-            Canvas(modifier = Modifier.padding(top = 24.dp).fillMaxSize(0.8f)) {
+            val textStyle = MaterialTheme.typography.titleMedium
+            Canvas(modifier = Modifier
+                .padding(top = 24.dp)
+                .fillMaxSize(0.8f)) {
                 drawIntoCanvas {
-                    val textPadding = 30.dp.toPx()
+                    val textPadding = 150.dp.toPx()
                     val arcHeight = 300.dp.toPx()
                     val arcWidth = 300.dp.toPx()
                     val path = Path().apply {
@@ -144,9 +142,27 @@ fun NoteTitleText(
                             textSize = 32.sp.toPx()
                             textAlign = Paint.Align.CENTER
                             color = textColor
-                        }
+                        },
                     )
                 }
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            IconButton(
+                onClick = {
+                    // TODO("open calendar view")
+                },
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_calendar),
+                    contentDescription = "Calendar icon",
+                )
             }
         }
     }
@@ -156,7 +172,7 @@ fun NoteTitleText(
 @Preview(showBackground = true)
 @Composable
 private fun CreateNoteScreenDetailsPreview(
-    @PreviewParameter(CreateNoteContentProvider::class) content: CreateNoteContent
+    @PreviewParameter(CreateNoteContentProvider::class) content: CreateNoteContent,
 ) {
     NotesListTheme(darkTheme = true) {
         CreateNoteScreenDetails(content)
@@ -165,7 +181,6 @@ private fun CreateNoteScreenDetailsPreview(
 
 private class CreateNoteContentProvider : PreviewParameterProvider<CreateNoteContent> {
     override val values = sequenceOf(
-        CreateNoteContent(null),
         CreateNoteContent(
             note = NoteUio(
                 id = 1,
@@ -173,8 +188,9 @@ private class CreateNoteContentProvider : PreviewParameterProvider<CreateNoteCon
                 description = "This is a sample description for preview.",
                 date = LocalDateTime(2023, 10, 5, 14, 30),
                 isRead = false,
-                isPinned = true
-            )
-        )
+                isPinned = true,
+            ),
+        ),
+        CreateNoteContent(null),
     )
 }
