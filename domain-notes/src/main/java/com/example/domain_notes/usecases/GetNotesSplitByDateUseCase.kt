@@ -5,7 +5,6 @@ import com.example.domain_notes.models.Note
 import com.example.domain_notes.models.NoteListViewType
 import kotlinx.datetime.LocalDate
 
-// TODO("fix bug with chunking")
 class GetNotesSplitByDateUseCase(
     private val noteRepository: NoteRepository,
 ) {
@@ -55,15 +54,11 @@ class GetNotesSplitByDateUseCase(
 
         if (chunk.size > 1) {
             chunkedNotes.add(NoteListViewType.NoteStack(chunk.toList()))
+        } else if (chunk.size == 1) {
+            chunkedNotes.add(NoteListViewType.SingleNote(chunk.first()))
             chunk.clear()
         }
 
-//        Log.e("NOTES", "${result.map { viewType ->
-//            when (viewType) {
-//                is NoteListViewType.NoteStack -> viewType.notes.map { note -> note.id to note.date.date }
-//                is NoteListViewType.SingleNote -> viewType.note.id to viewType.note.date.date
-//            }
-//        }}")
         return chunkedNotes
     }
 }

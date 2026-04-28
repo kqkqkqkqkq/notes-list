@@ -13,7 +13,7 @@ class NoteStackViewHolder(
     private val binding: NoteStackItemBinding,
     private val onNoteClick: (NoteUio) -> Unit,
     private val onPinClick: (NoteUio) -> Unit,
-    private val onLongPress: (NoteUio) -> Unit,
+    private val onLongPress: (NoteUio) -> Unit, // TODO("create long press")
 ) : RecyclerView.ViewHolder(binding.root) {
 
     fun bind(notes: NoteListViewTypeUio.NoteStack) {
@@ -43,7 +43,7 @@ class NoteStackViewHolder(
                 noteView.updateNote(
                     currentNote.title,
                     currentNote.description.orEmpty(),
-                    currentNote.date.date.toString(),
+                    currentNote.date?.date.toString(),
                     currentNote.isRead,
                     currentNote.isPinned
                 )

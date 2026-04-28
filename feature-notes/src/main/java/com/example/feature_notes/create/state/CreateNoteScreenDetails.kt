@@ -1,0 +1,180 @@
+package com.example.feature_notes.create.state
+
+import android.R.attr.textSize
+import android.R.attr.typeface
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Typeface
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.center
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RadialGradientShader
+import androidx.compose.ui.graphics.Shader
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.feature_notes.R
+import com.example.feature_notes.create.CreateNoteContent
+import com.example.feature_notes.models.NoteUio
+import com.example.shared_compose.theme.NotesListTheme
+import com.example.shared_compose.utils.NotesPreview
+import kotlinx.datetime.LocalDateTime
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CreateNoteScreenDetails(
+    content: CreateNoteContent,
+) {
+
+    val note = content.note
+
+    val largeRadialGradient = object : ShaderBrush() {
+        override fun createShader(size: Size): Shader {
+            val biggerDimension = maxOf(size.height, size.width)
+            return RadialGradientShader(
+                colors = listOf(Color(0xFF2be4dc), Color(0xFF243484)),
+                center = size.center,
+                radius = biggerDimension / 2f,
+                colorStops = listOf(0f, 0.95f)
+            )
+        }
+    }
+
+    Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(largeRadialGradient),
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            NoteTitleText(note?.title.orEmpty())
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .padding(padding)
+                    .fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text("Description")
+                OutlinedTextField(
+                    value = note?.description.orEmpty(),
+                    onValueChange = {},
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun NoteTitleText(
+    text: String,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight(0.4f),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(bottom = 24.dp)
+                .fillMaxWidth()
+                .background(
+                    color = MaterialTheme.colorScheme.surface,
+                    shape = RoundedCornerShape(0.dp, 0.dp, 32.dp, 32.dp)
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            val textColor = MaterialTheme.colorScheme.primary.toArgb()
+            Canvas(modifier = Modifier.padding(top = 24.dp).fillMaxSize(0.8f)) {
+                drawIntoCanvas {
+                    val textPadding = 30.dp.toPx()
+                    val arcHeight = 300.dp.toPx()
+                    val arcWidth = 300.dp.toPx()
+                    val path = Path().apply {
+                        addArc(
+                            0f,
+                            textPadding,
+                            arcWidth,
+                            arcHeight,
+                            180f,
+                            180f,
+                        )
+                    }
+                    it.nativeCanvas.drawTextOnPath(
+                        text,
+                        path,
+                        0f,
+                        0f,
+                        Paint().apply {
+                            textSize = 32.sp.toPx()
+                            textAlign = Paint.Align.CENTER
+                            color = textColor
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+//@NotesPreview
+@Preview(showBackground = true)
+@Composable
+private fun CreateNoteScreenDetailsPreview(
+    @PreviewParameter(CreateNoteContentProvider::class) content: CreateNoteContent
+) {
+    NotesListTheme(darkTheme = true) {
+        CreateNoteScreenDetails(content)
+    }
+}
+
+private class CreateNoteContentProvider : PreviewParameterProvider<CreateNoteContent> {
+    override val values = sequenceOf(
+        CreateNoteContent(null),
+        CreateNoteContent(
+            note = NoteUio(
+                id = 1,
+                title = "Sample Note",
+                description = "This is a sample description for preview.",
+                date = LocalDateTime(2023, 10, 5, 14, 30),
+                isRead = false,
+                isPinned = true
+            )
+        )
+    )
+}

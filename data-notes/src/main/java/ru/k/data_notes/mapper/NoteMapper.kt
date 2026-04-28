@@ -5,7 +5,7 @@ import com.example.domain_notes.models.Note
 import ru.k.database_notes.entities.NoteDbo
 
 fun NoteDbo.toNoteDso() = NoteDso(
-    id = id.toInt(),
+    id = id,
     title = title,
     description = description,
     date = date,
@@ -14,7 +14,7 @@ fun NoteDbo.toNoteDso() = NoteDso(
 )
 
 fun NoteDso.toNoteDbo() = NoteDbo(
-    id = id.toLong(),
+    id = id ?: 0,
     title = title,
     description = description,
     date = date,

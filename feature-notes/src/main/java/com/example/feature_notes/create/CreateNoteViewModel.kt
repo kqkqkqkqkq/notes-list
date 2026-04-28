@@ -17,7 +17,7 @@ class CreateNoteViewModel(
     private val createNoteModule: CreateNoteModule,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow<CreateNoteState>(CreateNoteState.Initial)
+    private val _state = MutableStateFlow<CreateNoteState>(CreateNoteState.Create)
     val state = _state.asStateFlow()
 
     private val viewModelScope = CoroutineScope(
@@ -28,6 +28,7 @@ class CreateNoteViewModel(
         when (action) {
             is CreateNoteAction.CreateNote -> createNote(action.note)
             is CreateNoteAction.UpdateNoteContent -> updateNoteContent(action.note)
+            is CreateNoteAction.LoadNoteById -> loadNoteById(action.id)
         }
     }
 
@@ -36,7 +37,7 @@ class CreateNoteViewModel(
             _state.emit(CreateNoteState.Loading)
             createNoteModule.createNoteUseCase(note.toNote())
                 .onSuccess { note ->
-                    _state.emit(CreateNoteState.Content(CreateNoteContent(note.toNoteUio())))
+                    _state.emit(CreateNoteState.Details(CreateNoteContent(note.toNoteUio())))
                 }.onFailure { e ->
                     _state.emit(CreateNoteState.Error(e.message))
                 }
@@ -45,8 +46,20 @@ class CreateNoteViewModel(
 
     private fun updateNoteContent(note: NoteUio) {
         viewModelScope.launch {
-            val current = (_state.value as CreateNoteState.Content).content
-            _state.emit(CreateNoteState.Content(current.copy(note = note)))
+            val current = (_state.value as CreateNoteState.Details).content
+            _state.emit(CreateNoteState.Details(current.copy(note = note)))
+        }
+    }
+
+    private fun loadNoteById(id: Long) {
+        viewModelScope.launch {
+            _state.emit(CreateNoteState.Loading)
+            createNoteModule.getNoteByIdUseCase(id)
+                .onSuccess { note ->
+                    _state.emit(CreateNoteState.Details(CreateNoteContent(note?.toNoteUio())))
+                }.onFailure { e ->
+                    _state.emit(CreateNoteState.Error(e.message))
+                }
         }
     }
 

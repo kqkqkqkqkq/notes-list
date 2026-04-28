@@ -7,5 +7,5 @@ interface NoteDataSource {
     suspend fun insertNote(note: NoteDso): NoteDso
     suspend fun deleteNote(note: NoteDso): NoteDso
     suspend fun updateNote(note: NoteDso): NoteDso
-    suspend fun getNoteById(id: Int): NoteDso?
+    suspend fun getNoteById(id: Long): NoteDso?
 }

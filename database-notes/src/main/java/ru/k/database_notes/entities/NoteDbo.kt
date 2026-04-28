@@ -3,6 +3,7 @@ package ru.k.database_notes.entities
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 
 const val NOTE_TABLE_NAME = "note"
@@ -11,7 +12,7 @@ const val NOTE_TABLE_NAME = "note"
 data class NoteDbo(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name="id")
-    val id: Long,
+    val id: Long = 0,
     @ColumnInfo(name = "title")
     val title: String,
     @ColumnInfo(name = "description")

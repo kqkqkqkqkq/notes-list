@@ -29,7 +29,6 @@ import ru.k.shared_di.viewModelFactory
 
 class NotesFragment : Fragment(R.layout.fragment_notes) {
 
-    // TODO("add pull to refresh")
 
 //    private val binding by BindingDelegate(FragmentNotesBinding::bind)
     private var _binding: FragmentNotesBinding? = null
@@ -65,7 +64,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         super.onResume()
         if (binding.noteFragmentContainer != null) {
             childFragmentManager.beginTransaction()
-                .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance())
+                .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance(null))
                 .addToBackStack(CreateNoteFragment.TAG)
                 .commit()
         }
@@ -90,7 +89,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
                 viewModel.onAction(MainAction.UpdateNote(note))
             },
             onLongPress = {
-
+                // TODO("open menu for delete and open details and vibrate")
             },
         )
     }
@@ -110,7 +109,6 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     private fun setupFab() {
         binding.fab.setOnClickListener {
             viewModel.onAction(MainAction.NavigateToCreate())
-            Log.i(TAG, "Clicked FAB")
         }
     }
 

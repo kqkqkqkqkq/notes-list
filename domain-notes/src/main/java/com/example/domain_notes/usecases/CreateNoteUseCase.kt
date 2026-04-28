@@ -7,6 +7,7 @@ class CreateNoteUseCase(
     private val repository: NoteRepository,
 ) {
     suspend operator fun invoke(note: Note): Result<Note> = runCatching {
+        require(note.title.length > 2) { "Title must have at least 2 characters" }
         repository.insertNote(note)
     }
 }

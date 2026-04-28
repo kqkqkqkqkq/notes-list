@@ -21,7 +21,7 @@ class NoteViewHolder(
         noteItem.updateNote(
             currentNote.title,
             currentNote.description.orEmpty(),
-            currentNote.date.date.format(DateFormat.FORMAT),
+            currentNote.date?.date?.format(DateFormat.FORMAT),
             currentNote.isRead,
             currentNote.isPinned,
         )

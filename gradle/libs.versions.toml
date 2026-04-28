@@ -47,6 +47,7 @@ room = "2.8.4"
 
 # KoTEA
 kotea = "1.3.0"
+uiGraphics = "1.11.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -96,6 +97,7 @@ room-coroutines = { group = "androidx.room", name = "room-ktx", version.ref = "r
 kotea-core = { group = "ru.tinkoff.kotea", name = "core", version.ref = "kotea" }
 kotea-android = { group = "ru.tinkoff.kotea", name = "android", version.ref = "kotea" }
 kotea-logging = { group = "ru.tinkoff.kotea", name = "logging", version.ref = "kotea" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "uiGraphics" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

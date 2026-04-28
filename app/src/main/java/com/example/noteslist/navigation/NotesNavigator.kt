@@ -12,8 +12,8 @@ fun NotesNavigator(router: Router) = object : NotesNavigator {
         }
     }
     override val notesNavigationEvent = object : NotesNavigationEvent {
-        override fun navigateToCreate() {
-            router.navigateTo(Screen.createNoteScreen())
+        override fun navigateToCreate(id: Long?) {
+            router.navigateTo(Screen.createNoteScreen(id))
         }
     }
 }

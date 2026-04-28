@@ -6,7 +6,7 @@ import kotlinx.datetime.LocalDateTime
  * Note Data Source Object
  */
 data class NoteDso(
-    val id: Int,
+    val id: Long?,
     val title: String,
     val description: String? = null,
     val date: LocalDateTime,

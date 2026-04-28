@@ -30,7 +30,7 @@ class NotesViewModel(
         when (action) {
             is MainAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
             is MainAction.UpdateNote -> updateNote(action.note)
-            is MainAction.NavigateToCreate -> dependencies.navigation.navigateToCreate()//action.note)
+            is MainAction.NavigateToCreate -> dependencies.navigation.navigateToCreate(action.note?.id)
         }
     }
 

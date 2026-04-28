@@ -29,8 +29,8 @@ class LocalNoteDataSource(
         return dbo.toNoteDso()
     }
 
-    override suspend fun getNoteById(id: Int): NoteDso? {
-        val note = noteDatabase.noteDao.findById(id.toLong())?.toNoteDso()
+    override suspend fun getNoteById(id: Long): NoteDso? {
+        val note = noteDatabase.noteDao.findById(id)?.toNoteDso()
         Log.i("LocalNoteDataSource", "getById $note")
         return note
     }
