@@ -62,11 +62,8 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     override fun onResume() {
         super.onResume()
-        if (binding.noteFragmentContainer != null) {
-            childFragmentManager.beginTransaction()
-                .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance(null))
-                .addToBackStack(CreateNoteFragment.TAG)
-                .commit()
+        if (!isPortrait()) {
+            showCreateScreen()
         }
     }
 
@@ -108,7 +105,11 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     private fun setupFab() {
         binding.fab.setOnClickListener {
-            viewModel.onAction(MainAction.NavigateToCreate())
+            if (isPortrait()) {
+                viewModel.onAction(MainAction.NavigateToCreate())
+            } else {
+                showCreateScreen()
+            }
         }
     }
 
@@ -130,6 +131,17 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     private fun onContent(content: MainContent) {
         mainAdapter.submitList(content.notes)
+    }
+
+    private fun isPortrait(): Boolean {
+        return binding.noteFragmentContainer == null
+    }
+
+    private fun showCreateScreen() {
+        childFragmentManager.beginTransaction()
+            .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance(null))
+            .addToBackStack(CreateNoteFragment.TAG)
+            .commit()
     }
 
     override fun onDestroyView() {

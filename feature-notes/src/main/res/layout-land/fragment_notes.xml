@@ -19,9 +19,13 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/notes_recycler"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:contentDescription="@string/notes_recycler_view"
+            app:layout_constraintEnd_toStartOf="@id/note_fragment_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.5"
             tools:itemCount="4"
             tools:listitem="@layout/note_stack_item" />
 
