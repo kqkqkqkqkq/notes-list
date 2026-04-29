@@ -5,8 +5,8 @@ import ru.k.data_notes.mapper.toNote
 import ru.k.data_notes.mapper.toNoteDso
 import com.example.domain_notes.NoteRepository
 import com.example.domain_notes.models.Note
-import com.example.shared_coroutines.provider.DispatcherProvider
 import kotlinx.coroutines.withContext
+import ru.koroutines.provider.DispatcherProvider
 
 class NoteRepositoryImpl(
     private val dataSource: NoteDataSource,

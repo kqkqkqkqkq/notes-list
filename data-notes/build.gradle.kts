@@ -36,8 +36,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(projects.domainNotes)
     implementation(projects.databaseNotes)
-    implementation(projects.sharedCoroutines)
     implementation(libs.kotlinx.datetime)
+    // Koroutines
+    implementation(libs.koroutines)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
 }

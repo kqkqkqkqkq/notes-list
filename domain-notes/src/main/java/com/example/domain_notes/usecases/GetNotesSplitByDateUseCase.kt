@@ -4,11 +4,12 @@ import com.example.domain_notes.NoteRepository
 import com.example.domain_notes.models.Note
 import com.example.domain_notes.models.NoteListViewType
 import kotlinx.datetime.LocalDate
+import ru.koroutines.runSuspendCatching
 
 class GetNotesSplitByDateUseCase(
     private val noteRepository: NoteRepository,
 ) {
-    suspend operator fun invoke(chunkSize: Int): Result<List<NoteListViewType>> = runCatching {
+    suspend operator fun invoke(chunkSize: Int): Result<List<NoteListViewType>> = runSuspendCatching {
         val notes = noteRepository.getNotes()
         val sortedNotes = sortNotes(notes)
         val chunkedNotes = createChunk(sortedNotes, chunkSize)

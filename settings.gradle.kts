@@ -23,6 +23,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven { url = uri("https://jitpack.io") }
     }
 }
 
@@ -34,7 +35,6 @@ include(":feature-notes")
 include(":shared-note-view")
 include(":shared-note-stack-view")
 include(":shared-compose")
-include(":shared-coroutines")
 include(":shared-ui")
 include(":database-notes")
 include(":shared-di")

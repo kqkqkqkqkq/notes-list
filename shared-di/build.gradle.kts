@@ -38,9 +38,10 @@ dependencies {
     implementation(projects.domainNotes)
     implementation(projects.dataNotes)
     implementation(projects.databaseNotes)
-    implementation(projects.sharedCoroutines)
     // Navigation
     implementation(libs.navigation.cicerone)
+    // Koroutines
+    implementation(libs.koroutines)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
 }

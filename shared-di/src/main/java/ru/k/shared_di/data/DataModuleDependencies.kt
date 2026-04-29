@@ -1,9 +1,9 @@
 package ru.k.shared_di.data
 
-import com.example.shared_coroutines.provider.DispatcherProvider
 import ru.k.data_notes.source.NoteDataSource
 import ru.k.data_notes.source.local.LocalNoteDataSource
 import ru.k.database_notes.NoteDatabase
+import ru.koroutines.provider.DispatcherProvider
 
 interface DataModuleDependencies {
     val dataSource: NoteDataSource

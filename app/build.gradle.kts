@@ -63,11 +63,13 @@ dependencies {
     // Modules
     implementation(projects.featureNotes)
     implementation(projects.sharedDi)
-    implementation(projects.sharedCoroutines)
     implementation(projects.sharedUi)
 
     // Navigation
     implementation(libs.navigation.cicerone)
+
+    // Koroutines
+    implementation(libs.koroutines)
 
     // Testing
     testImplementation(libs.junit)

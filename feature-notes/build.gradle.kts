@@ -58,7 +58,6 @@ dependencies {
     // Modules
     implementation(projects.domainNotes)
     implementation(projects.sharedCompose)
-    implementation(projects.sharedCoroutines)
     implementation(projects.sharedNoteView)
     implementation(projects.sharedNoteStackView)
     implementation(projects.sharedDi)
@@ -70,6 +69,9 @@ dependencies {
 
     // Navigation
     implementation(libs.navigation.cicerone)
+
+    // Koroutines
+    implementation(libs.koroutines)
 
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
