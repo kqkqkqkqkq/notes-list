@@ -3,10 +3,10 @@ package com.example.shared_note_stack_view
 import android.animation.LayoutTransition
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
 import android.util.AttributeSet
-import android.util.Log
+import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
@@ -16,7 +16,6 @@ import androidx.core.view.isGone
 import com.example.shared_note_view.NoteView
 import com.example.shared_note_view.NoteViewClick
 import kotlin.math.abs
-import kotlin.text.toFloat
 
 class NoteStackView @JvmOverloads constructor(
     context: Context,
@@ -27,9 +26,8 @@ class NoteStackView @JvmOverloads constructor(
     // TODO("create wave animation")
     var click: NoteStackClick? = null
     private var attributes = NoteStackViewAttributes()
-    private val noteViews = mutableListOf<NoteView>()
+    private val views = mutableListOf<View>()
     private var notesAdapter: NoteStackAdapter? = null
-    // TODO("fix bug with expanded state in recycler view, because recycler view reuse the ViewHolder and lose expand state")
     private var isExpanded = false
     private val collapseTextView = TextView(context)
 
@@ -92,8 +90,6 @@ class NoteStackView @JvmOverloads constructor(
 
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
-        // TODO("bg color for debugging stack shape and size")
-//        setBackgroundColor(Color.RED)
 
         val space = attributes.space
         val leftOffset = attributes.leftOffset
@@ -132,13 +128,12 @@ class NoteStackView @JvmOverloads constructor(
         val buttonBottom = buttonTop + buttonHeight
 
         collapseTextView.layout(buttonLeft, buttonTop, buttonRight, buttonBottom)
-        collapseTextView.visibility = if (isExpanded) VISIBLE else INVISIBLE
+        collapseTextView.visibility = if (isExpanded) VISIBLE else GONE
     }
 
-    // TODO("rework adapter api it need to be like recycler view adapter")
     fun setNotes(adapter: NoteStackAdapter) {
         removeAllViews()
-        noteViews.clear()
+        views.clear()
 
         setupTextView()
         addView(collapseTextView)
@@ -156,9 +151,13 @@ class NoteStackView @JvmOverloads constructor(
                     override fun onPin(isPinned: Boolean) {
                         click?.onPinClickListener(i, isPinned)
                     }
+
+                    override fun onLongPress() {
+                        click?.onLongPressListener(i)
+                    }
                 }
                 addView(noteView)
-                noteViews.add(noteView)
+                views.add(noteView)
             }
         }
         requestLayout()
@@ -261,8 +260,6 @@ class NoteStackView @JvmOverloads constructor(
                 isExpanded = false
                 requestLayout()
             }
-            // TODO("bg color for debugging textView shape and size")
-//            setBackgroundColor(Color.BLUE)
         }
     }
 

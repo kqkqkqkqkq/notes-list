@@ -85,8 +85,8 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
             onPinClick = { note ->
                 viewModel.onAction(MainAction.UpdateNote(note))
             },
-            onLongPress = {
-                // TODO("open menu for delete and open details and vibrate")
+            onLongPress = { note ->
+                viewModel.onAction(MainAction.NavigateToCreate(note))
             },
         )
     }

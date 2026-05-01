@@ -13,7 +13,7 @@ class NoteStackViewHolder(
     private val binding: NoteStackItemBinding,
     private val onNoteClick: (NoteUio) -> Unit,
     private val onPinClick: (NoteUio) -> Unit,
-    private val onLongPress: (NoteUio) -> Unit, // TODO("create long press")
+    private val onLongPress: (NoteUio) -> Unit,
 ) : RecyclerView.ViewHolder(binding.root) {
 
     fun bind(notes: NoteListViewTypeUio.NoteStack) {
@@ -30,6 +30,10 @@ class NoteStackViewHolder(
                 val currentNote = notes.notes[position]
                 val updatedNote = currentNote.copy(isPinned = isPinned)
                 onPinClick(updatedNote)
+            }
+
+            override fun onLongPressListener(position: Int) {
+                onLongPress(notes.notes[position])
             }
         }
 

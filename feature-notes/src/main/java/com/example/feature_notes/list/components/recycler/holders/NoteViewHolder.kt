@@ -36,6 +36,10 @@ class NoteViewHolder(
                 onPinClick(updatedNote)
             }
 
+            override fun onLongPress() {
+                onLongPress(currentNote)
+            }
+
         }
         noteItem.requestLayout()
     }
