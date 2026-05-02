@@ -1,9 +1,7 @@
 package com.example.noteslist.navigation
 
-import com.example.feature_notes.create.CreateNoteFragment
-import com.example.feature_notes.list.NotesFragment
-import com.example.feature_notes.models.NoteUio
-import com.example.noteslist.R
+import com.example.feature_notes.ui.create.CreateNoteFragment
+import com.example.feature_notes.ui.notes.NotesFragment
 import com.github.terrakok.cicerone.androidx.FragmentScreen
 
 object Screen {

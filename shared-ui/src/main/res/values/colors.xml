@@ -7,7 +7,7 @@
     <color name="lightOnPrimary">#FFFFFFFF</color>
     <color name="lightBackground">#FFFFFFFF</color>
     <color name="lightOnBackground">#FF333333</color>
-    <color name="lightSurface">#EFE9D3</color>
+    <color name="lightSurface">#CBCAC6</color>
     <color name="lightOnSurface">#262424</color>
     <color name="lightError">#F14B4B</color>
     <color name="lightOnError">#FFFFFFFF</color>

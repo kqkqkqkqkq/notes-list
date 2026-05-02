@@ -3,4 +3,5 @@
     <string name="notes_fab">notes fab</string>
     <string name="notes_recycler_view">notes recycler view</string>
     <string name="create_note_title">Создать новую заметку</string>
+    <string name="search_hint">Введите название заметки</string>
 </resources>

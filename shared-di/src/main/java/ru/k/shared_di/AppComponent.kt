@@ -5,7 +5,7 @@ import ru.k.database_notes.NoteDatabase
 import ru.k.shared_di.data.DataModule
 import ru.k.shared_di.data.DataModuleDependencies
 import ru.k.shared_di.notes.create.CreateNoteModuleDependencies
-import ru.k.shared_di.notes.list.NotesModuleDependencies
+import ru.k.shared_di.notes.notes.NotesModuleDependencies
 import ru.k.shared_di.notes.navigation.NotesNavigator
 import ru.koroutines.provider.DefaultDispatcherProvider
 
