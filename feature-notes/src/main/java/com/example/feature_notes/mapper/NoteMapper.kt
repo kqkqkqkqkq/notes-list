@@ -2,7 +2,7 @@ package com.example.feature_notes.mapper
 
 import com.example.domain_notes.models.Note
 import com.example.feature_notes.models.NoteUio
-import com.example.feature_notes.models.now
+import com.example.feature_notes.utils.now
 
 fun NoteUio.toNote() = Note(
     id = id,

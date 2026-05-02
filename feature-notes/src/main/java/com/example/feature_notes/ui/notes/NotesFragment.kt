@@ -5,9 +5,11 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -144,19 +146,19 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun setupSearchBar(searchQuery: String) {
-        val searchView = binding.searchView
-        val searchBar = binding.searchBar
-        searchView?.editText?.setOnEditorActionListener { _, _, _ ->
-            searchBar?.setText(searchQuery)
+        val searchView = binding.searchView!!
+        val searchBar = binding.searchBar!!
+        searchView.editText.setOnEditorActionListener { _, _, _ ->
+            searchBar.setText(searchQuery)
             searchView.hide()
             false
         }
 
-        searchBar?.setOnClickListener {
-            searchView?.show()
+        searchBar.setOnClickListener {
+            searchView.show()
         }
 
-        searchView?.editText?.addTextChangedListener(object : TextWatcher {
+        searchView.editText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {

@@ -6,6 +6,7 @@ import com.example.feature_notes.mapper.toNote
 import com.example.feature_notes.mapper.toNoteUio
 import com.example.feature_notes.models.NoteListViewTypeUio
 import com.example.feature_notes.models.NoteUio
+import com.example.feature_notes.models.update
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -97,21 +98,7 @@ class NotesViewModel(
                 .onSuccess { updatedNote ->
                     val updatedNote = updatedNote.toNoteUio()
                     val notes = _notesState.value.content().notes
-                    val updatedNotes = notes.map {
-                        when (it) {
-                            is NoteListViewTypeUio.NoteStack -> NoteListViewTypeUio.NoteStack(
-                                it.notes.map { note ->
-                                    if (note.id == updatedNote.id) updatedNote else note
-                                },
-                            )
-
-                            is NoteListViewTypeUio.SingleNote -> NoteListViewTypeUio.SingleNote(
-                                if (it.note.id == updatedNote.id) updatedNote else it.note,
-                            )
-
-                            is NoteListViewTypeUio.Date -> it
-                        }
-                    }
+                    val updatedNotes = notes.map { it.update(updatedNote) }
                     _notesState.emit(NotesState.Content(NotesContent(notes = updatedNotes)))
                 }.onFailure { e ->
                     _notesState.emit(NotesState.Error(e.message))

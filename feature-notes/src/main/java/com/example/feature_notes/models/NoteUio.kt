@@ -13,8 +13,3 @@ data class NoteUio(
     val isRead: Boolean = false,
     val isPinned: Boolean = false,
 )
-
-fun now(): LocalDateTime {
-    val now = Clock.System.now().toLocalDateTime(TimeZone.UTC)
-    return now
-}
