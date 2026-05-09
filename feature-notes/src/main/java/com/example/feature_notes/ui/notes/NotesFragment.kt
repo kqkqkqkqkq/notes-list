@@ -73,11 +73,11 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
             )
-            v.updatePadding(bars.left, bars.top, bars.right, bars.bottom)
+            view.updatePadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
     }

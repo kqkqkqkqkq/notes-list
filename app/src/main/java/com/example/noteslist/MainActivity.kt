@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.noteslist.databinding.ActivityMainBinding
 import com.example.noteslist.dev.NoteListStrictMode
-import com.example.noteslist.navigation.Screen
+import com.example.noteslist.navigation.ScreenFactory
 import com.example.shared_ui.activityViewBinding
 import com.github.terrakok.cicerone.Command
 import com.github.terrakok.cicerone.Navigator
@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         if (savedInstanceState == null) {
-            navigator.applyCommands(arrayOf<Command>(Replace(Screen.notesScreen())))
+            navigator.applyCommands(arrayOf<Command>(Replace(ScreenFactory.notesScreen())))
         }
     }
 
