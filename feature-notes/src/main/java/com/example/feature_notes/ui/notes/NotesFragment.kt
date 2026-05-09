@@ -1,10 +1,14 @@
 package com.example.feature_notes.ui.notes
 
+import android.R.id.mask
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
+import android.util.Log.v
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -25,6 +29,7 @@ import com.example.feature_notes.databinding.FragmentNotesBinding
 import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapterListener
 import com.example.shared_note_stack_view.NoteStackView
+import com.example.shared_ui.doOnApplyWindowInset
 import kotlinx.coroutines.launch
 import ru.k.shared_di.provideAppComponent
 import ru.k.shared_di.viewModelFactory
@@ -70,12 +75,24 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun setupPadding() {
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val bars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
-            )
-            view.updatePadding(bars.left, bars.top, bars.right, bars.bottom)
-            WindowInsetsCompat.CONSUMED
+        val systemBars = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        val imeMask = WindowInsetsCompat.Type.ime()
+        binding.searchTil.doOnApplyWindowInset { view, insets, initialPadding ->
+            val bars = insets.getInsets(systemBars)
+            view.updatePadding(top = bars.top + initialPadding.top)
+            insets
+        }
+        binding.fab.doOnApplyWindowInset { view, insets, initialPadding ->
+            val bars = insets.getInsets(systemBars)
+            val ime = insets.getInsets(imeMask)
+            val isKeyboardVisible = insets.isVisible(imeMask)
+            if (isKeyboardVisible) {
+                view.translationY = -(ime.bottom - bars.bottom).toFloat()
+            } else {
+                view.translationY = 0f
+            }
+            view.updatePadding(bottom = bars.bottom + initialPadding.bottom)
+            insets
         }
     }
 
@@ -142,28 +159,34 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     private fun onLoading() {
         with(binding) {
             shimmerContainer.apply {
-                this!!.showShimmer(true)
-                visibility = View.VISIBLE
+                showShimmer(true)
+                visibility = VISIBLE
             }
-            notesRecycler.visibility = View.GONE
-            coordinatorLayout!!.visibility = View.VISIBLE
+            notesRecycler.visibility = GONE
+            coordinatorLayout!!.visibility = VISIBLE
         }
     }
 
     private fun onContent(content: NotesContent) {
+        setupSearchBar()
         with(binding) {
             shimmerContainer.apply {
-                this!!.hideShimmer()
-                visibility = View.GONE
+                hideShimmer()
+                visibility = GONE
             }
-            notesRecycler.visibility = View.VISIBLE
+            if (content.notesToShow.isEmpty()) {
+                notesRecycler.visibility = GONE
+                emptyNotesText.visibility = VISIBLE
+            } else {
+                notesRecycler.visibility = VISIBLE
+                emptyNotesText.visibility = GONE
+                notesAdapter.submitList(content.notesToShow)
+            }
         }
-        notesAdapter.submitList(content.notesToShow)
-        setupSearchBar()
     }
 
     private fun setupSearchBar() {
-        with(binding.searchEt!!) {
+        with(binding.searchEt) {
             doOnTextChanged { text, _, _, _ ->
                 viewModel.onAction(NotesAction.SearchNotes(text.toString()))
             }

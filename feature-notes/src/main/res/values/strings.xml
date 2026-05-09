@@ -4,4 +4,5 @@
     <string name="notes_recycler_view">notes recycler view</string>
     <string name="create_note_title">Create new note</string>
     <string name="search_hint">Input note title</string>
+    <string name="no_notes">There are no notes yes</string>
 </resources>

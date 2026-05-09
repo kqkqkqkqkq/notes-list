@@ -4,4 +4,5 @@
     <string name="notes_recycler_view">notes recycler view</string>
     <string name="create_note_title">Создать новую заметку</string>
     <string name="search_hint">Введите название заметки</string>
+    <string name="no_notes">Заметок пока нет</string>
 </resources>
