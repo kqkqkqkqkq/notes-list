@@ -7,10 +7,10 @@ import kotlinx.datetime.LocalDate
 import ru.koroutines.runSuspendCatching
 
 class SplitNotesByDateUseCase {
-    suspend operator fun invoke(notes: List<Note>, chunkSize: Int): Result<List<NoteListViewType>> = runSuspendCatching {
+    suspend operator fun invoke(notes: List<Note>, chunkSize: Int): List<NoteListViewType> {
         val sortedNotes = sortNotes(notes)
         val chunkedNotes = createChunk(sortedNotes, chunkSize)
-        chunkedNotes
+        return chunkedNotes
     }
 
     private fun sortNotes(notes: List<Note>): List<Note> {

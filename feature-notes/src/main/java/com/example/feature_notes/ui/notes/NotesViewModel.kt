@@ -9,18 +9,20 @@ import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.models.update
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.k.shared_di.notes.notes.NotesModule
 
+@OptIn(FlowPreview::class)
 class NotesViewModel(
     private val dependencies: NotesModule,
 ) : ViewModel() {
 
-    private val notesList = mutableListOf<NoteUio>()
     private val _notesState = MutableStateFlow<NotesState>(NotesState.Initial)
     val notesState = _notesState.asStateFlow()
 
@@ -34,8 +36,6 @@ class NotesViewModel(
             is NotesAction.UpdateNote -> updateNote(action.note)
             is NotesAction.NavigateToCreate -> dependencies.navigation.navigateToCreate(action.note?.id)
             is NotesAction.SearchNotes -> search(action.query)
-            is NotesAction.UpdateSearchQuery -> updateSearchQuery(action.query)
-            is NotesAction.SetChunkSize -> TODO()
         }
     }
 
@@ -44,62 +44,73 @@ class NotesViewModel(
         viewModelScope.cancel()
     }
 
-    private fun updateSearchQuery(query: String) {
-        viewModelScope.launch {
+    private fun search(query: String) {
+        viewModelScope.launch(dependencies.dispatcherProvider.default) {
             val currentContent = _notesState.value.content()
             _notesState.emit(NotesState.Content(currentContent.copy(searchQuery = query)))
+            // TODO(add debounce)
+            performSearch(query)
         }
     }
 
-    private fun search(query: String) {
-        viewModelScope.launch {
+    private fun performSearch(query: String) {
+        viewModelScope.launch(dependencies.dispatcherProvider.default) {
             val currentContent = _notesState.value.content()
-            val searchResult =  if (query.isEmpty()) {
-                notesList
-                    .filter { query.lowercase().trim() in it.title.lowercase() }
-                    .sortedByDescending { it.isPinned }
-                    .map { NoteListViewTypeUio.SingleNote(it) }
-//                dependencies.splitNotesByDateUseCase(notesList, 4)
-//                    .onSuccess { notesViewTypes ->
-//                        _notesState.emit(NotesState.Content(NotesContent(notes = notesViewTypes.mapToNoteListViewTypeUio())))
-//                    }.onFailure { e ->
-//                        _notesState.emit(NotesState.Error(e.message))
-//                    }
+            val notesList = currentContent.notes
+
+            val searchResult = if (query.isEmpty()) {
+                dependencies.splitNotesByDateUseCase(
+                    notesList.map { it.toNote() },
+                    currentContent.chunkSize,
+                )
+                    .mapToNoteListViewTypeUio()
             } else {
                 notesList
-                    .filter { query.lowercase().trim() in it.title.lowercase() }
+                    .filter { note ->
+                        query.lowercase().trim() in note.title.lowercase()
+                    }
                     .sortedByDescending { it.isPinned }
                     .map { NoteListViewTypeUio.SingleNote(it) }
             }
-            _notesState.emit(NotesState.Content(currentContent.copy(notes = searchResult)))
+
+            _notesState.emit(
+                NotesState.Content(
+                    currentContent.copy(notesToShow = searchResult),
+                ),
+            )
         }
     }
 
     private fun getNotesSplitByDate(chunkSize: Int) {
-        viewModelScope.launch {
+        viewModelScope.launch(dependencies.dispatcherProvider.default) {
             _notesState.emit(NotesState.Loading)
+            delay(1000)
             dependencies.getNotesUseCase().onSuccess { notes ->
-                    notesList.addAll(notes.map { it.toNoteUio() })
-                    dependencies.splitNotesByDateUseCase(notes, chunkSize)
-                        .onSuccess { notesViewTypes ->
-                            _notesState.emit(NotesState.Content(NotesContent(notes = notesViewTypes.mapToNoteListViewTypeUio())))
-                        }.onFailure { e ->
-                            _notesState.emit(NotesState.Error(e.message))
-                        }
-                }.onFailure { e ->
-                    _notesState.emit(NotesState.Error(e.message))
-                }
+                _notesState.emit(NotesState.Content(NotesContent()))
+                val notesViewTypes = dependencies.splitNotesByDateUseCase(notes, chunkSize)
+                _notesState.emit(
+                    NotesState.Content(
+                        NotesContent(
+                            chunkSize = chunkSize,
+                            notes = notes.map { it.toNoteUio() },
+                            notesToShow = notesViewTypes.mapToNoteListViewTypeUio(),
+                        ),
+                    ),
+                )
+            }.onFailure { e ->
+                _notesState.emit(NotesState.Error(e.message))
+            }
         }
     }
 
     private fun updateNote(note: NoteUio) {
-        viewModelScope.launch {
+        viewModelScope.launch(dependencies.dispatcherProvider.default) {
             dependencies.updateNoteUseCase(note.toNote())
                 .onSuccess { updatedNote ->
                     val updatedNote = updatedNote.toNoteUio()
-                    val notes = _notesState.value.content().notes
+                    val notes = _notesState.value.content().notesToShow
                     val updatedNotes = notes.map { it.update(updatedNote) }
-                    _notesState.emit(NotesState.Content(NotesContent(notes = updatedNotes)))
+                    _notesState.emit(NotesState.Content(NotesContent(notesToShow = updatedNotes)))
                 }.onFailure { e ->
                     _notesState.emit(NotesState.Error(e.message))
                 }

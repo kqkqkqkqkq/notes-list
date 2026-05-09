@@ -7,30 +7,62 @@
     android:background="?attr/background"
     tools:context=".ui.notes.NotesFragment">
 
-    <com.google.android.material.search.SearchBar
-        android:id="@+id/search_bar"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/search_til"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:titleTextColor="?attr/colorOnSurface"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="12dp"
+        app:boxCornerRadiusBottomEnd="@dimen/medium"
+        app:boxCornerRadiusBottomStart="@dimen/medium"
+        app:boxCornerRadiusTopEnd="@dimen/medium"
+        app:boxCornerRadiusTopStart="@dimen/medium"
+        app:boxBackgroundColor="?attr/colorSurface"
+        app:cursorColor="?attr/colorPrimary"
+        app:hintTextColor="?attr/colorOnSurface"
         android:hint="@string/search_hint"
-        android:backgroundTint="?attr/colorSurface"
-        app:navigationIconTint="?attr/colorOnSurface"
-        app:layout_constraintBottom_toTopOf="@+id/coordinator_layout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="parent">
 
-    <com.google.android.material.search.SearchView
-        android:id="@+id/search_view"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/search_et"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1">
+
+        </com.google.android.material.textfield.TextInputEditText>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <com.facebook.shimmer.ShimmerFrameLayout
+        android:id="@+id/shimmer_container"
         android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:hint="@string/search_hint"
-        app:backgroundTint="?attr/background"
-        app:layout_anchor="@id/search_bar"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@+id/search_til"
+        app:shimmer_auto_start="true">
+
+        <LinearLayout
+            android:id="@+id/shimmer_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include layout="@layout/date_item_shimmer" />
+            <include layout="@layout/note_item_shimmer" />
+            <include layout="@layout/date_item_shimmer" />
+            <include layout="@layout/note_item_shimmer" />
+
+        </LinearLayout>
+    </com.facebook.shimmer.ShimmerFrameLayout>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/coordinator_layout"
@@ -39,7 +71,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/search_bar">
+        app:layout_constraintTop_toBottomOf="@+id/search_til">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/notes_recycler"
@@ -47,6 +79,7 @@
             android:layout_height="match_parent"
             android:layout_margin="8dp"
             android:contentDescription="@string/notes_recycler_view"
+            android:visibility="gone"
             tools:itemCount="4"
             tools:listitem="@layout/note_stack_item" />
 

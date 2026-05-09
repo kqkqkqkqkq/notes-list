@@ -7,6 +7,4 @@ sealed interface NotesAction {
     data class GetNotesSplitByDate(val chunkSize: Int) : NotesAction
     data class UpdateNote(val note: NoteUio) : NotesAction
     data class SearchNotes(val query: String) : NotesAction
-    data class UpdateSearchQuery(val query: String) : NotesAction
-    data class SetChunkSize(val chunkSize: Int) : NotesAction
 }

@@ -10,6 +10,7 @@ constraintlayout = "2.2.1"
 
 # Project Versions
 minSdk = "29"
+shimmer = "0.5.0"
 targetSdk = "36"
 compileSdk = "36"
 jvm = "21"
@@ -86,6 +87,7 @@ kaspresso = { group = "com.kaspersky.android-components", name = "kaspresso", ve
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 
 # Splash Screen
+shimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shimmer" }
 splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashScreen" }
 
 # Fragments

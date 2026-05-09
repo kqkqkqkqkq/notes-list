@@ -2,17 +2,14 @@ package com.example.feature_notes.ui.notes
 
 import android.annotation.SuppressLint
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.util.Log
-import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -115,11 +112,13 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun setupFab() {
-        binding.fab.setOnClickListener {
-            if (isPortrait()) {
-                viewModel.onAction(NotesAction.NavigateToCreate())
-            } else {
-                showCreateScreen(null)
+        with(binding.fab) {
+            setOnClickListener {
+                if (isPortrait()) {
+                    viewModel.onAction(NotesAction.NavigateToCreate())
+                } else {
+                    showCreateScreen(null)
+                }
             }
         }
     }
@@ -132,43 +131,43 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
                     when (state) {
                         is NotesState.Content -> onContent(state.content)
                         is NotesState.Error -> Log.d(TAG, "Error")
-                        NotesState.Initial -> Log.d(TAG, "Initial")
-                        NotesState.Loading -> Log.d(TAG, "Loading")
+                        NotesState.Initial -> onLoading()
+                        NotesState.Loading -> onLoading()
                     }
                 }
             }
         }
     }
 
-    private fun onContent(content: NotesContent) {
-        notesAdapter.submitList(content.notes)
-        setupSearchBar(content.searchQuery)
+    private fun onLoading() {
+        with(binding) {
+            shimmerContainer.apply {
+                this!!.showShimmer(true)
+                visibility = View.VISIBLE
+            }
+            notesRecycler.visibility = View.GONE
+            coordinatorLayout!!.visibility = View.VISIBLE
+        }
     }
 
-    private fun setupSearchBar(searchQuery: String) {
-        val searchView = binding.searchView!!
-        val searchBar = binding.searchBar!!
-        searchView.editText.setOnEditorActionListener { _, _, _ ->
-            searchBar.setText(searchQuery)
-            searchView.hide()
-            false
+    private fun onContent(content: NotesContent) {
+        with(binding) {
+            shimmerContainer.apply {
+                this!!.hideShimmer()
+                visibility = View.GONE
+            }
+            notesRecycler.visibility = View.VISIBLE
         }
+        notesAdapter.submitList(content.notesToShow)
+        setupSearchBar()
+    }
 
-        searchBar.setOnClickListener {
-            searchView.show()
-        }
-
-        searchView.editText.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val text = s ?: ""
-                viewModel.onAction(NotesAction.UpdateSearchQuery(text.toString()))
+    private fun setupSearchBar() {
+        with(binding.searchEt!!) {
+            doOnTextChanged { text, _, _, _ ->
                 viewModel.onAction(NotesAction.SearchNotes(text.toString()))
             }
-
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        }
     }
 
     private fun isPortrait() = binding.noteFragmentContainer == null

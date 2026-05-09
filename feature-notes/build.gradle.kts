@@ -51,10 +51,16 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+
     // DateTime
     implementation(libs.kotlinx.datetime)
+
+    // Shimmer Effect
+    implementation(libs.shimmer)
+
     // Fragments
     implementation(libs.androidx.fragment.ktx)
+
     // Modules
     implementation(projects.domainNotes)
     implementation(projects.sharedCompose)
@@ -77,6 +83,7 @@ dependencies {
 
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

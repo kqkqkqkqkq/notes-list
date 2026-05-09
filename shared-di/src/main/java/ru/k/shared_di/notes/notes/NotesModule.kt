@@ -4,11 +4,13 @@ import com.example.domain_notes.usecases.GetNotesUseCase
 import com.example.domain_notes.usecases.SplitNotesByDateUseCase
 import com.example.domain_notes.usecases.UpdateNoteUseCase
 import ru.k.shared_di.notes.navigation.NotesNavigationEvent
+import ru.koroutines.provider.DispatcherProvider
 
 interface NotesModule {
     val getNotesUseCase: GetNotesUseCase
     val splitNotesByDateUseCase: SplitNotesByDateUseCase
     val updateNoteUseCase: UpdateNoteUseCase
+    val dispatcherProvider: DispatcherProvider
     val navigation: NotesNavigationEvent
 }
 
@@ -24,7 +26,7 @@ fun NotesModule(
 
     override val updateNoteUseCase
         get() = UpdateNoteUseCase(dependencies.noteRepository)
+    override val dispatcherProvider = dependencies.dispatcherProvider
 
-    override val navigation: NotesNavigationEvent
-        get() = dependencies.navigation
+    override val navigation = dependencies.navigation
 }

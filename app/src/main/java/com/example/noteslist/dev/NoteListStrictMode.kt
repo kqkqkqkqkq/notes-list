@@ -1,6 +1,8 @@
 package com.example.noteslist.dev
 
+import android.os.Build
 import android.os.StrictMode
+import androidx.annotation.RequiresApi
 import com.example.noteslist.BuildConfig
 
 object NoteListStrictMode {
@@ -8,15 +10,23 @@ object NoteListStrictMode {
         if (BuildConfig.DEBUG) {
             StrictMode.setThreadPolicy(
                 StrictMode.ThreadPolicy.Builder()
-                    .detectAll()
+                    .detectCustomSlowCalls()
+                    .detectUnbufferedIo()
+                    .detectNetwork()
+                    .detectDiskReads()
+                    .detectDiskWrites()
+                    .detectResourceMismatches()
                     .penaltyDialog()
-                    .build(),
+                    .build()
             )
+
             StrictMode.setVmPolicy(
                 StrictMode.VmPolicy.Builder()
-                    .detectAll()
+                    .detectActivityLeaks()
+                    .detectLeakedRegistrationObjects()
+                    .detectLeakedSqlLiteObjects()
                     .penaltyLog()
-                    .build(),
+                    .build()
             )
         }
     }
