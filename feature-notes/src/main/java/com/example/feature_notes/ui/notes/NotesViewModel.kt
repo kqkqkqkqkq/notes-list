@@ -32,9 +32,10 @@ class NotesViewModel(
 
     fun onAction(action: NotesAction) {
         when (action) {
+            NotesAction.NavigateToCreate -> notesModule.navigation.navigateToCreate()
             is NotesAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
             is NotesAction.UpdateNote -> updateNote(action.note)
-            is NotesAction.NavigateToCreate -> notesModule.navigation.navigateToCreate(action.note?.id)
+            is NotesAction.NavigateToDetails -> notesModule.navigation.navigateToCreate(action.note?.id)
             is NotesAction.SearchNotes -> search(action.query)
         }
     }

@@ -1,22 +1,22 @@
 package ru.k.shared_di.notes.create
 
 import com.example.domain_notes.NoteRepository
-import ru.k.shared_di.notes.navigation.CreateNoteNavigationEvent
+import ru.k.shared_di.notes.navigation.NoteCreateNavigationEvent
 import ru.koroutines.provider.DispatcherProvider
 
-interface CreateNoteModuleDependencies {
+interface NoteCreateModuleDependencies {
     val noteRepository: NoteRepository
     val dispatcherProvider: DispatcherProvider
-    val navigation: CreateNoteNavigationEvent
+    val navigation: NoteCreateNavigationEvent
 }
 
-fun CreateNoteModuleDependencies(
+fun NoteCreateModuleDependencies(
     noteRepository: NoteRepository,
     dispatcherProvider: DispatcherProvider,
-    createNoteNavigationEvent: CreateNoteNavigationEvent,
-) = object : CreateNoteModuleDependencies {
+    noteCreateNavigationEvent: NoteCreateNavigationEvent,
+) = object : NoteCreateModuleDependencies {
     override val noteRepository: NoteRepository
         get() = noteRepository
     override val dispatcherProvider = dispatcherProvider
-    override val navigation = createNoteNavigationEvent
+    override val navigation = noteCreateNavigationEvent
 }

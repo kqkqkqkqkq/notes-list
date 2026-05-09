@@ -1,16 +1,13 @@
 package com.example.feature_notes.ui.notes
 
-import android.R.id.mask
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
-import android.util.Log.v
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import android.view.ViewGroup
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.doOnTextChanged
@@ -23,10 +20,10 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.feature_notes.R
-import com.example.feature_notes.ui.create.CreateNoteFragment
-import com.example.feature_notes.ui.notes.components.recycler.NotesAdapter
 import com.example.feature_notes.databinding.FragmentNotesBinding
 import com.example.feature_notes.models.NoteUio
+import com.example.feature_notes.ui.details.NoteDetailsFragment
+import com.example.feature_notes.ui.notes.components.recycler.NotesAdapter
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapterListener
 import com.example.shared_note_stack_view.NoteStackView
 import com.example.shared_ui.doOnApplyWindowInset
@@ -37,7 +34,7 @@ import ru.k.shared_di.viewModelFactory
 class NotesFragment : Fragment(R.layout.fragment_notes) {
 
 
-//    private val binding by BindingDelegate(FragmentNotesBinding::bind)
+    //    private val binding by BindingDelegate(FragmentNotesBinding::bind)
     private var _binding: FragmentNotesBinding? = null
     private val binding get() = _binding!!
     private val viewModel by viewModels<NotesViewModel> {
@@ -70,12 +67,13 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     override fun onResume() {
         super.onResume()
         if (!isPortrait()) {
-            showCreateScreen(null)
+            showDetailsScreen(null)
         }
     }
 
     private fun setupPadding() {
-        val systemBars = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        val systemBars =
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         val imeMask = WindowInsetsCompat.Type.ime()
         binding.searchTil.doOnApplyWindowInset { view, insets, initialPadding ->
             val bars = insets.getInsets(systemBars)
@@ -108,9 +106,9 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
             override fun onLongPress(note: NoteUio) {
                 if (isPortrait()) {
-                    viewModel.onAction(NotesAction.NavigateToCreate(note))
+                    viewModel.onAction(NotesAction.NavigateToDetails(note))
                 } else {
-                    showCreateScreen(note)
+                    showDetailsScreen(note)
                 }
             }
         })
@@ -131,17 +129,13 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     private fun setupFab() {
         with(binding.fab) {
             setOnClickListener {
-                if (isPortrait()) {
-                    viewModel.onAction(NotesAction.NavigateToCreate())
-                } else {
-                    showCreateScreen(null)
-                }
+                viewModel.onAction(NotesAction.NavigateToCreate)
             }
         }
     }
 
     private fun observeUi() {
-         viewLifecycleOwner.lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.notesState.collect { state ->
                     Log.d(TAG, "State received: $state")
@@ -163,7 +157,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
                 visibility = VISIBLE
             }
             notesRecycler.visibility = GONE
-            coordinatorLayout!!.visibility = VISIBLE
+            coordinatorLayout.visibility = VISIBLE
         }
     }
 
@@ -195,9 +189,9 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     private fun isPortrait() = binding.noteFragmentContainer == null
 
-    private fun showCreateScreen(note: NoteUio?) {
+    private fun showDetailsScreen(note: NoteUio?) {
         childFragmentManager.beginTransaction()
-            .replace(binding.noteFragmentContainer!!.id, CreateNoteFragment.newInstance(note?.id))
+            .replace(binding.noteFragmentContainer!!.id, NoteDetailsFragment.newInstance(note?.id))
             .commit()
     }
 

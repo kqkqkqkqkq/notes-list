@@ -1,9 +1,9 @@
-package com.example.feature_notes.ui.create.state
+package com.example.feature_notes.ui.details.state
 
 import androidx.compose.runtime.Composable
 
 @Composable
-fun CreateNoteScreenError(
+fun NoteDetailsError(
     message: String?,
 ) {
 

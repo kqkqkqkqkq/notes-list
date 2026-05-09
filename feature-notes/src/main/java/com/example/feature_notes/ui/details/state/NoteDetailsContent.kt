@@ -1,4 +1,4 @@
-package com.example.feature_notes.ui.create.state
+package com.example.feature_notes.ui.details.state
 
 import android.graphics.Paint
 import android.graphics.Path
@@ -38,15 +38,15 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.feature_notes.R
-import com.example.feature_notes.ui.create.CreateNoteContent
 import com.example.feature_notes.models.NoteUio
+import com.example.feature_notes.ui.details.NoteDetailsContent
 import com.example.shared_compose.theme.NotesListTheme
 import kotlinx.datetime.LocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateNoteScreenDetails(
-    content: CreateNoteContent,
+fun NoteDetailsContent(
+    content: NoteDetailsContent,
 ) {
 
     val note = content.note
@@ -115,10 +115,12 @@ fun NoteTitleText(
             contentAlignment = Alignment.Center,
         ) {
             val textColor = MaterialTheme.colorScheme.primary.toArgb()
-            val textStyle = MaterialTheme.typography.titleMedium
-            Canvas(modifier = Modifier
-                .padding(top = 24.dp)
-                .fillMaxSize(0.8f)) {
+            MaterialTheme.typography.titleMedium
+            Canvas(
+                modifier = Modifier
+                    .padding(top = 24.dp)
+                    .fillMaxSize(0.8f)
+            ) {
                 drawIntoCanvas {
                     val textPadding = 150.dp.toPx()
                     val arcHeight = 300.dp.toPx()
@@ -171,17 +173,17 @@ fun NoteTitleText(
 //@NotesPreview
 @Preview(showBackground = true)
 @Composable
-private fun CreateNoteScreenDetailsPreview(
-    @PreviewParameter(CreateNoteContentProvider::class) content: CreateNoteContent,
+private fun NoteDetailsContentPreview(
+    @PreviewParameter(CreateNoteContentProvider::class) content: NoteDetailsContent,
 ) {
     NotesListTheme(darkTheme = true) {
-        CreateNoteScreenDetails(content)
+        NoteDetailsContent(content)
     }
 }
 
-private class CreateNoteContentProvider : PreviewParameterProvider<CreateNoteContent> {
+private class CreateNoteContentProvider : PreviewParameterProvider<NoteDetailsContent> {
     override val values = sequenceOf(
-        CreateNoteContent(
+        NoteDetailsContent(
             note = NoteUio(
                 id = 1,
                 title = "Sample Note",
@@ -191,6 +193,6 @@ private class CreateNoteContentProvider : PreviewParameterProvider<CreateNoteCon
                 isPinned = true,
             ),
         ),
-        CreateNoteContent(null),
+        NoteDetailsContent(null),
     )
 }

@@ -1,4 +1,4 @@
-package com.example.feature_notes.ui.create.components
+package com.example.feature_notes.ui.details.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -21,14 +21,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.coroutines.launch
-import kotlin.also
-import kotlin.apply
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
 enum class WaveDirection { RIGHT, LEFT }
+
 @Composable
 fun WaveProgress(
     modifier: Modifier = Modifier,
@@ -87,7 +86,15 @@ fun WaveProgress(
                             WaveDirection.RIGHT -> -phaseShift.value
                             WaveDirection.LEFT -> phaseShift.value
                         }
-                        prepareSinePath(this, size, waveFrequency, amplitude.value, phaseShiftLocal, yPos, waveSteps)
+                        prepareSinePath(
+                            this,
+                            size,
+                            waveFrequency,
+                            amplitude.value,
+                            phaseShiftLocal,
+                            yPos,
+                            waveSteps
+                        )
                         lineTo(size.width, size.height)
                         lineTo(0f, size.height)
                         close()
@@ -115,7 +122,8 @@ fun prepareSinePath(
     step: Int
 ) {
     for (x in 0..size.width.toInt().plus(step) step step) {
-        val y = position + amplitude * sin(x * frequency * Math.PI / size.width + phaseShift).toFloat()
+        val y =
+            position + amplitude * sin(x * frequency * Math.PI / size.width + phaseShift).toFloat()
         if (path.isEmpty)
             path.moveTo(x.toFloat(), max(0f, min(y, size.height)))
         else

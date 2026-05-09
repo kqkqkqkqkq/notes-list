@@ -4,7 +4,8 @@ import android.content.Context
 import ru.k.database_notes.NoteDatabase
 import ru.k.shared_di.data.DataModule
 import ru.k.shared_di.data.DataModuleDependencies
-import ru.k.shared_di.notes.create.CreateNoteModuleDependencies
+import ru.k.shared_di.notes.create.NoteCreateModuleDependencies
+import ru.k.shared_di.notes.details.NoteDetailsModuleDependencies
 import ru.k.shared_di.notes.navigation.NotesNavigator
 import ru.k.shared_di.notes.notes.NotesModuleDependencies
 import ru.koroutines.provider.DefaultDispatcherProvider
@@ -30,11 +31,21 @@ fun AppComponent(
             noteDispatcherProvider,
             notesNavigator.notesNavigationEvent
         )
-    val createNoteModuleDependencies =
-        CreateNoteModuleDependencies(
+    val noteDetailsModuleDependencies =
+        NoteDetailsModuleDependencies(
             dataModule.repository,
             noteDispatcherProvider,
-            notesNavigator.createNotesNavigationEvent
+            notesNavigator.noteDetailsNavigationEvent,
         )
-    override val appModule = AppModule(notesModuleDependencies, createNoteModuleDependencies)
+    val noteCreateModuleDependencies =
+        NoteCreateModuleDependencies(
+            dataModule.repository,
+            noteDispatcherProvider,
+            notesNavigator.noteCreateNavigationEvent,
+        )
+    override val appModule = AppModule(
+        notesModuleDependencies,
+        noteDetailsModuleDependencies,
+        noteCreateModuleDependencies
+    )
 }

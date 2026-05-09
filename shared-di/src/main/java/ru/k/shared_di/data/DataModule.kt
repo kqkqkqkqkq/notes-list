@@ -1,7 +1,7 @@
 package ru.k.shared_di.data
 
-import ru.k.data_notes.NoteRepositoryImpl
 import com.example.domain_notes.NoteRepository
+import ru.k.data_notes.NoteRepositoryImpl
 
 
 interface DataModule {
@@ -11,5 +11,6 @@ interface DataModule {
 fun DataModule(
     dependencies: DataModuleDependencies,
 ) = object : DataModule {
-    override val repository = NoteRepositoryImpl(dependencies.dataSource, dependencies.dispatcherProvider)
+    override val repository =
+        NoteRepositoryImpl(dependencies.dataSource, dependencies.dispatcherProvider)
 }

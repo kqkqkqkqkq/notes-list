@@ -4,7 +4,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.feature_notes.constants.DateFormat
 import com.example.feature_notes.databinding.NoteItemBinding
 import com.example.feature_notes.models.NoteListViewTypeUio
-import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapterListener
 import com.example.shared_note_view.NoteViewClick
 import kotlinx.datetime.format

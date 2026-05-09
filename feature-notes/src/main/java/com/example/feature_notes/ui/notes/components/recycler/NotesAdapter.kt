@@ -9,11 +9,11 @@ import com.example.feature_notes.R
 import com.example.feature_notes.databinding.DateItemBinding
 import com.example.feature_notes.databinding.NoteItemBinding
 import com.example.feature_notes.databinding.NoteStackItemBinding
+import com.example.feature_notes.models.NoteListViewTypeUio
+import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.ui.notes.components.recycler.holders.DateViewHolder
 import com.example.feature_notes.ui.notes.components.recycler.holders.NoteStackViewHolder
 import com.example.feature_notes.ui.notes.components.recycler.holders.NoteViewHolder
-import com.example.feature_notes.models.NoteListViewTypeUio
-import com.example.feature_notes.models.NoteUio
 
 interface NotesAdapterListener {
     fun onNoteClick(note: NoteUio)

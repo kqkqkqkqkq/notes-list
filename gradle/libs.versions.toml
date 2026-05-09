@@ -56,6 +56,9 @@ firebaseBom = "34.13.0"
 firebaseCrashlytics = "3.0.7"
 firebasePerfomance = "2.0.2"
 googleServices = "4.4.4"
+legacySupportV4 = "1.0.0"
+lifecycleLivedataKtx = "2.10.0"
+lifecycleViewmodelKtx = "2.10.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -114,6 +117,9 @@ kotea-core = { group = "ru.tinkoff.kotea", name = "core", version.ref = "kotea" 
 kotea-android = { group = "ru.tinkoff.kotea", name = "android", version.ref = "kotea" }
 kotea-logging = { group = "ru.tinkoff.kotea", name = "logging", version.ref = "kotea" }
 androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "uiGraphics" }
+androidx-legacy-support-v4 = { group = "androidx.legacy", name = "legacy-support-v4", version.ref = "legacySupportV4" }
+androidx-lifecycle-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "lifecycleLivedataKtx" }
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

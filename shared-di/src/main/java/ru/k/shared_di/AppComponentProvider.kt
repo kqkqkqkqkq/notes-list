@@ -6,7 +6,7 @@ interface AppComponentProvider {
     fun provideAppComponent(): AppComponent
 }
 
-fun Context.provideAppComponent() = when(this) {
+fun Context.provideAppComponent() = when (this) {
     is AppComponentProvider -> this.provideAppComponent()
     else -> (applicationContext as AppComponentProvider).provideAppComponent()
 }

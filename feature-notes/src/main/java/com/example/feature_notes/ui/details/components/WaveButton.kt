@@ -1,4 +1,4 @@
-package com.example.feature_notes.ui.create.components
+package com.example.feature_notes.ui.details.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
