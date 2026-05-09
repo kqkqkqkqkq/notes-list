@@ -8,6 +8,9 @@ import com.google.firebase.initialize
 object NotesListCrashlytics {
     fun setup(applicationContext: Context) {
         Firebase.initialize(applicationContext)
-        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
+        FirebaseCrashlytics.getInstance().apply {
+            isCrashlyticsCollectionEnabled = true
+            sendUnsentReports()
+        }
     }
 }

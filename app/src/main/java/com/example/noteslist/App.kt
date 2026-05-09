@@ -4,13 +4,11 @@ import android.app.Application
 import com.example.noteslist.dev.NotesListCrashlytics
 import com.example.noteslist.navigation.NotesNavigator
 import com.github.terrakok.cicerone.Cicerone
-import com.google.firebase.Firebase
-import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.google.firebase.initialize
 import ru.k.shared_di.AppComponent
 import ru.k.shared_di.AppComponentProvider
 
 class App : Application(), AppComponentProvider {
+    // TODO(add firebase analytics)
 
     private val cicerone = Cicerone.create()
     val router get() = cicerone.router
