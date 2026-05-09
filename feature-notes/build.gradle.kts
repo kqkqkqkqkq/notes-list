@@ -63,9 +63,11 @@ dependencies {
     implementation(projects.sharedDi)
 
     // KoTEA
-    implementation(libs.kotea.core)
-    implementation(libs.kotea.android)
-    implementation(libs.kotea.logging)
+    implementation(libs.bundles.kotea)
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.bundles.firebase)
 
     // Navigation
     implementation(libs.navigation.cicerone)
