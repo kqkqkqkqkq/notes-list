@@ -20,7 +20,7 @@ import ru.k.shared_di.notes.notes.NotesModule
 
 @OptIn(FlowPreview::class)
 class NotesViewModel(
-    private val dependencies: NotesModule,
+    private val notesModule: NotesModule,
 ) : ViewModel() {
 
     private val _notesState = MutableStateFlow<NotesState>(NotesState.Initial)
@@ -34,7 +34,7 @@ class NotesViewModel(
         when (action) {
             is NotesAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
             is NotesAction.UpdateNote -> updateNote(action.note)
-            is NotesAction.NavigateToCreate -> dependencies.navigation.navigateToCreate(action.note?.id)
+            is NotesAction.NavigateToCreate -> notesModule.navigation.navigateToCreate(action.note?.id)
             is NotesAction.SearchNotes -> search(action.query)
         }
     }
@@ -45,7 +45,7 @@ class NotesViewModel(
     }
 
     private fun search(query: String) {
-        viewModelScope.launch(dependencies.dispatcherProvider.default) {
+        viewModelScope.launch(notesModule.dispatcherProvider.default) {
             val currentContent = _notesState.value.content()
             _notesState.emit(NotesState.Content(currentContent.copy(searchQuery = query)))
             // TODO(add debounce)
@@ -54,12 +54,12 @@ class NotesViewModel(
     }
 
     private fun performSearch(query: String) {
-        viewModelScope.launch(dependencies.dispatcherProvider.default) {
+        viewModelScope.launch(notesModule.dispatcherProvider.default) {
             val currentContent = _notesState.value.content()
             val notesList = currentContent.notes
 
             val searchResult = if (query.isEmpty()) {
-                dependencies.splitNotesByDateUseCase(
+                notesModule.splitNotesByDateUseCase(
                     notesList.map { it.toNote() },
                     currentContent.chunkSize,
                 )
@@ -82,12 +82,12 @@ class NotesViewModel(
     }
 
     private fun getNotesSplitByDate(chunkSize: Int) {
-        viewModelScope.launch(dependencies.dispatcherProvider.default) {
+        viewModelScope.launch(notesModule.dispatcherProvider.default) {
             _notesState.emit(NotesState.Loading)
             delay(1000)
-            dependencies.getNotesUseCase().onSuccess { notes ->
+            notesModule.getNotesUseCase().onSuccess { notes ->
                 _notesState.emit(NotesState.Content(NotesContent()))
-                val notesViewTypes = dependencies.splitNotesByDateUseCase(notes, chunkSize)
+                val notesViewTypes = notesModule.splitNotesByDateUseCase(notes, chunkSize)
                 _notesState.emit(
                     NotesState.Content(
                         NotesContent(
@@ -104,8 +104,8 @@ class NotesViewModel(
     }
 
     private fun updateNote(note: NoteUio) {
-        viewModelScope.launch(dependencies.dispatcherProvider.default) {
-            dependencies.updateNoteUseCase(note.toNote())
+        viewModelScope.launch(notesModule.dispatcherProvider.default) {
+            notesModule.updateNoteUseCase(note.toNote())
                 .onSuccess { updatedNote ->
                     val updatedNote = updatedNote.toNoteUio()
                     val notes = _notesState.value.content().notesToShow

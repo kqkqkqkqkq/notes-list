@@ -33,7 +33,7 @@ class CreateNoteViewModel(
     }
 
     private fun createNote(note: NoteUio) {
-        viewModelScope.launch {
+        viewModelScope.launch(createNoteModule.dispatcherProvider.default) {
             _state.emit(CreateNoteState.Loading)
             createNoteModule.createNoteUseCase(note.toNote())
                 .onSuccess { note ->
@@ -45,14 +45,14 @@ class CreateNoteViewModel(
     }
 
     private fun updateNoteContent(note: NoteUio) {
-        viewModelScope.launch {
+        viewModelScope.launch(createNoteModule.dispatcherProvider.default) {
             val current = (_state.value as CreateNoteState.Details).content
             _state.emit(CreateNoteState.Details(current.copy(note = note)))
         }
     }
 
     private fun loadNoteById(id: Long) {
-        viewModelScope.launch {
+        viewModelScope.launch(createNoteModule.dispatcherProvider.default) {
             _state.emit(CreateNoteState.Loading)
             createNoteModule.getNoteByIdUseCase(id)
                 .onSuccess { note ->
