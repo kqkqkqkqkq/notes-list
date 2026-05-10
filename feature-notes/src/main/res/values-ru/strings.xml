@@ -5,4 +5,8 @@
     <string name="create_note_title">Создать новую заметку</string>
     <string name="search_hint">Введите название заметки</string>
     <string name="no_notes">Заметок пока нет</string>
+    <string name="read_note">Отметить прочитанным</string>
+    <string name="remove_note">Удалить заметку</string>
+    <string name="delete">Удалить</string>
+    <string name="read">Прочитать</string>
 </resources>

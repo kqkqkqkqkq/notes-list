@@ -48,7 +48,7 @@ class NoteStackViewHolder(
                 }
 
                 override fun onLongPressListener(position: Int) {
-                    notesAdapterListener.onLongPress(notes.notes[position])
+                    notesAdapterListener.onLongPress(notes.notes[position], itemView)
                 }
             }
 

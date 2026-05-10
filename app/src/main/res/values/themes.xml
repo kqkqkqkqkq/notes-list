@@ -15,6 +15,7 @@
         <item name="android:windowLightStatusBar">true</item>
 
         <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="android:popupMenuStyle">@style/NotesMenu</item>
     </style>
 
     <style name="Theme.NotesList" parent="Base.Theme.NotesList" />

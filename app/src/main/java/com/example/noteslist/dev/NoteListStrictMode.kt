@@ -16,6 +16,7 @@ object NoteListStrictMode {
                     .detectDiskReads()
                     .detectDiskWrites()
                     .detectResourceMismatches()
+                    .penaltyLog()
                     .penaltyDialog()
                     .build()
             )

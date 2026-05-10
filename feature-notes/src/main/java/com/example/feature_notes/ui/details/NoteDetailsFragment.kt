@@ -12,7 +12,7 @@ import com.example.feature_notes.ui.details.state.NoteDetailsError
 import com.example.feature_notes.ui.details.state.NoteDetailsInitial
 import com.example.feature_notes.ui.details.state.NoteDetailsLoading
 import com.example.shared_compose.theme.NotesListTheme
-import com.example.shared_ui.BindingDelegate
+import com.example.shared_ui.fragmentViewBinding
 import ru.k.shared_di.provideAppComponent
 import ru.k.shared_di.viewModelFactory
 
@@ -20,7 +20,7 @@ class NoteDetailsFragment(
     private val id: Long? = null,
 ) : Fragment(R.layout.fragment_note_details) {
 
-    private val binding by BindingDelegate(FragmentNoteDetailsBinding::bind)
+    private val binding by fragmentViewBinding(FragmentNoteDetailsBinding::bind)
     private val viewModel by viewModels<NoteDetailsViewModel> {
         viewModelFactory {
             NoteDetailsViewModel(requireContext().provideAppComponent().appModule.noteDetailsModule)

@@ -2,12 +2,16 @@ package com.example.feature_notes.ui.notes
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.util.Log
-import android.view.LayoutInflater
+import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
-import android.view.ViewGroup
+import androidx.appcompat.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.core.widget.doOnTextChanged
@@ -17,26 +21,28 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.feature_notes.R
 import com.example.feature_notes.databinding.FragmentNotesBinding
+import com.example.feature_notes.models.NoteListViewTypeUio
 import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.ui.details.NoteDetailsFragment
+import com.example.feature_notes.ui.notes.components.recycler.NoteItemSwipe
+import com.example.feature_notes.ui.notes.components.recycler.NoteItemSwipeClickHandler
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapter
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapterListener
 import com.example.shared_note_stack_view.NoteStackView
 import com.example.shared_ui.doOnApplyWindowInset
+import com.example.shared_ui.fragmentViewBinding
 import kotlinx.coroutines.launch
 import ru.k.shared_di.provideAppComponent
 import ru.k.shared_di.viewModelFactory
 
 class NotesFragment : Fragment(R.layout.fragment_notes) {
 
-
-    //    private val binding by BindingDelegate(FragmentNotesBinding::bind)
-    private var _binding: FragmentNotesBinding? = null
-    private val binding get() = _binding!!
+    private val binding by fragmentViewBinding(FragmentNotesBinding::bind)
     private val viewModel by viewModels<NotesViewModel> {
         viewModelFactory {
             NotesViewModel(requireContext().provideAppComponent().appModule.notesModule)
@@ -44,15 +50,6 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private lateinit var notesAdapter: NotesAdapter
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        _binding = FragmentNotesBinding.inflate(inflater, container, false)
-        return binding.root
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -62,10 +59,6 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         setupRecyclerView()
         setupFab()
         observeUi()
-    }
-
-    override fun onResume() {
-        super.onResume()
         if (!isPortrait()) {
             showDetailsScreen(null)
         }
@@ -97,19 +90,19 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     private fun setupAdapter() {
         notesAdapter = NotesAdapter(object : NotesAdapterListener {
             override fun onNoteClick(note: NoteUio) {
-                viewModel.onAction(NotesAction.UpdateNote(note))
-            }
-
-            override fun onPinClick(note: NoteUio) {
-                viewModel.onAction(NotesAction.UpdateNote(note))
-            }
-
-            override fun onLongPress(note: NoteUio) {
                 if (isPortrait()) {
                     viewModel.onAction(NotesAction.NavigateToDetails(note))
                 } else {
                     showDetailsScreen(note)
                 }
+            }
+
+            override fun onPinClick(note: NoteUio) {
+                viewModel.onAction(NotesAction.UpdateNotePin(note))
+            }
+
+            override fun onLongPress(note: NoteUio, view: View) {
+                showPopupMenu(view, note)
             }
         })
     }
@@ -117,11 +110,29 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     @SuppressLint("UseCompatLoadingForDrawables")
     private fun setupRecyclerView() {
         with(binding.notesRecycler) {
+            val noteItemSwipe =
+                NoteItemSwipe(requireContext(), this, object : NoteItemSwipeClickHandler {
+                    override fun onDelete(position: Int) {
+                        val note = notesAdapter.currentList[position]
+                        if (note is NoteListViewTypeUio.SingleNote) {
+                            viewModel.onAction(NotesAction.DeleteNote(note.note))
+                        }
+                    }
+
+                    override fun onRead(position: Int) {
+                        val note = notesAdapter.currentList[position]
+                        if (note is NoteListViewTypeUio.SingleNote) {
+                            viewModel.onAction(NotesAction.UpdateNoteRead(note.note))
+                        }
+                    }
+                })
             layoutManager = LinearLayoutManager(context)
             val decoration = DividerItemDecoration(context, RecyclerView.VERTICAL)
             decoration.setDrawable(requireNotNull(context.getDrawable(R.drawable.notes_divider)))
             addItemDecoration(decoration)
             setHasFixedSize(true)
+            val itemTouchHelper = ItemTouchHelper(noteItemSwipe)
+            itemTouchHelper.attachToRecyclerView(this)
             adapter = notesAdapter
         }
     }
@@ -195,9 +206,70 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
             .commit()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    private fun showPopupMenu(view: View, note: NoteUio) {
+        val wrapper = ContextThemeWrapper(view.context, R.style.NotesMenu)
+        val menu = PopupMenu(wrapper, view)
+        try {
+            menu.javaClass
+                .getDeclaredMethod("setForceShowIcon", Boolean::class.java)
+                .invoke(menu, true)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        menu.menuInflater.inflate(R.menu.note_menu, menu.menu)
+        menu.menu.apply {
+            findItem(R.id.remove)?.let { item ->
+                item.icon?.setTint(
+                    ContextCompat.getColor(
+                        view.context,
+                        com.example.util_ui.R.color.darkError
+                    )
+                )
+                item.icon?.setTint(
+                    ContextCompat.getColor(
+                        view.context,
+                        com.example.util_ui.R.color.darkError
+                    )
+                )
+                val spannable = SpannableString(item.title)
+                spannable.setSpan(
+                    ForegroundColorSpan(
+                        ContextCompat.getColor(
+                            view.context,
+                            com.example.util_ui.R.color.darkError
+                        )
+                    ),
+                    0,
+                    spannable.length,
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                item.title = spannable
+            }
+            findItem(R.id.read)?.let { item ->
+                item.icon?.setTint(
+                    ContextCompat.getColor(
+                        view.context,
+                        com.example.util_ui.R.color.darkPrimary
+                    )
+                )
+            }
+        }
+        menu.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.read -> {
+                    viewModel.onAction(NotesAction.UpdateNoteRead(note))
+                    true
+                }
+
+                R.id.remove -> {
+                    viewModel.onAction(NotesAction.DeleteNote(note))
+                    true
+                }
+
+                else -> false
+            }
+        }
+        menu.show()
     }
 
     companion object {

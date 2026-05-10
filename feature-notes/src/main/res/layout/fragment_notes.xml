@@ -20,7 +20,7 @@
         app:boxCornerRadiusTopStart="@dimen/medium"
         app:boxBackgroundColor="?attr/colorSurface"
         app:cursorColor="?attr/colorPrimary"
-        app:hintTextColor="?attr/colorOnSurface"
+        android:textColorHint="?attr/colorOnSurface"
         android:hint="@string/search_hint"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

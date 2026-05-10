@@ -5,4 +5,8 @@
     <string name="create_note_title">Create new note</string>
     <string name="search_hint">Input note title</string>
     <string name="no_notes">There are no notes yes</string>
+    <string name="read_note">Mark as read</string>
+    <string name="remove_note">Remove note</string>
+    <string name="delete">Delete</string>
+    <string name="read">Read</string>
 </resources>

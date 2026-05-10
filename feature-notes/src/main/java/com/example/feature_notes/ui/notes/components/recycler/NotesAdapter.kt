@@ -1,6 +1,7 @@
 package com.example.feature_notes.ui.notes.components.recycler
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -18,7 +19,7 @@ import com.example.feature_notes.ui.notes.components.recycler.holders.NoteViewHo
 interface NotesAdapterListener {
     fun onNoteClick(note: NoteUio)
     fun onPinClick(note: NoteUio)
-    fun onLongPress(note: NoteUio)
+    fun onLongPress(note: NoteUio, view: View)
 }
 
 class NotesAdapter(

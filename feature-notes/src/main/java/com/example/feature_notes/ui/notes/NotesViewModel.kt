@@ -33,10 +33,12 @@ class NotesViewModel(
     fun onAction(action: NotesAction) {
         when (action) {
             NotesAction.NavigateToCreate -> notesModule.navigation.navigateToCreate()
-            is NotesAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
-            is NotesAction.UpdateNote -> updateNote(action.note)
             is NotesAction.NavigateToDetails -> notesModule.navigation.navigateToCreate(action.note?.id)
+            is NotesAction.GetNotesSplitByDate -> getNotesSplitByDate(action.chunkSize)
+            is NotesAction.UpdateNotePin -> updateNotePin(action.note)
+            is NotesAction.UpdateNoteRead -> updateNoteRead(action.note)
             is NotesAction.SearchNotes -> search(action.query)
+            is NotesAction.DeleteNote -> deleteNote(action.note)
         }
     }
 
@@ -104,14 +106,54 @@ class NotesViewModel(
         }
     }
 
-    private fun updateNote(note: NoteUio) {
+    private fun updateNotePin(note: NoteUio) {
         viewModelScope.launch(notesModule.dispatcherProvider.default) {
-            notesModule.updateNoteUseCase(note.toNote())
+            val noteToUpdate = note.copy(isPinned = !note.isPinned)
+            notesModule.updateNoteUseCase(noteToUpdate.toNote())
                 .onSuccess { updatedNote ->
                     val updatedNote = updatedNote.toNoteUio()
                     val notes = _notesState.value.content().notesToShow
                     val updatedNotes = notes.map { it.update(updatedNote) }
                     _notesState.emit(NotesState.Content(NotesContent(notesToShow = updatedNotes)))
+                }.onFailure { e ->
+                    _notesState.emit(NotesState.Error(e.message))
+                }
+        }
+    }
+
+    private fun updateNoteRead(note: NoteUio) {
+        viewModelScope.launch(notesModule.dispatcherProvider.default) {
+            val noteToUpdate = note.copy(isRead = !note.isRead)
+            notesModule.updateNoteUseCase(noteToUpdate.toNote())
+                .onSuccess { updatedNote ->
+                    val updatedNote = updatedNote.toNoteUio()
+                    val notes = _notesState.value.content().notesToShow
+                    val updatedNotes = notes.map { it.update(updatedNote) }
+                    _notesState.emit(NotesState.Content(NotesContent(notesToShow = updatedNotes)))
+                }.onFailure { e ->
+                    _notesState.emit(NotesState.Error(e.message))
+                }
+        }
+    }
+
+    private fun deleteNote(note: NoteUio) {
+        viewModelScope.launch(notesModule.dispatcherProvider.default) {
+            notesModule.deleteNoteUseCase(note.toNote())
+                .onSuccess { note ->
+                    val content = _notesState.value.content()
+                    val notes = content.notes - note.toNoteUio()
+                    val notesToShow = notesModule.splitNotesByDateUseCase(
+                        notes.map { it.toNote() },
+                        content.chunkSize
+                    ).mapToNoteListViewTypeUio()
+                    _notesState.emit(
+                        NotesState.Content(
+                            content.copy(
+                                notes = notes,
+                                notesToShow = notesToShow,
+                            )
+                        )
+                    )
                 }.onFailure { e ->
                     _notesState.emit(NotesState.Error(e.message))
                 }

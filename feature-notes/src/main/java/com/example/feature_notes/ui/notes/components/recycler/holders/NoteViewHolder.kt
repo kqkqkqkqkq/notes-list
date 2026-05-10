@@ -28,7 +28,7 @@ class NoteViewHolder(
                 }
 
                 override fun onLongPress() {
-                    notesAdapterListener.onLongPress(currentNote)
+                    notesAdapterListener.onLongPress(currentNote, itemView)
                 }
 
             }
