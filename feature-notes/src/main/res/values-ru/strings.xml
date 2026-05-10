@@ -9,4 +9,10 @@
     <string name="remove_note">Удалить заметку</string>
     <string name="delete">Удалить</string>
     <string name="read">Прочитать</string>
+    <string name="title">Название</string>
+    <string name="description">Описание</string>
+    <string name="create_note">Создать</string>
+    <string name="read_chip">Прочитанна</string>
+    <string name="pin_chip">Закрепить</string>
+    <string name="back_button">back_button</string>
 </resources>

@@ -9,4 +9,10 @@
     <string name="remove_note">Remove note</string>
     <string name="delete">Delete</string>
     <string name="read">Read</string>
+    <string name="title">Title</string>
+    <string name="description">Description</string>
+    <string name="create_note">Create</string>
+    <string name="read_chip">Read</string>
+    <string name="pin_chip">Pinned</string>
+    <string name="back_button">back_button</string>
 </resources>
