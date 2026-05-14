@@ -15,4 +15,9 @@
     <string name="read_chip">Read</string>
     <string name="pin_chip">Pinned</string>
     <string name="back_button">back_button</string>
+    <string name="select_note">Try to select a note...</string>
+    <string name="is_read">Read</string>
+    <string name="is_not_read">Not read</string>
+    <string name="is_pinned">Pinned</string>
+    <string name="is_not_pinned">Not pinned</string>
 </resources>

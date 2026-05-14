@@ -15,4 +15,9 @@
     <string name="read_chip">Прочитанна</string>
     <string name="pin_chip">Закрепить</string>
     <string name="back_button">back_button</string>
+    <string name="select_note">Выберите заметку...</string>
+    <string name="is_read">Прочитана</string>
+    <string name="is_not_read">Не прочитана</string>
+    <string name="is_pinned">Закреплена</string>
+    <string name="is_not_pinned">Не закреплена</string>
 </resources>

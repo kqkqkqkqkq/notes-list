@@ -1,42 +1,34 @@
 package com.example.feature_notes.ui.details.state
 
-import android.graphics.Paint
-import android.graphics.Path
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.RadialGradientShader
-import androidx.compose.ui.graphics.Shader
-import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.feature_notes.R
 import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.ui.details.NoteDetailsContent
@@ -48,47 +40,94 @@ import kotlinx.datetime.LocalDateTime
 fun NoteDetailsContent(
     content: NoteDetailsContent,
 ) {
-
-    val note = content.note
-    val startColor = MaterialTheme.colorScheme.primary
-    val endColor = MaterialTheme.colorScheme.background
-
-    val largeRadialGradient = object : ShaderBrush() {
-        override fun createShader(size: Size): Shader {
-            val biggerDimension = maxOf(size.height, size.width)
-            return RadialGradientShader(
-                colors = listOf(startColor, endColor),
-                center = Offset(size.width / 2f, 0f),
-                radius = biggerDimension / 2f,
-                colorStops = listOf(0f, 0.95f),
-            )
-        }
-    }
-
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
-        Column(
+        LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .background(largeRadialGradient),
+                .padding(padding)
+                .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            NoteTitleText(note?.title.orEmpty())
-            Column(
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .padding(padding)
-                    .fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text("Description")
-                OutlinedTextField(
-                    value = note?.description.orEmpty(),
-                    onValueChange = {},
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            item {
+                NoteTitleText(content.note?.title.orEmpty())
+            }
+            item {
+                Column(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .height(4.dp)
+                            .fillMaxWidth()
+                            .background(
+                                color = MaterialTheme.colorScheme.primary,
+                                shape = CircleShape,
+                            )
+                    )
+                    Text(
+                        text = content.note?.description.orEmpty(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 5,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            item {
+                Row(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Row(
+                        modifier = Modifier,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_read),
+                            contentDescription = "Read icon"
+                        )
+                        val isReadText = if (content.note?.isRead == true)
+                            stringResource(R.string.is_read)
+                        else stringResource(R.string.is_not_read)
+                        Text(
+                            text = isReadText,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Row(
+                        modifier = Modifier,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            painter = painterResource(com.example.shared_note_view.R.drawable.ic_pin),
+                            contentDescription = "Pin icon"
+                        )
+                        val isPinText = if (content.note?.isPinned == true)
+                            stringResource(R.string.is_pinned)
+                        else stringResource(R.string.is_not_pinned)
+                        Text(
+                            text = isPinText,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
         }
     }
@@ -101,7 +140,7 @@ fun NoteTitleText(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight(0.4f),
+            .heightIn(128.dp, 192.dp),
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(
@@ -114,40 +153,13 @@ fun NoteTitleText(
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            val textColor = MaterialTheme.colorScheme.primary.toArgb()
-            MaterialTheme.typography.titleMedium
-            Canvas(
-                modifier = Modifier
-                    .padding(top = 24.dp)
-                    .fillMaxSize(0.8f)
-            ) {
-                drawIntoCanvas {
-                    val textPadding = 150.dp.toPx()
-                    val arcHeight = 300.dp.toPx()
-                    val arcWidth = 300.dp.toPx()
-                    val path = Path().apply {
-                        addArc(
-                            0f,
-                            textPadding,
-                            arcWidth,
-                            arcHeight,
-                            180f,
-                            180f,
-                        )
-                    }
-                    it.nativeCanvas.drawTextOnPath(
-                        text,
-                        path,
-                        0f,
-                        0f,
-                        Paint().apply {
-                            textSize = 32.sp.toPx()
-                            textAlign = Paint.Align.CENTER
-                            color = textColor
-                        },
-                    )
-                }
-            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         Row(
             modifier = Modifier
@@ -170,7 +182,6 @@ fun NoteTitleText(
     }
 }
 
-//@NotesPreview
 @Preview(showBackground = true)
 @Composable
 private fun NoteDetailsContentPreview(
