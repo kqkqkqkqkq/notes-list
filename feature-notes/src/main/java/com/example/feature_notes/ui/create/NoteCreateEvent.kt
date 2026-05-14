@@ -2,17 +2,18 @@ package com.example.feature_notes.ui.create
 
 sealed interface NoteCreateEvent {
 
-    sealed interface NoteCreateUiEvent : NoteCreateEvent {
+    sealed interface Ui : NoteCreateEvent {
 
-        object StartClicked : NoteCreateUiEvent
-
-        object StopClicked : NoteCreateUiEvent
-
-        object ResetClicked : NoteCreateUiEvent
+        data class UpdateTitle(val title: String) : Ui
+        data class UpdateDescription(val description: String) : Ui
+        data class UpdateRead(val isRead: Boolean) : Ui
+        data class UpdatePin(val isPin: Boolean) : Ui
+        object PressCreateButton : Ui
+        object PressBackButton : Ui
     }
 
-    sealed interface NoteCreateCommandResultEvent : NoteCreateEvent {
+    sealed interface CommandResult : NoteCreateEvent {
 
-        object CounterTick : NoteCreateCommandResultEvent
+        object CreateNote: CommandResult
     }
 }

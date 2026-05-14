@@ -1,7 +1,6 @@
 package com.example.feature_notes.ui.create
 
 import com.example.feature_notes.models.NoteUio
-import com.example.feature_notes.ui.create.command.NoteCreateCommandsFlowHandler
 import com.example.feature_notes.ui.create.state.NoteCreateState
 import ru.k.shared_di.notes.create.NoteCreateModule
 import ru.tinkoff.kotea.core.Store
@@ -13,7 +12,9 @@ class NoteCreateStore(
     private val noteCreateModule: NoteCreateModule,
 ) : Store<NoteCreateState, NoteCreateEvent, NoteCreateNews> by KoteaLoggingStore(
     initialState = NoteCreateState(NoteUio()),
-    commandsFlowHandlers = listOf(NoteCreateCommandsFlowHandler()),
+    commandsFlowHandlers = listOf(
+        NoteCreateCommandsFlowHandler(noteCreateModule)
+    ),
     update = NoteCreateUpdate(),
     tag = STORE_TAG,
 )

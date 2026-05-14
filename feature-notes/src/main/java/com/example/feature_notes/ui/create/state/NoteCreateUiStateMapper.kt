@@ -6,6 +6,6 @@ import ru.tinkoff.kotea.android.ui.UiStateMapper
 
 class NoteCreateUiStateMapper : UiStateMapper<NoteCreateState, NoteCreateUiState> {
     override fun ResourcesProvider.map(state: NoteCreateState): NoteCreateUiState {
-        return NoteCreateUiState(NoteUio())
+        return NoteCreateUiState(state.note)
     }
 }
