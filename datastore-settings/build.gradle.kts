@@ -53,5 +53,4 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.datastore)
     implementation(libs.protobuf.kotlin)
-    implementation(projects.domainSettings)
 }
