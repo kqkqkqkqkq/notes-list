@@ -33,6 +33,7 @@ import com.example.feature_notes.ui.notes.components.recycler.NoteItemSwipe
 import com.example.feature_notes.ui.notes.components.recycler.NoteItemSwipeClickHandler
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapter
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapterListener
+import com.example.feature_notes.ui.settings.SettingsBottomSheet
 import com.example.shared_note_stack_view.NoteStackView
 import com.example.shared_ui.doOnApplyWindowInset
 import com.example.shared_ui.fragmentViewBinding
@@ -58,6 +59,8 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         setupAdapter()
         setupRecyclerView()
         setupFab()
+        setupSearchBar()
+        setupButtons()
         observeUi()
         if (!isPortrait()) {
             showDetailsScreen(null)
@@ -68,7 +71,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         val systemBars =
             WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         val imeMask = WindowInsetsCompat.Type.ime()
-        binding.searchTil.doOnApplyWindowInset { view, insets, initialPadding ->
+        binding.root.doOnApplyWindowInset { view, insets, initialPadding ->
             val bars = insets.getInsets(systemBars)
             view.updatePadding(top = bars.top + initialPadding.top)
             insets
@@ -173,7 +176,6 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     }
 
     private fun onContent(content: NotesContent) {
-        setupSearchBar()
         with(binding) {
             shimmerContainer.apply {
                 hideShimmer()
@@ -194,6 +196,15 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
         with(binding.searchEt) {
             doOnTextChanged { text, _, _, _ ->
                 viewModel.onAction(NotesAction.SearchNotes(text.toString()))
+            }
+        }
+    }
+
+    private fun setupButtons() {
+        with(binding) {
+            settingsButton.setOnClickListener {
+                val bottomSheet = SettingsBottomSheet()
+                bottomSheet.show(parentFragmentManager, SettingsBottomSheet.TAG)
             }
         }
     }

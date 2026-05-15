@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/background"
+    android:paddingTop="16dp"
     tools:context=".ui.notes.NotesFragment">
 
     <com.google.android.material.textfield.TextInputLayout
@@ -12,7 +13,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="12dp"
-        android:layout_marginTop="16dp"
         android:layout_marginBottom="12dp"
         app:boxCornerRadiusBottomEnd="@dimen/medium"
         app:boxCornerRadiusBottomStart="@dimen/medium"
@@ -22,7 +22,7 @@
         app:cursorColor="?attr/colorPrimary"
         app:hintTextColor="?attr/colorOnSurface"
         android:hint="@string/search_hint"
-        app:layout_constraintEnd_toStartOf="@id/note_fragment_container"
+        app:layout_constraintEnd_toStartOf="@id/settings_button"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -35,6 +35,21 @@
             android:maxLines="1" />
 
     </com.google.android.material.textfield.TextInputLayout>
+
+    <ImageButton
+        android:id="@+id/settings_button"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="12dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/settings_button"
+        android:padding="0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_settings"
+        app:layout_constraintEnd_toStartOf="@id/note_fragment_container"
+        app:layout_constraintTop_toTopOf="@id/search_til"
+        app:layout_constraintBottom_toBottomOf="@id/search_til"
+        app:tint="?attr/colorOnSurface" />
 
     <com.facebook.shimmer.ShimmerFrameLayout
         android:id="@+id/shimmer_container"

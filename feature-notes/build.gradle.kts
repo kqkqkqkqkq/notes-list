@@ -66,6 +66,7 @@ dependencies {
 
     // Modules
     implementation(projects.domainNotes)
+    implementation(projects.domainSettings)
     implementation(projects.sharedCompose)
     implementation(projects.sharedNoteView)
     implementation(projects.sharedNoteStackView)

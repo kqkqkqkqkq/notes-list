@@ -20,4 +20,7 @@
     <string name="is_not_read">Не прочитана</string>
     <string name="is_pinned">Закреплена</string>
     <string name="is_not_pinned">Не закреплена</string>
+    <string name="settings" />
+    <string name="settings_button">settings_button</string>
+    <string name="close_bottom_sheet">close</string>
 </resources>

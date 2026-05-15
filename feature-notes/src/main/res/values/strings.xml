@@ -20,4 +20,7 @@
     <string name="is_not_read">Not read</string>
     <string name="is_pinned">Pinned</string>
     <string name="is_not_pinned">Not pinned</string>
+    <string name="settings" />
+    <string name="settings_button">settings_button</string>
+    <string name="close_bottom_sheet">close</string>
 </resources>
