@@ -20,7 +20,10 @@
     <string name="is_not_read">Не прочитана</string>
     <string name="is_pinned">Закреплена</string>
     <string name="is_not_pinned">Не закреплена</string>
-    <string name="settings" />
+    <string name="settings">Настройки</string>
     <string name="settings_button">settings_button</string>
     <string name="close_bottom_sheet">close</string>
+    <string name="stack_spacing_settings_botton_sheet">Отступы внутри стэка</string>
+    <string name="stack_max_items_settings_botton_sheet">Максимальное количество элементов в стэке</string>
+    <string name="save_settings">Save settings</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.example.feature_notes.ui.notes
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.example.feature_notes.mapper.mapToNoteListViewTypeUio
 import com.example.feature_notes.mapper.toNote
@@ -7,6 +8,7 @@ import com.example.feature_notes.mapper.toNoteUio
 import com.example.feature_notes.models.NoteListViewTypeUio
 import com.example.feature_notes.models.NoteUio
 import com.example.feature_notes.models.update
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -26,8 +28,12 @@ class NotesViewModel(
     private val _notesState = MutableStateFlow<NotesState>(NotesState.Initial)
     val notesState = _notesState.asStateFlow()
 
+    val coroutineExceptionHandler = CoroutineExceptionHandler { _, throwable ->
+        Log.e(TAG, "Error occurred during coroutine execution", throwable)
+    }
+
     private val viewModelScope = CoroutineScope(
-        SupervisorJob() + Dispatchers.Default,
+        SupervisorJob() + Dispatchers.Default + coroutineExceptionHandler,
     )
 
     fun onAction(action: NotesAction) {
@@ -87,7 +93,7 @@ class NotesViewModel(
     private fun getNotesSplitByDate(chunkSize: Int) {
         viewModelScope.launch(notesModule.dispatcherProvider.default) {
             _notesState.emit(NotesState.Loading)
-            delay(1000)
+            delay(1000) // simulate loading. only for shimmer demo
             notesModule.getNotesUseCase().onSuccess { notes ->
                 _notesState.emit(NotesState.Content(NotesContent()))
                 val notesViewTypes = notesModule.splitNotesByDateUseCase(notes, chunkSize)
@@ -158,5 +164,9 @@ class NotesViewModel(
                     _notesState.emit(NotesState.Error(e.message))
                 }
         }
+    }
+
+    companion object {
+        const val TAG = "NOTES_VIEW_MODEL"
     }
 }

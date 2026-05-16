@@ -4,13 +4,13 @@ import com.example.domain_notes.NoteRepository
 import ru.k.shared_di.notes.navigation.NoteCreateNavigationEvent
 import ru.koroutines.provider.DispatcherProvider
 
-interface NoteCreateModuleDependencies {
+internal interface NoteCreateModuleDependencies {
     val noteRepository: NoteRepository
     val dispatcherProvider: DispatcherProvider
     val navigation: NoteCreateNavigationEvent
 }
 
-fun NoteCreateModuleDependencies(
+internal fun NoteCreateModuleDependencies(
     noteRepository: NoteRepository,
     dispatcherProvider: DispatcherProvider,
     noteCreateNavigationEvent: NoteCreateNavigationEvent,

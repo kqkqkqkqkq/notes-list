@@ -10,7 +10,7 @@ interface NoteDetailsModule {
     val navigation: NoteDetailsNavigationEvent
 }
 
-fun NoteDetailsModule(
+internal fun NoteDetailsModule(
     dependencies: NoteDetailsModuleDependencies,
 ) = object : NoteDetailsModule {
     override val getNoteByIdUseCase: GetNoteByIdUseCase

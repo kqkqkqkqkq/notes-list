@@ -17,7 +17,7 @@ interface NotesModule {
 }
 
 
-fun NotesModule(
+internal fun NotesModule(
     dependencies: NotesModuleDependencies,
 ): NotesModule = object : NotesModule {
     override val getNotesUseCase: GetNotesUseCase

@@ -55,6 +55,11 @@ detekt {
     config.setFrom("../config/detekt/detekt.yml")
 }
 
+configurations.all {
+    exclude(group = "com.google.firebase", module = "protolite-well-known-types")
+}
+
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

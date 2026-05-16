@@ -1,19 +1,19 @@
-package ru.k.shared_di.data
+package ru.k.shared_di.data.note
 
 import ru.k.data_notes.source.NoteDataSource
 import ru.k.data_notes.source.local.LocalNoteDataSource
 import ru.k.database_notes.NoteDatabase
 import ru.koroutines.provider.DispatcherProvider
 
-interface DataModuleDependencies {
-    val dataSource: NoteDataSource
+internal interface NoteDataModuleDependencies {
+    val noteDataSource: NoteDataSource
     val dispatcherProvider: DispatcherProvider
 }
 
-fun DataModuleDependencies(
+internal fun NoteDataModuleDependencies(
     noteDatabase: NoteDatabase,
     dispatcherProvider: DispatcherProvider,
-) = object : DataModuleDependencies {
-    override val dataSource by lazy { LocalNoteDataSource(noteDatabase) }
+) = object : NoteDataModuleDependencies {
+    override val noteDataSource by lazy { LocalNoteDataSource(noteDatabase) }
     override val dispatcherProvider = dispatcherProvider
 }

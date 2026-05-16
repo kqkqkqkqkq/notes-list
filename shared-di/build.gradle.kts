@@ -38,6 +38,9 @@ dependencies {
     implementation(projects.domainNotes)
     implementation(projects.dataNotes)
     implementation(projects.databaseNotes)
+    implementation(projects.domainSettings)
+    implementation(projects.dataSettings)
+    implementation(projects.datastoreSettings)
     // Navigation
     implementation(libs.navigation.cicerone)
     // Koroutines

@@ -10,7 +10,7 @@ interface NoteCreateModule {
     val navigation: NoteCreateNavigationEvent
 }
 
-fun NoteCreateModule(
+internal fun NoteCreateModule(
     dependencies: NoteCreateModuleDependencies,
 ) = object : NoteCreateModule {
     override val createNoteUseCase: CreateNoteUseCase
