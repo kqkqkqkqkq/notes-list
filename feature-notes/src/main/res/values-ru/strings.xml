@@ -25,5 +25,5 @@
     <string name="close_bottom_sheet">close</string>
     <string name="stack_spacing_settings_botton_sheet">Отступы внутри стэка</string>
     <string name="stack_max_items_settings_botton_sheet">Максимальное количество элементов в стэке</string>
-    <string name="save_settings">Save settings</string>
+    <string name="save_settings">Сохранить настройки</string>
 </resources>

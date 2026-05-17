@@ -20,7 +20,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/stack_spacing_label"
+        android:id="@+id/stack_spacing_text"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
@@ -28,22 +28,22 @@
         android:textSize="16sp"
         android:textColor="?attr/colorOnSurface"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/stack_spacing_input_layout"
+        app:layout_constraintEnd_toStartOf="@+id/stack_spacing_til"
         app:layout_constraintTop_toBottomOf="@+id/title_text" />
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/stack_spacing_input_layout"
+        android:id="@+id/stack_spacing_til"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="100dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         app:boxStrokeColor="?attr/colorPrimary"
-        app:layout_constraintBottom_toBottomOf="@+id/stack_spacing_label"
+        app:layout_constraintBottom_toBottomOf="@+id/stack_spacing_text"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/stack_spacing_label">
+        app:layout_constraintTop_toTopOf="@+id/stack_spacing_text">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/stack_spacing_value"
+            android:id="@+id/stack_spacing_et"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="number"
@@ -52,7 +52,7 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
-        android:id="@+id/font_size_label"
+        android:id="@+id/stack_max_items_text"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
@@ -60,22 +60,22 @@
         android:textSize="16sp"
         android:textColor="?attr/colorOnSurface"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/font_size_input_layout"
-        app:layout_constraintTop_toBottomOf="@+id/stack_spacing_input_layout" />
+        app:layout_constraintEnd_toStartOf="@+id/stack_max_items_til"
+        app:layout_constraintTop_toBottomOf="@+id/stack_spacing_til" />
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/font_size_input_layout"
+        android:id="@+id/stack_max_items_til"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="100dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         app:boxStrokeColor="?attr/colorPrimary"
-        app:layout_constraintBottom_toBottomOf="@+id/font_size_label"
+        app:layout_constraintBottom_toBottomOf="@+id/stack_max_items_text"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/font_size_label">
+        app:layout_constraintTop_toTopOf="@+id/stack_max_items_text">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/font_size_value"
+            android:id="@+id/stack_max_items_et"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="numberDecimal"
@@ -83,19 +83,32 @@
             android:textColor="?attr/colorOnSurface" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <TextView
+        android:id="@+id/error_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/stack_spacing_settings_botton_sheet"
+        android:textSize="16sp"
+        android:textColor="?attr/colorError"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/stack_max_items_til" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/save_button"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/save_settings"
-        android:textColor="?attr/colorOnPrimary"
-        android:enabled="false"
-        app:backgroundTint="?attr/colorPrimary"
+        android:textColor="@color/button_text_color"
+        app:backgroundTint="@color/button_background_color"
+        app:strokeColor="@color/button_stroke_color"
+        app:strokeWidth="2dp"
         app:cornerRadius="@dimen/medium"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/font_size_input_layout" />
+        app:layout_constraintTop_toBottomOf="@+id/error_text" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -6,7 +6,5 @@ import ru.koroutines.runSuspendCatching
 class GetSettingsUseCase(
     private val repository: SettingsRepository,
 ) {
-    suspend operator fun invoke() = runSuspendCatching {
-        repository.getSettings()
-    }
+    operator fun invoke() = repository.settingsFlow
 }

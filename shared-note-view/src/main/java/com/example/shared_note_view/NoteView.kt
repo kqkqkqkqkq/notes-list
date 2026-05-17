@@ -127,7 +127,8 @@ class NoteView @JvmOverloads constructor(
 
     private fun onPinClicked() {
         currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
-        click?.onPin(!isPinned)
+        isPinned = !isPinned
+        click?.onPin(isPinned)
         invalidate()
     }
 

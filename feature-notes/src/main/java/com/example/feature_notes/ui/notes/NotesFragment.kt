@@ -34,7 +34,6 @@ import com.example.feature_notes.ui.notes.components.recycler.NoteItemSwipeClick
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapter
 import com.example.feature_notes.ui.notes.components.recycler.NotesAdapterListener
 import com.example.feature_notes.ui.settings.SettingsBottomSheet
-import com.example.shared_note_stack_view.NoteStackView
 import com.example.shared_ui.doOnApplyWindowInset
 import com.example.shared_ui.fragmentViewBinding
 import kotlinx.coroutines.launch
@@ -46,7 +45,11 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
     private val binding by fragmentViewBinding(FragmentNotesBinding::bind)
     private val viewModel by viewModels<NotesViewModel> {
         viewModelFactory {
-            NotesViewModel(requireContext().provideAppComponent().appModule.notesModule)
+            val appModule = requireContext().provideAppComponent().appModule
+            NotesViewModel(
+                appModule.notesModule,
+                appModule.settingsModule,
+            )
         }
     }
 
@@ -54,7 +57,7 @@ class NotesFragment : Fragment(R.layout.fragment_notes) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.onAction(NotesAction.GetNotesSplitByDate(NoteStackView.MAX_NOTES_SIZE))
+        viewModel.onAction(NotesAction.GetNotesSplitByDate)
         setupPadding()
         setupAdapter()
         setupRecyclerView()

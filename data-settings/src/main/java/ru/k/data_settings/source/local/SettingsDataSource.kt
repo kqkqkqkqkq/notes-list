@@ -1,8 +1,9 @@
 package ru.k.data_settings.source.local
 
+import kotlinx.coroutines.flow.Flow
 import ru.k.data_settings.source.local.models.SettingsDso
 
 interface SettingsDataSource {
-    suspend fun getSettings() : SettingsDso
+    val settings: Flow<SettingsDso>
     suspend fun updateSetting(settings: SettingsDso): SettingsDso
 }

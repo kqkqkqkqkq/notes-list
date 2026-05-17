@@ -19,6 +19,7 @@ detekt {
 dependencies {
     // Koroutines
     implementation(libs.koroutines)
+    implementation(libs.kotlinx.coroutines.core)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
 }
