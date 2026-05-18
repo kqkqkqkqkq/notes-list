@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_fab">notes fab</string>
+    <string name="notes_recycler_view">notes recycler view</string>
+    <string name="create_note_title">Создать новую заметку</string>
+    <string name="search_hint">Введите название заметки</string>
+    <string name="no_notes">Заметок пока нет</string>
+    <string name="read_note">Отметить прочитанным</string>
+    <string name="remove_note">Удалить заметку</string>
+    <string name="delete">Удалить</string>
+    <string name="read">Прочитать</string>
+    <string name="title">Название</string>
+    <string name="description">Описание</string>
+    <string name="create_note">Создать</string>
+    <string name="read_chip">Прочитанна</string>
+    <string name="pin_chip">Закрепить</string>
+    <string name="back_button">back_button</string>
+    <string name="select_note">Выберите заметку...</string>
+    <string name="is_read">Прочитана</string>
+    <string name="is_not_read">Не прочитана</string>
+    <string name="is_pinned">Закреплена</string>
+    <string name="is_not_pinned">Не закреплена</string>
+    <string name="settings">Настройки</string>
+    <string name="settings_button">settings_button</string>
+    <string name="close_bottom_sheet">close</string>
+    <string name="stack_spacing_settings_botton_sheet">Отступы внутри стэка</string>
+    <string name="stack_max_items_settings_botton_sheet">Максимальное количество элементов в стэке</string>
+    <string name="save_settings">Сохранить настройки</string>
+</resources>

@@ -2,4 +2,28 @@
 <resources>
     <string name="notes_fab">notes fab</string>
     <string name="notes_recycler_view">notes recycler view</string>
+    <string name="create_note_title">Create new note</string>
+    <string name="search_hint">Input note title</string>
+    <string name="no_notes">There are no notes yes</string>
+    <string name="read_note">Mark as read</string>
+    <string name="remove_note">Remove note</string>
+    <string name="delete">Delete</string>
+    <string name="read">Read</string>
+    <string name="title">Title</string>
+    <string name="description">Description</string>
+    <string name="create_note">Create</string>
+    <string name="read_chip">Read</string>
+    <string name="pin_chip">Pinned</string>
+    <string name="back_button">back_button</string>
+    <string name="select_note">Try to select a note...</string>
+    <string name="is_read">Read</string>
+    <string name="is_not_read">Not read</string>
+    <string name="is_pinned">Pinned</string>
+    <string name="is_not_pinned">Not pinned</string>
+    <string name="settings">Settings</string>
+    <string name="settings_button">settings_button</string>
+    <string name="close_bottom_sheet">close</string>
+    <string name="stack_spacing_settings_botton_sheet">Stack spacing</string>
+    <string name="stack_max_items_settings_botton_sheet">Stack max items</string>
+    <string name="save_settings">Save settings</string>
 </resources>

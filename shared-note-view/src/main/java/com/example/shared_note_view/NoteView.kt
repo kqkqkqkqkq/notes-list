@@ -3,21 +3,18 @@ package com.example.shared_note_view
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Path
 import android.graphics.Rect
 import android.text.StaticLayout
 import android.text.TextUtils
 import android.util.AttributeSet
-import android.util.Log
+import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewConfiguration
 import androidx.annotation.DrawableRes
 import androidx.core.content.withStyledAttributes
 import androidx.core.graphics.withTranslation
 import com.example.shared_note_view.ext.contains
-import kotlin.math.abs
 
 class NoteView @JvmOverloads constructor(
     context: Context,
@@ -41,14 +38,35 @@ class NoteView @JvmOverloads constructor(
     private var headerPath = Path()
 
     private var alphaValue = 1f
+
     @DrawableRes
     private var currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
     private var currentStyle: Int = R.style.NoteView
 
-    private var lastDownX = 0f
-    private var lastDownY = 0f
-    private var isClickDetected = false
-    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private val gestureDetector by lazy {
+        GestureDetector(
+            context,
+            object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDown(e: MotionEvent): Boolean {
+                    return true
+                }
+
+                override fun onLongPress(e: MotionEvent) {
+                    onLongPressed()
+                    super.onLongPress(e)
+                }
+
+                override fun onSingleTapUp(e: MotionEvent): Boolean {
+                    if (pinPath.contains(e.x, e.y)) {
+                        onPinClicked()
+                    } else if (notePath.contains(e.x, e.y)) {
+                        onNoteClicked()
+                    }
+                    return super.onSingleTapUp(e)
+                }
+            },
+        )
+    }
 
     init {
         setupAttributes(attrs)
@@ -68,9 +86,6 @@ class NoteView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
-        // TODO("bg color for debugging note view shape and size")
-//        setBackgroundColor(Color.GREEN)
-
         drawNoteBackground(canvas)
         drawPinBackground(canvas)
         drawHeader(canvas)
@@ -81,50 +96,7 @@ class NoteView @JvmOverloads constructor(
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        val x = event.x
-        val y = event.y
-
-        when (event.action) {
-            MotionEvent.ACTION_DOWN -> {
-                lastDownX = x
-                lastDownY = y
-                isClickDetected = true
-                return if (pinPath.contains(x, y)) {
-                    true
-                } else if (notePath.contains(x, y)) {
-                    true
-                } else {
-                    false
-                }
-            }
-
-            MotionEvent.ACTION_MOVE -> {
-                if (isClickDetected &&
-                    (abs(x - lastDownX) > touchSlop || abs(y - lastDownY) > touchSlop)
-                ) {
-                    isClickDetected = false
-                }
-            }
-
-            MotionEvent.ACTION_UP -> {
-                if (isClickDetected) {
-                    return if (pinPath.contains(x, y)) {
-                        onPinClicked()
-                        true
-                    } else if (notePath.contains(x, y)) {
-                        onNoteClicked()
-                        true
-                    } else {
-                        false
-                    }
-                }
-            }
-
-            MotionEvent.ACTION_CANCEL -> {
-                isClickDetected = false
-            }
-        }
-        return super.onTouchEvent(event)
+        return gestureDetector.onTouchEvent(event);
     }
 
     fun updateNote(
@@ -151,13 +123,17 @@ class NoteView @JvmOverloads constructor(
         click?.onNoteRead(!isRead)
         updateStyleBasedOnReadState()
         invalidate()
-        Log.i("Note","CurrentNoteState: Title: $title; isRead: $isRead, isPinned:$isPinned")
     }
 
     private fun onPinClicked() {
         currentPinIcon = if (isPinned) attributes.icons.pin else attributes.icons.unpin
-        click?.onPin(!isPinned)
+        isPinned = !isPinned
+        click?.onPin(isPinned)
         invalidate()
+    }
+
+    private fun onLongPressed() {
+        click?.onLongPress()
     }
 
     private fun calculateDesiredHeight(availableWidth: Int): Float {
@@ -168,7 +144,8 @@ class NoteView @JvmOverloads constructor(
         // TODO("calculate height of the description")
         // ! 'k' is a random coefficient for normal text height visibility, you can change it and see how it works
         val k = 4
-        val descriptionHeight = (paints.descriptionPaint.fontMetrics.descent - paints.descriptionPaint.fontMetrics.ascent) * k
+        val descriptionHeight =
+            (paints.descriptionPaint.fontMetrics.descent - paints.descriptionPaint.fontMetrics.ascent) * k
         val dateHeight = paints.datePaint.textSize
 
         return backgroundMargin +

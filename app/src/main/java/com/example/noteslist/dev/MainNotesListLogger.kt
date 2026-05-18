@@ -2,7 +2,7 @@ package com.example.noteslist.dev
 
 import android.util.Log
 
-object MainNotesListLogger : NotesListLogger {
+class MainNotesListLogger : NotesListLogger {
     override fun e(tag: String, message: String) {
         Log.e(tag, message)
     }

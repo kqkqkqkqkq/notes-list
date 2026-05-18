@@ -1,6 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.firebase.perfomance)
     alias(libs.plugins.detekt)
 }
 
@@ -52,6 +55,11 @@ detekt {
     config.setFrom("../config/detekt/detekt.yml")
 }
 
+configurations.all {
+    exclude(group = "com.google.firebase", module = "protolite-well-known-types")
+}
+
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -59,17 +67,24 @@ dependencies {
 
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+
+    // Splash Screen
     implementation(libs.splashscreen)
 
-    implementation(project(":feature-create-note"))
-    implementation(project(":feature-notes"))
-    implementation(project(":domain-notes"))
-    implementation(project(":data-notes"))
-    implementation(project(":shared-coroutines"))
-    implementation(project(":shared-ui"))
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.bundles.firebase)
+
+    // Modules
+    implementation(projects.featureNotes)
+    implementation(projects.sharedDi)
+    implementation(projects.sharedUi)
 
     // Navigation
     implementation(libs.navigation.cicerone)
+
+    // Koroutines
+    implementation(libs.koroutines)
 
     // Testing
     testImplementation(libs.junit)

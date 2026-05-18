@@ -18,6 +18,8 @@ detekt {
 }
 dependencies {
     implementation(libs.kotlinx.datetime)
+    // Koroutines
+    implementation(libs.koroutines)
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
 }

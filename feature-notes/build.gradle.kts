@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.compose.compiler)
     alias(libs.plugins.detekt)
 }
 
@@ -36,6 +37,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        compose = true
     }
 }
 
@@ -45,25 +47,47 @@ detekt {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.legacy.support.v4)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.material)
-    implementation(libs.kotlinx.datetime)
-    // TODO("remove data from dependencies and use application")
-//    implementation(project(":data-notes"))
-    implementation(project(":domain-notes"))
-    implementation(project(":shared-ui"))
-    implementation(project(":shared-coroutines"))
 
-    implementation(project(":shared-note-view"))
-    implementation(project(":shared-note-stack-view"))
+    // DateTime
+    implementation(libs.kotlinx.datetime)
+
+    // Shimmer Effect
+    implementation(libs.shimmer)
+
+    // Fragments
     implementation(libs.androidx.fragment.ktx)
+
+    // Modules
+    implementation(projects.domainNotes)
+    implementation(projects.domainSettings)
+    implementation(projects.sharedCompose)
+    implementation(projects.sharedNoteView)
+    implementation(projects.sharedNoteStackView)
+    implementation(projects.sharedDi)
+
+    // KoTEA
+    implementation(libs.bundles.kotea)
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.bundles.firebase)
 
     // Navigation
     implementation(libs.navigation.cicerone)
 
+    // Koroutines
+    implementation(libs.koroutines)
+
     // Detekt
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
