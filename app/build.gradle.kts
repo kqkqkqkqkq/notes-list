@@ -5,7 +5,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(libs.versions.jvm.get().toInt())
 }
 
 android {
@@ -24,20 +24,26 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
+        debug {
+            applicationIdSuffix = ".debug"
+            isMinifyEnabled = false
+            isDebuggable = true
+        }
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21  // Изменено с 11 на 21
-        targetCompatibility = JavaVersion.VERSION_21  // Изменено с 11 на 21
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -50,13 +56,26 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.splashscreen)
-    implementation(libs.kotlinx.datetime)
+
+    implementation(project(":feature-create-note"))
+    implementation(project(":feature-notes"))
+    implementation(project(":domain-notes"))
+    implementation(project(":data-notes"))
+    implementation(project(":shared-coroutines"))
+    implementation(project(":shared-ui"))
+
+    // Navigation
+    implementation(libs.navigation.cicerone)
 
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.kaspresso)
+
+    // Detekt
+    detektPlugins(libs.detekt.rules.ktlint.wrapper)
 }

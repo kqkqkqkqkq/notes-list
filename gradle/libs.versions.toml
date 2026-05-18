@@ -1,5 +1,6 @@
 [versions]
 agp = "8.13.2"
+composeBom = "2026.03.00"
 kotlin = "2.3.10"
 coreKtx = "1.17.0"
 appcompat = "1.7.1"
@@ -11,6 +12,7 @@ constraintlayout = "2.2.1"
 minSdk = "29"
 targetSdk = "36"
 compileSdk = "36"
+jvm = "21"
 
 # Linter
 detekt = "2.0.0-alpha.2"
@@ -26,6 +28,17 @@ splashScreen = "1.2.0"
 # KotlinX DateTime
 kotlinXdateTime = "0.7.1"
 
+# Fragments
+fragmentKtx = "1.8.9"
+
+# Coroutines
+kotlinxCoroutinesCore = "1.10.2"
+
+espressoCore = "3.5.1"
+
+# Navigation
+cicerone = "7.1"
+
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -34,18 +47,37 @@ material = { group = "com.google.android.material", name = "material", version.r
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 
+# Jetpack Compose
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-material3 = { module = "androidx.compose.material3:material3" }
+
+# Detekt
+detekt-rules-ktlint-wrapper = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 kaspresso = { group = "com.kaspersky.android-components", name = "kaspresso", version.ref = "kaspresso" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 
 # Splash Screen
 splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashScreen" }
+# Fragments
+androidx-fragment-ktx = { module = "androidx.fragment:fragment-ktx", version.ref = "fragmentKtx" }
 
 # KotlinX DateTime
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinXdateTime" }
+
+# Coroutines
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
+
+# Navigation
+navigation-cicerone = { group = "com.github.terrakok", name = "cicerone", version.ref = "cicerone" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

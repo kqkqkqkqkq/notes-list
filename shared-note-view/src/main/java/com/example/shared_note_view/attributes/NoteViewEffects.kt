@@ -1,0 +1,37 @@
+package com.example.shared_note_view.attributes
+
+import android.content.res.TypedArray
+import com.example.shared_note_view.R
+
+data class NoteViewEffects(
+    val alpha: Float = 1f,
+    val innerPadding: Float = 8f,
+    val pinPadding: Float = 30f,
+    val cornerRadius: Float = 36f,
+    val elevation: Float = 0f,
+) {
+    companion object {
+        fun initEffects(effects: NoteViewEffects, arr: TypedArray) = NoteViewEffects(
+            alpha = arr.getFloat(
+                R.styleable.NoteView_noteAlpha,
+                effects.alpha,
+            ),
+            innerPadding = arr.getDimension(
+                R.styleable.NoteView_noteInnerPadding,
+                effects.innerPadding,
+            ),
+            pinPadding = arr.getDimension(
+                R.styleable.NoteView_notePinPadding,
+                effects.pinPadding,
+            ),
+            cornerRadius = arr.getDimension(
+                R.styleable.NoteView_noteCornerRadius,
+                effects.cornerRadius,
+            ),
+            elevation = arr.getDimension(
+                R.styleable.NoteView_noteElevation,
+                effects.elevation,
+            ),
+        )
+    }
+}

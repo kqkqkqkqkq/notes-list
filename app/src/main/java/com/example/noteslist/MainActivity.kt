@@ -5,45 +5,41 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.noteslist.databinding.ActivityMainBinding
-import com.example.noteslist.shared.ui.components.note.NoteViewClick
-import com.example.noteslist.shared.ui.components.note.NoteViewData
-import kotlinx.datetime.LocalDate
+import com.example.noteslist.dev.NoteListStrictMode
+import com.example.noteslist.navigation.Screen
+import com.example.noteslist.util.activityViewBinding
+import com.github.terrakok.cicerone.Navigator
+import com.github.terrakok.cicerone.androidx.AppNavigator
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityMainBinding
+    private val binding by activityViewBinding(ActivityMainBinding::inflate)
+
+    private val navigator: Navigator = AppNavigator(this, R.id.fragment_container)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        NoteListStrictMode.setup()
+
         installSplashScreen()
         enableEdgeToEdge()
-        binding = ActivityMainBinding.inflate(layoutInflater)
+
+        setTheme(R.style.Theme_NotesList)
+
         setContentView(binding.root)
 
-        val year = 2024
-        val month = 1
-        val day = 15
-
-        val noteView = binding.noteView
-        var note = NoteViewData(
-            title = "Моя заметка с очень очень очень очень длинным названием",
-            description = "Это очень длинное описание заметки, которое будет обрезано...",
-            date = LocalDate(year, month, day),
-            isRead = false,
-            isPinned = false
-        )
-
-        noteView.setNote(note)
-        noteView.click = object : NoteViewClick {
-            override fun onNoteRead(isRead: Boolean) {
-                note = note.copy(isRead = isRead)
-                noteView.setNote(note)
-            }
-
-            override fun onPin(isPinned: Boolean) {
-                note = note.copy(isPinned = isPinned)
-                noteView.setNote(note)
-            }
+        if (savedInstanceState == null) {
+            App.INSTANCE.router.newRootScreen(Screen.notesScreen())
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        App.INSTANCE.navigatorHolder.setNavigator(navigator)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        App.INSTANCE.navigatorHolder.removeNavigator()
     }
 }

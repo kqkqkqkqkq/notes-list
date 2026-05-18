@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="NoteView">
+        <item name="notePinSize">48dp</item>
+        <item name="noteIconSize">36dp</item>
+        <item name="notePinPadding">8dp</item>
+        <item name="noteHeaderHeight">32dp</item>
+        <item name="noteIndicatorTextSize">12sp</item>
+        <item name="noteIndicatorInnerPadding">6dp</item>
+        <item name="noteCornerRadius">16dp</item>
+        <item name="noteElevation">2dp</item>
+        <item name="noteTitleTextSize">16sp</item>
+        <item name="noteDescriptionTextSize">14sp</item>
+        <item name="noteDateTextSize">12sp</item>
+    </style>
+
+    <style name="NoteView.Unread" parent="NoteView">
+        <item name="noteBackgroundColor">#FFFADE</item>
+        <item name="noteHeaderBackgroundColor">#FFDD2D</item>
+        <item name="notePinBackgroundColor">#FFDD2D</item>
+
+        <item name="noteTitleColor">#000000</item>
+        <item name="noteDescriptionColor">#000000</item>
+        <item name="noteDateColor">#000000</item>
+
+        <item name="noteIconColor">#000000</item>
+
+        <item name="noteUnreadIndicatorTextColor">#D62525</item>
+        <item name="noteUnreadIndicatorColor">#1AD62525</item>
+    </style>
+
+    <style name="NoteView.Read" parent="NoteView">
+        <item name="noteBackgroundColor">#F5F5F5</item>
+        <item name="noteHeaderBackgroundColor">#757575</item>
+        <item name="notePinBackgroundColor">#F5F5F5</item>
+
+        <item name="noteTitleColor">#F5F5F5</item>
+        <item name="noteDescriptionColor">#9E9E9E</item>
+        <item name="noteDateColor">#BDBDBD</item>
+
+        <item name="noteIconColor">#757575</item>
+
+        <item name="noteReadIndicatorTextColor">#4BD625</item>
+        <item name="noteReadIndicatorColor">#1A4BD625</item>
+    </style>
+</resources>

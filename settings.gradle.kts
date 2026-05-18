@@ -24,4 +24,12 @@ dependencyResolutionManagement {
 
 rootProject.name = "NotesList"
 include(":app")
- 
+include(":domain-notes")
+include(":data-notes")
+include(":feature-notes")
+include(":shared-note-view")
+include(":shared-note-stack-view")
+include(":feature-create-note")
+include(":shared-compose")
+include(":shared-coroutines")
+include(":shared-ui")
