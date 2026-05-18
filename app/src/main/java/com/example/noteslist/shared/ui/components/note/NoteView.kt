@@ -1,0 +1,407 @@
+package com.example.noteslist.shared.ui.components.note
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Path
+import android.graphics.Rect
+import android.text.StaticLayout
+import android.text.TextPaint
+import android.text.TextUtils
+import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.View
+import androidx.core.graphics.withTranslation
+import com.example.noteslist.R
+import com.example.noteslist.shared.ui.constants.DateFormat
+import com.example.noteslist.shared.ui.extensions.contains
+import kotlinx.datetime.format
+
+class NoteView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : View(context, attrs, defStyleAttr) {
+
+    private var note = NoteViewData()
+    private var attributes = NoteViewAttributes()
+    private var paints = NoteViewPaints()
+
+    var click: NoteViewClick? = null
+
+    private var notePath = Path()
+    private var pinPath = Path()
+    private var headerPath = Path()
+    private var alphaValue = 1f
+    private var currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+
+    init {
+        attrs?.let {
+            val arr = context.obtainStyledAttributes(
+                it, R.styleable.NoteView, defStyleAttr, defStyleAttr,
+            )
+            try {
+                attributes = NoteViewAttributes.init(attributes, arr)
+            } finally {
+                arr.recycle()
+            }
+        }
+        paints = NoteViewPaints.init(attributes)
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val elevationPadding = attributes.effects.elevation * 2
+        val desiredWidth = calculateDesiredWidth() + elevationPadding
+        val desiredHeight = calculateDesiredHeight() + elevationPadding
+
+        val width = resolveSize(desiredWidth.toInt(), widthMeasureSpec)
+        val height = resolveSize(desiredHeight.toInt(), heightMeasureSpec)
+
+        setMeasuredDimension(width, height)
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val layer = canvas.saveLayerAlpha(
+            0f, 0f, width.toFloat(), height.toFloat(),
+            (ALPHA_MAX_VALUE * alphaValue).toInt(),
+        )
+
+        drawNoteBackground(canvas)
+        drawPinBackground(canvas)
+        drawHeader(canvas)
+        drawDescription(canvas)
+        drawDate(canvas)
+
+        canvas.restoreToCount(layer)
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        val x = event.x
+        val y = event.y
+
+        when (event.action) {
+            MotionEvent.ACTION_DOWN -> {
+                if (pinPath.contains(x, y)) {
+                    onPinClicked()
+                    return true
+                }
+                if (notePath.contains(x, y)) {
+                    onNoteClicked()
+                    return true
+                }
+
+                return false
+            }
+        }
+        return super.onTouchEvent(event)
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    fun setNote(newNote: NoteViewData) {
+        note = newNote
+        alphaValue = if (note.isRead) attributes.effects.alpha else 1f
+        currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+        requestLayout()
+    }
+
+    private fun onNoteClicked() {
+        alphaValue = if (note.isRead) attributes.effects.alpha else 1f
+        click?.onNoteRead(!note.isRead)
+        invalidate()
+    }
+
+    private fun onPinClicked() {
+        currentPinIcon = if (note.isPinned) attributes.icons.pin else attributes.icons.unpin
+        click?.onPin(!note.isPinned)
+        invalidate()
+    }
+
+    private fun calculateDesiredWidth(): Float {
+        val titleWidth = paints.titlePaint.measureText(note.title)
+        val descriptionWidth = paints.descriptionPaint.measureText(note.description)
+        val dateWidth = paints.datePaint.measureText(note.date.toString())
+
+        val maxContentWidth = maxOf(titleWidth, descriptionWidth, dateWidth)
+        val horizontalPadding = BACKGROUND_MARGIN * 2
+
+        return maxContentWidth + horizontalPadding
+    }
+
+    private fun calculateDesiredHeight(): Float {
+        val titleHeight = getTextHeight(note.title, paints.titlePaint)
+        val descriptionHeight = getTextHeight(note.description, paints.descriptionPaint)
+        val dateHeight = getTextHeight(note.date.toString(), paints.datePaint)
+
+        val topPadding = BACKGROUND_MARGIN
+        val bottomPadding = BACKGROUND_MARGIN
+
+        return topPadding +
+                titleHeight + TEXT_VERTICAL_SPACING +
+                descriptionHeight + TEXT_VERTICAL_SPACING +
+                dateHeight +
+                bottomPadding
+    }
+
+    private fun getTextHeight(text: String, paint: TextPaint): Float {
+        val bounds = Rect()
+        paint.getTextBounds(text, 0, text.length, bounds)
+        return bounds.height().toFloat()
+    }
+
+    private fun drawNoteBackground(canvas: Canvas) {
+        val pinSize = attributes.sizes.pin
+        val cornerRadius = attributes.effects.cornerRadius
+        val mainRectLeft = BACKGROUND_MARGIN
+        val mainRectRight = width - BACKGROUND_MARGIN
+        val mainRectBottom = height - BACKGROUND_MARGIN
+
+        notePath.apply {
+            moveTo(mainRectLeft + cornerRadius, BACKGROUND_MARGIN)
+            lineTo(mainRectRight - cornerRadius, BACKGROUND_MARGIN)
+            quadTo(
+                mainRectRight,
+                BACKGROUND_MARGIN,
+                mainRectRight,
+                BACKGROUND_MARGIN + cornerRadius,
+            )
+            lineTo(mainRectRight, mainRectBottom - pinSize - cornerRadius)
+            quadTo(
+                mainRectRight,
+                mainRectBottom - pinSize,
+                mainRectRight - cornerRadius,
+                mainRectBottom - pinSize,
+            )
+            lineTo(mainRectRight - pinSize + cornerRadius, mainRectBottom - pinSize)
+            quadTo(
+                mainRectRight - pinSize,
+                mainRectBottom - pinSize,
+                mainRectRight - pinSize,
+                mainRectBottom - pinSize + cornerRadius,
+            )
+            lineTo(mainRectRight - pinSize, mainRectBottom - cornerRadius)
+            quadTo(
+                mainRectRight - pinSize,
+                mainRectBottom,
+                mainRectRight - pinSize - cornerRadius,
+                mainRectBottom,
+            )
+            lineTo(mainRectLeft + cornerRadius, mainRectBottom)
+            quadTo(mainRectLeft, mainRectBottom, mainRectLeft, mainRectBottom - cornerRadius)
+            lineTo(mainRectLeft, BACKGROUND_MARGIN + cornerRadius)
+            quadTo(mainRectLeft, BACKGROUND_MARGIN, mainRectLeft + cornerRadius, BACKGROUND_MARGIN)
+            close()
+        }
+
+        canvas.drawPath(notePath, paints.backgroundPaint)
+    }
+
+    private fun drawPinBackground(canvas: Canvas) {
+        val cornerRadius = attributes.effects.cornerRadius
+        val mainRectRight = width - BACKGROUND_MARGIN
+        val mainRectBottom = height - BACKGROUND_MARGIN
+
+        val smallRectSize = attributes.sizes.pin - attributes.effects.pinPadding
+        val smallRectLeft = width - BACKGROUND_MARGIN - smallRectSize
+        val smallRectTop = height - BACKGROUND_MARGIN - smallRectSize
+
+        pinPath.apply {
+            addRoundRect(
+                smallRectLeft, smallRectTop,
+                mainRectRight, mainRectBottom,
+                cornerRadius, cornerRadius,
+                Path.Direction.CW,
+            )
+        }
+
+        canvas.drawPath(pinPath, paints.pinPaint)
+
+        drawPinIcon(canvas, smallRectLeft, smallRectTop, smallRectSize)
+    }
+
+    private fun drawPinIcon(canvas: Canvas, left: Float, top: Float, containerSize: Float) {
+        val icon = resources.getDrawable(currentPinIcon, context.theme)
+        val iconPadding = attributes.effects.pinPadding
+        val iconSize = attributes.sizes.icon
+        val iconColor = attributes.colors.icon
+
+        icon.setTint(iconColor)
+
+        val centerX = left + containerSize / 2f
+        val centerY = top + containerSize / 2f
+
+        val iconLeft = centerX - iconSize / 2f
+        val iconTop = centerY - iconSize / 2f
+        val iconRight = iconLeft + iconSize
+        val iconBottom = iconTop + iconSize
+
+        val adjustedLeft = (iconLeft + iconPadding).coerceAtLeast(left + iconPadding)
+        val adjustedTop = (iconTop + iconPadding).coerceAtLeast(top + iconPadding)
+        val adjustedRight =
+            (iconRight - iconPadding).coerceAtMost(left + containerSize - iconPadding)
+        val adjustedBottom =
+            (iconBottom - iconPadding).coerceAtMost(top + containerSize - iconPadding)
+
+        icon.setBounds(
+            adjustedLeft.toInt(),
+            adjustedTop.toInt(),
+            adjustedRight.toInt(),
+            adjustedBottom.toInt(),
+        )
+        icon.draw(canvas)
+    }
+
+    private fun drawHeader(canvas: Canvas) {
+        val headerHeight = attributes.header.headerHeight
+        val topCornerRadius = attributes.effects.cornerRadius
+        val bottomCornerRadius = attributes.header.headerCornerRadius
+
+        val headerLeft = BACKGROUND_MARGIN
+        val headerTop = BACKGROUND_MARGIN
+        val headerRight = width - BACKGROUND_MARGIN
+        val headerBottom = BACKGROUND_MARGIN + headerHeight
+
+        val radius = floatArrayOf(
+            topCornerRadius, topCornerRadius,
+            topCornerRadius, topCornerRadius,
+            bottomCornerRadius, bottomCornerRadius,
+            bottomCornerRadius, bottomCornerRadius,
+        )
+
+        headerPath.apply {
+            addRoundRect(
+                headerLeft, headerTop, headerRight, headerBottom,
+                radius,
+                Path.Direction.CW,
+            )
+        }
+
+        canvas.drawPath(headerPath, paints.headerBackgroundPaint)
+
+        drawIndicator(canvas, attributes.header.headerHeight)
+        drawTitle(canvas, headerHeight)
+    }
+
+    private fun drawTitle(canvas: Canvas, headerHeight: Float) {
+        val indicatorSize = attributes.sizes.indicatorText
+        val titleX = BACKGROUND_MARGIN + TEXT_HORIZONTAL_PADDING
+        val titleY =
+            BACKGROUND_MARGIN + headerHeight / 2 - (paints.titlePaint.descent() + paints.titlePaint.ascent()) / 2
+
+        val availableWidth = width - BACKGROUND_MARGIN * 2 -
+                TEXT_HORIZONTAL_PADDING * 2 * 2 - PADDING_BETWEEN_TITLE_AND_INDICATOR - indicatorSize
+
+        val titleText = if (paints.titlePaint.measureText(note.title) > availableWidth) {
+            TextUtils.ellipsize(
+                note.title,
+                paints.titlePaint,
+                availableWidth,
+                TextUtils.TruncateAt.END,
+            ).toString()
+        } else {
+            note.title
+        }
+
+        canvas.drawText(titleText, titleX, titleY, paints.titlePaint)
+    }
+
+    private fun drawIndicator(canvas: Canvas, headerHeight: Float) {
+        val indicatorRes = if (note.isRead)
+            attributes.indicators.readIndicatorText else attributes.indicators.unreadIndicatorText
+
+        paints.indicatorBackgroundPaint.color = if (note.isRead)
+            attributes.indicators.readIndicatorColor else attributes.indicators.unreadIndicatorColor
+
+        paints.indicatorTextPaint.color = if (note.isRead)
+            attributes.indicators.readIndicatorTextColor else attributes.indicators.unreadIndicatorTextColor
+
+        val indicatorText = context.getString(indicatorRes)
+        val textBounds = Rect()
+        paints.indicatorTextPaint.getTextBounds(
+            indicatorText,
+            0,
+            indicatorText.length,
+            textBounds,
+        )
+
+        val rectWidth = textBounds.width() + attributes.indicators.indicatorInnerPadding * 2
+        val rectHeight = textBounds.height() + attributes.indicators.indicatorInnerPadding * 2
+        val cornerRadius = attributes.indicators.indicatorCornerRadius
+
+        val rectX = width - BACKGROUND_MARGIN - rectWidth - TEXT_HORIZONTAL_PADDING
+        val rectY = BACKGROUND_MARGIN + headerHeight / 2 - rectHeight / 2
+
+        val indicatorPath = Path().apply {
+            addRoundRect(
+                rectX, rectY, rectX + rectWidth, rectY + rectHeight,
+                cornerRadius, cornerRadius, Path.Direction.CW,
+            )
+        }
+        canvas.drawPath(indicatorPath, paints.indicatorBackgroundPaint)
+
+        canvas.drawText(
+            indicatorText,
+            rectX + rectWidth / 2 - textBounds.exactCenterX(),
+            rectY + rectHeight / 2 - textBounds.exactCenterY(),
+            paints.indicatorTextPaint,
+        )
+    }
+
+    private fun drawDescription(canvas: Canvas) {
+        val headerHeight = attributes.header.headerHeight
+        val dateTop = height - BACKGROUND_MARGIN - BOTTOM_PADDING - paints.datePaint.textSize
+
+        val descTop = BACKGROUND_MARGIN + headerHeight + DESCRIPTION_TOP_PADDING
+        val availableHeight = dateTop - descTop - DESCRIPTION_TOP_PADDING
+
+        val lineHeight = -paints.descriptionPaint.fontMetrics.ascent +
+                paints.descriptionPaint.fontMetrics.descent +
+                paints.descriptionPaint.fontMetrics.leading
+
+        val maxLines = (availableHeight / lineHeight).toInt().coerceAtLeast(1)
+            .coerceAtMost(DESCRIPTION_MAX_LINES)
+
+        val descX = BACKGROUND_MARGIN + TEXT_HORIZONTAL_PADDING
+        val pinRightEdge = width - BACKGROUND_MARGIN - attributes.sizes.pin
+        val maxWidth = (pinRightEdge - BACKGROUND_MARGIN - TEXT_HORIZONTAL_PADDING * 2).toInt()
+
+        val staticLayout = StaticLayout.Builder.obtain(
+            note.description, 0, note.description.length,
+            paints.descriptionPaint, maxWidth,
+        )
+            .setMaxLines(maxLines)
+            .setEllipsize(TextUtils.TruncateAt.END)
+            .setLineSpacing(DESCRIPTION_LINE_SPACING, 1f)
+            .build()
+
+        canvas.withTranslation(descX, descTop) {
+            staticLayout.draw(this)
+        }
+    }
+
+
+    private fun drawDate(canvas: Canvas) {
+        note.date?.let { date ->
+            val dateX = BACKGROUND_MARGIN + TEXT_HORIZONTAL_PADDING
+            val dateY = height - BACKGROUND_MARGIN - BOTTOM_PADDING
+
+            val dateText = date.format(DateFormat.FORMAT)
+            canvas.drawText(dateText, dateX, dateY, paints.datePaint)
+        }
+    }
+
+    companion object {
+        const val BACKGROUND_MARGIN = 50f
+        const val TEXT_HORIZONTAL_PADDING = 40f
+        const val DESCRIPTION_TOP_PADDING = 40f
+        const val BOTTOM_PADDING = 40f
+        const val PADDING_BETWEEN_TITLE_AND_INDICATOR = 50f
+        const val DESCRIPTION_MAX_LINES = 2
+        const val TEXT_VERTICAL_SPACING = 16f
+        const val ALPHA_MAX_VALUE = 255
+        const val DESCRIPTION_LINE_SPACING = 4f
+    }
+}
